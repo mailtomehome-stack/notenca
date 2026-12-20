@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7pmRHyCT/QUlBVhtaxHMBrL87RFsJFA/Hnx/rlwweAc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.">
@@ -203,6 +204,8 @@ dialog label{display:block;margin:8px 0 4px}
 .inst h4{margin:0 0 6px;font-size:16px}
 .inst ol{margin:0;padding-left:1.25em;display:grid;gap:4px;font-size:15px}
 #dlgInst p.mute{margin:0 0 8px}
+#instDirect{align-items:center;margin:10px 0 0}#instDirect .mute{font-size:14px}
+#dlgInst:has(#instDirect:not([hidden])) .inst{margin:8px 0}#dlgInst:has(#instDirect:not([hidden])) .inst ol{gap:2px}#dlgInst:has(#instDirect:not([hidden])) .inst section{padding:8px 12px}
 @media(max-width:600px){.inst{grid-template-columns:minmax(0,1fr)}#dlgInst{padding:18px}.inst ol,#dlgInst p.mute{font-size:14px}.inst{gap:8px;margin:8px 0}.inst section{padding:10px 12px}}
 @media(max-width:600px) and (max-height:780px){#dlgInst{padding:14px 16px}.inst ol,#dlgInst p.mute{font-size:13px;line-height:1.38}.inst h4{font-size:15px;margin-bottom:4px}.inst ol{gap:2px}#dlgInst .acts{margin-top:4px}}
 @media(prefers-reduced-motion:no-preference){.step{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -240,9 +243,17 @@ dialog label{display:block;margin:8px 0 4px}
 .sheet ul.notes{list-style:none;padding:0;margin:0;display:grid;gap:1mm;color:#4a5258}
 .sheet .blank{display:block;border-bottom:1px solid #14161a;height:7mm}
 .sheet .foot{margin-top:auto;border-top:1px solid #14161a;padding-top:2mm;font-size:13px;color:#4a5258;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sheet.p2{box-shadow:none;border:1px solid #c9d1d2;margin-top:16px}
+.sheet.p2 .head{border-top-color:#1b2556}
+.sheet.p2 h2{color:#1b2556}
+.sheet.p2 .kick{display:inline-block;font-weight:700;color:#1b2556;border-bottom:3px solid #76b82a;padding-bottom:1px;margin-top:1mm}
+.sheet .g2grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4mm 7mm;align-items:start}
+@media(max-width:600px){.sheet .g2grid{grid-template-columns:minmax(0,1fr)}}
+.sheet svg.g2{width:100%;height:auto;display:block;overflow:visible}
+.sheet .g2col{display:grid;gap:5mm}
 @page{size:A4;margin:0}
 @media print{body.app{padding:0}body.app>#app>*:not(main),body.app nav.tabs,body.app #toast,main>section:not(#v-releve),#v-releve .bar,#v-releve aside,#v-releve .acts,#rMsg{display:none!important}#v-releve,.rgrid,.sheetwrap{padding:0!important;margin:0!important;background:#fff!important;display:block!important}}
-@media print{html,body{background:#fff;margin:0}.sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden}.sheet .fict,.sheet .ep,.sheet .tr,.sheet .base{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{html,body{background:#fff;margin:0}.sheet.p2{border:0;margin:0;break-before:page}.sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden}.sheet .fict,.sheet .ep,.sheet .tr,.sheet .base{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -372,6 +383,7 @@ dialog label{display:block;margin:8px 0 4px}
     <div class="bar" role="group" aria-label="Période du relevé"><span class="lbl">Période</span><span id="rWins" style="display:contents"></span></div>
     <div class="bar" role="group" aria-label="Rendez-vous passés" id="rArcBar" hidden><span class="lbl">Rendez-vous passés</span><span id="rArcs" style="display:contents"></span></div>
     <div class="card" id="rNames" hidden><p style="margin:0 0 8px"><b>Ajoutez vos prénom et nom</b> : ils figurent en tête du relevé.</p><div class="names"><div><label for="rFirst">Prénom</label><input type="text" id="rFirst" maxlength="40" autocomplete="given-name"></div><div><label for="rLast">Nom</label><input type="text" id="rLast" maxlength="40" autocomplete="family-name"></div></div></div>
+    <div class="bar" role="group" aria-label="Pages du relevé"><span class="lbl">Pages</span><span id="rPages" style="display:contents"></span></div>
     <div class="sheetwrap" id="sheetWrap"></div>
     <div class="acts"><button type="button" class="pri" id="rDl">Télécharger le relevé</button><button type="button" id="rPrint">Imprimer</button><button type="button" id="rCopy">Copier en texte</button></div>
     <small id="rMsg"></small>
@@ -404,8 +416,8 @@ dialog label{display:block;margin:8px 0 4px}
      <h3>Ce que fait ce carnet</h3>
      <p>Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</p>
      <p class="mute" id="consentInfo"></p>
-     <p class="mute">Version 1.5.0. <span id="swInfo"></span></p>
-     <div class="acts" id="instRow"><button type="button" id="instBtn">Installer Notenca sur l'écran d'accueil</button></div>
+     <p class="mute">Version 1.7.2. <span id="swInfo"></span></p>
+     <div class="acts" id="instRow"><button type="button" class="pri" id="instNow" hidden>Installer Notenca</button><button type="button" id="instBtn">Installer Notenca sur l'écran d'accueil</button></div>
     </section>
     <section>
      <h3>Contexte de la journée</h3>
@@ -519,6 +531,7 @@ dialog label{display:block;margin:8px 0 4px}
  <form method="dialog">
   <h3 id="instT">Installer Notenca</h3>
   <p class="mute">Installée, Notenca s'ouvre depuis l'écran d'accueil comme une appli, même sans connexion.</p>
+  <div class="acts" id="instDirect" hidden><button type="button" class="pri" id="instNow2">Installer maintenant</button><span class="mute">Votre navigateur le permet en un geste.</span></div>
   <div class="inst">
    <section>
     <h4>Android, avec Chrome</h4>
@@ -882,6 +895,53 @@ function sheetHTML(k){
  '<div class="cols"><section><h2>Questions à aborder</h2>'+(qs.length?'<ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'<span class="blank"></span><span class="blank"></span><span class="blank"></span>')+'</section>'+
  '<section><h2>Comment lire ces chiffres</h2><ul class="notes"><li>Notes prises par la personne elle-même, intensité de 1 (très léger) à 5 (très fort).</li><li>'+(S.consent?.ctx||R.ctxDays?'Contexte renseigné '+R.ctxDays+' jours sur '+W+'. Les jours sans contexte sont exclus des coïncidences.':'Contexte de la journée non noté.')+'</li><li>Les notes forcées après la fin de la période du carnet n\u2019y figurent pas.</li></ul></section></div>'+
  '<div class="foot"><span>Notenca, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.</span><span>Page 1 / 1</span></div></article>'}
+
+/* ---- page 2 facultative : représentation graphique, strictement descriptive ---- */
+const NUIT='#1b2556',RAMP=['#fff','#dfe2ec','#b9bfd6','#8a93b6','#4f5a8a','#1b2556'],RINK=['','#14161a','#14161a','#14161a','#fff','#fff'];
+const g2w=()=>Math.max(300,$('sheetWrap').clientWidth-60||688);
+function calSVG(R,cw){ // calendrier : une case par jour de la période, chiffre = intensité la plus forte notée
+ const G=40,T=20,colW=Math.min(44,(cw-G)/7),rowH=24,off=(R.start.getDay()+6)%7,rows=Math.ceil((off+R.days.length)/7),w=G+7*colW,H=T+rows*rowH+2;
+ let g='';['L','M','M','J','V','S','D'].forEach((l,i)=>g+='<text x="'+(G+i*colW+colW/2)+'" y="13" font-size="11" text-anchor="middle" fill="#4a5258">'+l+'</text>');
+ let lastM=-1;
+ R.days.forEach((x,i)=>{const p=off+i,r=Math.floor(p/7),c=p%7,X=G+c*colW,Y=T+r*rowH;
+  if(i===0||x.d.getDate()===1){const m=x.d.getMonth()+12*x.d.getFullYear();if(m!==lastM){lastM=m;g+='<text x="0" y="'+(Y+16)+'" font-size="11" fill="#4a5258">'+esc(x.d.toLocaleDateString('fr-FR',{month:'short'}))+'</text>'}}
+  g+='<rect x="'+(X+1)+'" y="'+(Y+1)+'" width="'+(colW-2)+'" height="'+(rowH-2)+'" fill="'+RAMP[x.max]+'" stroke="#9aa3b8" stroke-width="1"><title>'+dNum(x.d)+(x.n?' : intensité la plus forte '+x.max+' ('+x.n+' note'+(x.n>1?'s':'')+')':' : aucune note')+'</title></rect>';
+  g+='<text x="'+(X+4)+'" y="'+(Y+10)+'" font-size="8" fill="'+(x.max>=4?'#fff':'#6b7280')+'">'+x.d.getDate()+'</text>';
+  if(x.n)g+='<text x="'+(X+colW/2+4)+'" y="'+(Y+17)+'" font-size="13" font-weight="700" text-anchor="middle" fill="'+RINK[x.max]+'">'+x.max+'</text>'});
+ return'<svg class="g2" viewBox="0 0 '+w+' '+H+'" style="max-width:'+w+'px" role="img" aria-label="Calendrier des jours avec une note et intensité la plus forte">'+g+'</svg>'}
+function hbarSVG(rows,cw,aria){ // barres horizontales : simple décompte, valeur écrite au bout
+ const L=96,rowH=22,w=cw,H=rows.length*rowH,max=Math.max(1,...rows.map(r=>r[1])),iw=w-L-58;let g='';
+ rows.forEach(([l,v],i)=>{const y=i*rowH,bw=iw*v/max;g+='<text x="0" y="'+(y+15)+'" font-size="12" fill="#14161a">'+esc(l)+'</text><rect x="'+L+'" y="'+(y+4)+'" width="'+iw+'" height="14" fill="#f2f3f7"/>'+(v?'<rect x="'+L+'" y="'+(y+4)+'" width="'+bw+'" height="14" fill="'+NUIT+'"/>':'')+'<text x="'+(L+bw+6)+'" y="'+(y+15)+'" font-size="12" font-weight="700" fill="#14161a">'+v+'</text>'});
+ return'<svg class="g2" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="'+esc(aria)+'">'+g+'</svg>'}
+function friseSVG(R,vw){ // frise : notes et contexte noté, jour par jour, juxtaposés sans calcul
+ const ROWS=[['Jour avec une note',x=>x.n?1:0],['Nuit de moins de 6 h',x=>x.c?.sl==null?null:x.c.sl<6],['Repas sauté',x=>x.c?.rep==null?null:x.c.rep],['Alcool la veille',x=>x.p?.alc==null?null:x.p.alc],['Médicament (douleur)',x=>x.c?.med==null?null:x.c.med]];
+ const maxLen=vw<520?31:46,nb=Math.ceil(R.days.length/maxLen),len=Math.ceil(R.days.length/nb),L=vw<520?112:140,rowH=15,AX=18,bh=ROWS.length*rowH+AX,dw=(vw-L)/len;
+ let g='<defs><pattern id="hz" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#9aa3b8" stroke-width="1.4"/></pattern></defs>';
+ for(let b=0;b<nb;b++){const ds=R.days.slice(b*len,(b+1)*len),y0=b*(bh+10);let lastX=-1e9;
+  ROWS.forEach(([l,f],r)=>{const y=y0+r*rowH;g+='<text x="0" y="'+(y+11)+'" font-size="11" fill="#14161a">'+esc(l)+'</text><line x1="'+L+'" x2="'+vw+'" y1="'+(y+rowH-.5)+'" y2="'+(y+rowH-.5)+'" stroke="#e3e6ee"/>';
+   ds.forEach((x,i)=>{const v=f(x),X=L+i*dw;if(v===null)g+='<rect x="'+X+'" y="'+(y+2)+'" width="'+dw+'" height="'+(rowH-4)+'" fill="url(#hz)"/>';else if(v)g+='<rect x="'+(X+.5)+'" y="'+(y+2)+'" width="'+Math.max(1,dw-1)+'" height="'+(rowH-4)+'" fill="'+NUIT+'"/>'})});
+  const ya=y0+ROWS.length*rowH;g+='<line x1="'+L+'" x2="'+vw+'" y1="'+ya+'" y2="'+ya+'" stroke="#14161a"/>';
+  ds.forEach((x,i)=>{const X=L+i*dw;if((i===0||x.d.getDate()===1||x.d.getDay()===1)&&X-lastX>44&&X<vw-30){lastX=X;g+='<line x1="'+X+'" x2="'+X+'" y1="'+ya+'" y2="'+(ya+4)+'" stroke="#14161a"/><text x="'+X+'" y="'+(ya+15)+'" font-size="10" fill="#4a5258">'+esc(dShort(x.d))+'</text>'}})}
+ return'<svg class="g2" viewBox="0 0 '+vw+' '+(nb*(bh+10)-10)+'" role="img" aria-label="Frise des jours avec une note et du contexte noté">'+g+'</svg>'}
+function sheet2HTML(k,vw){
+ vw=vw||g2w();const{W,end,lbl}=win(),R=compute(k,W,end),sym=nm(k),narrow=vw<520,cw=narrow?vw:Math.floor((vw-26)/2);
+ const per=[0,0,0,0,0];R.ents.forEach(e=>per[e.i-1]++);
+ const mom=[0,0,0,0];R.ents.forEach(e=>mom[Math.floor(new Date(e.t).getHours()/6)]++);
+ const ctx=S.consent?.ctx||R.ctxDays;
+ const leg='<p class="cap" style="margin-top:1.5mm">Le chiffre est l\u2019intensité la plus forte notée ce jour-là, de 1 à 5 ; plus la case est foncée, plus elle est forte. Case blanche : aucune note.</p>';
+ return'<article class="sheet p2" aria-label="Relevé imprimable, page graphique">'+
+ '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><span class="kick">Représentation graphique des notes</span><div class="meta">Patient : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
+ '<div class="g2grid"><section><h2>Calendrier des jours avec une note</h2>'+calSVG(R,cw)+leg+'</section>'+
+ '<div class="g2col"><section><h2>Notes selon l\u2019intensité</h2>'+hbarSVG([1,2,3,4,5].map(i=>[i+(i===1?' très léger':i===5?' très fort':''),per[i-1]]),cw,'Nombre de notes pour chaque intensité')+'<p class="cap" style="margin-top:1.5mm">Nombre de notes, '+R.ents.length+' au total.</p></section>'+
+ '<section><h2>Heure des notes</h2>'+hbarSVG([['0 h – 6 h',mom[0]],['6 h – 12 h',mom[1]],['12 h – 18 h',mom[2]],['18 h – 24 h',mom[3]]],cw,'Nombre de notes selon l\u2019heure')+'<p class="cap" style="margin-top:1.5mm">Heure à laquelle la note a été prise.</p></section></div></div>'+
+ '<section><h2>Notes et contexte noté, jour par jour</h2>'+(ctx?friseSVG(R,vw)+'<p class="cap" style="margin-top:1.5mm">Case foncée : oui ; case vide : non ; case hachurée : non renseigné. Simple juxtaposition dans le temps : elle n\u2019établit aucun lien de cause.</p>':'<p class="warn">Contexte de la journée non noté : seule la page 1 et le calendrier ci-dessus décrivent les notes.</p>')+'</section>'+
+ '<section><h2>Comment lire cette page</h2><ul class="notes"><li>Mêmes notes et même période que la page 1, prises par la personne elle-même.</li><li>Graphiques descriptifs : aucune moyenne glissante, courbe de tendance, seuil ni interprétation.</li></ul></section>'+
+ '<div class="foot"><span>Notenca, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.</span><span>Page 2 / 2</span></div></article>'}
+function relPages(k,vw){return S.p2?sheetHTML(k).replace('<span>Page 1 / 1</span>','<span>Page 1 / 2</span>')+sheet2HTML(k,vw):sheetHTML(k)}
+function drawPages(){$('rPages').innerHTML=[['0','Page 1 seule'],['1','Avec la page graphique']].map(([v,l])=>'<button type="button" class="chip" data-p="'+v+'" aria-pressed="'+(+!!S.p2===+v)+'">'+l+'</button>').join('')}
+addEventListener('beforeprint',()=>{if(S?.p2&&rSym&&!$('v-releve').hidden)$('sheetWrap').innerHTML=relPages(rSym,688)});
+addEventListener('afterprint',()=>{if(S?.p2&&rSym&&!$('v-releve').hidden)$('sheetWrap').innerHTML=relPages(rSym)});
+$('rPages').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.p2=b.dataset.p==='1';persist();drawRel()});
 function relSyms(){return[...new Set(S.entries.filter(e=>!forced(e)).map(e=>e.s))]}
 function drawRel(){
  const ks=relSyms();
@@ -895,11 +955,11 @@ function drawRel(){
  $('rDl').disabled=$('rCopy').disabled=$('rQs').disabled=false;
  if(!$('rNames').contains(document.activeElement)){$('rNames').hidden=!!(S.first&&S.last);$('rFirst').value=S.first||'';$('rLast').value=S.last||''}
  if(document.activeElement!==$('rQs'))$('rQs').value=S.qs[rSym]||'';
- $('sheetWrap').innerHTML=sheetHTML(rSym)}
+ drawPages();$('sheetWrap').innerHTML=relPages(rSym)}
 $('rSyms').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;rSym=b.dataset.k;$('rQs').value=S.qs[rSym]||'';drawRel()});
 for(const id of['rWins','rArcs'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;rWin=b.dataset.w;drawRel()});
-let qT=0;$('rQs').addEventListener('input',()=>{if(!rSym)return;S.qs[rSym]=$('rQs').value;persist();clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=sheetHTML(rSym)},300)});
-let rsT=0;const ro=new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!$('v-releve').hidden&&rSym)$('sheetWrap').innerHTML=sheetHTML(rSym)},150)});ro.observe($('sheetWrap'));
+let qT=0;$('rQs').addEventListener('input',()=>{if(!rSym)return;S.qs[rSym]=$('rQs').value;persist();clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=relPages(rSym)},300)});
+let rsT=0;const ro=new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!$('v-releve').hidden&&rSym)$('sheetWrap').innerHTML=relPages(rSym)},150)});ro.observe($('sheetWrap'));
 function relText(k){
  const{W,end}=win(),R=compute(k,W,end),L=[];
  L.push('Relevé : '+nm(k),'Patient : '+(fullName()||'________________'),'Période : '+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' jours)'+(S.demo?' · DONNÉES FICTIVES':''),'');
@@ -923,7 +983,7 @@ async function save(name,data,msgEl){
  catch(err){msgEl.textContent=err?.name==='AbortError'?'Enregistrement annulé.':'Enregistrement impossible : utilisez la copie.'}}
 const stamp=()=>ymd(new Date());
 $('rDl').addEventListener('click',()=>{
- const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relevé '+esc(nm(rSym))+' '+stamp()+'</title><style>body{margin:0;background:#dfe6e6;padding:16px}@media print{body{padding:0;background:#fff}}'+$('sheetCss').textContent+'</style></head><body>'+sheetHTML(rSym)+'</body></html>';
+ const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relevé '+esc(nm(rSym))+' '+stamp()+'</title><style>body{margin:0;background:#dfe6e6;padding:16px}@media print{body{padding:0;background:#fff}}'+$('sheetCss').textContent+'</style></head><body>'+relPages(rSym,688)+'</body></html>';
  save('releve-'+(rSym.normalize('NFD').replace(/[^\w]+/g,'-').toLowerCase())+'-'+stamp()+'.html',html,$('rMsg'))});
 
 function csv(){
@@ -939,13 +999,23 @@ const real=()=>S.entries.some(e=>!e.ex)||Object.values(S.days).some(c=>!c.ex);
 $('exCsv').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à exporter (l\'exemple n\'est pas exporté).';return}save('notenca-observations-'+stamp()+'.csv','\ufeff'+csv(),$('exMsg'))});
 $('exJson').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à sauvegarder (l\'exemple n\'est pas exporté).';return}save('notenca-observations-'+stamp()+'.json',backup(),$('exMsg'))});
 $('cpCsv').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('exMsg').textContent='CSV copié.',()=>$('exMsg').textContent='Copie refusée par le navigateur.')});
+const isYmd=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&ymd(pd(s))===s;
+const isNb=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+function impDays(o){const r={};if(!isObj(o))return r;
+ for(const[k,c]of Object.entries(o)){if(!isYmd(k)||!isObj(c))continue;const x={};
+  if(isNb(c.sl,4,9))x.sl=c.sl;for(const f of['rep','alc','med'])if(typeof c[f]==='boolean')x[f]=c[f];
+  if(Object.keys(x).length)r[k]=x}
+ return r}
+const impQs=o=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([,v])=>typeof v==='string')):{};
+const impArcs=a=>Array.isArray(a)?a.filter(x=>isObj(x)&&isYmd(x.start)&&isYmd(x.end)&&isNb(x.days,1,9999)).map(x=>({start:x.start,end:x.end,days:x.days,at:Number.isFinite(x.at)?x.at:Date.now()})):[];
 $('imp').addEventListener('change',async()=>{
  const f=$('imp').files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(o.format!=='carnet-observations'||!Array.isArray(o.entrees))throw 0;
   ask('Restaurer cette sauvegarde ?','Elle contient '+o.entrees.length+' notes. Elle remplace tout le contenu actuel du carnet.','Restaurer',()=>{
    S.entries=o.entrees.map(e=>{const x={id:String(e.id),s:String(e.ressenti_cle),i:Math.max(1,Math.min(5,+e.intensite|0)),t:Date.parse(e.horodatage),n:String(e.remarque||'')};if(e.forcee)x.f=1;return x}).filter(e=>!isNaN(e.t));
-   S.days=o.contexte_jours||{};S.custom=Array.isArray(o.symptomes_perso)?o.symptomes_perso.map(String):[];S.qs=o.questions||{};if(o.periode?.end)S.per=o.periode;S.first=String(o.prenom||'');S.last=String(o.nom||'');S.archives=Array.isArray(o.rendez_vous_passes)?o.rendez_vous_passes:[];S.demo=false;
+   S.days=impDays(o.contexte_jours);S.custom=Array.isArray(o.symptomes_perso)?o.symptomes_perso.map(String):[];S.qs=impQs(o.questions);if(isObj(o.periode)&&isYmd(o.periode.end)&&isNb(o.periode.days,1,9999))S.per={end:o.periode.end,days:o.periode.days};S.first=String(o.prenom||'');S.last=String(o.nom||'');S.archives=impArcs(o.rendez_vous_passes);S.demo=false;
    persist();drawAll();$('exMsg').textContent='Sauvegarde restaurée : '+S.entries.length+' notes.'})}
  catch(e){$('exMsg').textContent='Ce fichier n\'est pas une sauvegarde de ce carnet.'}
  $('imp').value=''});
@@ -960,12 +1030,12 @@ function drawSets(){
  $('sUnlock').hidden=$('sRelock').hidden=!CK;
  const{start,end}=per();
  $('rdvInfo').textContent=(over()?'Rendez-vous du '+dNum(end)+' passé.':'Prochain rendez-vous : '+dNum(end)+'.')+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
- $('arcList').innerHTML=S.archives.length?'<p class="mute" style="margin-top:12px">Rendez-vous passés (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+a.days+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer ce rendez-vous de la liste">Retirer</button></li>').join('')+'</ul>':''}
+ $('arcList').innerHTML=S.archives.length?'<p class="mute" style="margin-top:12px">Rendez-vous passés (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer ce rendez-vous de la liste">Retirer</button></li>').join('')+'</ul>':''}
 $('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);persist();drawSets();toast('Rendez-vous retiré de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));
 $('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
 $('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{S.days={};persist();drawAll();toast('Contexte effacé.')}));
-for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=sheetHTML(rSym)},300)}});
+for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{$('sheetWrap').innerHTML=relPages(rSym)},300)}});
 $('sLock').addEventListener('click',()=>{$('code1').value=$('code2').value='';$('codeErr').hidden=true;$('dlgCode').showModal()});
 $('fCode').addEventListener('submit',async e=>{
  if(e.submitter?.value!=='ok')return;
@@ -1016,6 +1086,12 @@ function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if
 $('rPrint').addEventListener('click',()=>{try{window.print()}catch(e){$('rMsg').textContent='Impression indisponible : téléchargez le relevé.'}});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('instRow').hidden=true;
 $('instBtn').addEventListener('click',()=>$('dlgInst').showModal());
+let instEv=null;const instLbl=$('instBtn').textContent,instShow=v=>{$('instNow').hidden=$('instDirect').hidden=!v;$('instBtn').textContent=v?"Autres façons d'installer":instLbl};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instShow(true)});
+const instGo=async()=>{if(!instEv)return;const ev=instEv;instEv=null;instShow(false);try{await ev.prompt()}catch(e){}};
+$('instNow').addEventListener('click',instGo);$('instNow2').addEventListener('click',instGo);
+addEventListener('appinstalled',()=>{instEv=null;instShow(false);$('instRow').hidden=true;if($('dlgInst').open)$('dlgInst').close();toast('Notenca est installée sur cet appareil.')});
+if(/[?&]installer(?:[=&]|$)/.test(location.search)&&!$('instRow').hidden)setTimeout(()=>{if(!$('dlgInst').open)$('dlgInst').showModal()},300);
 navigator.storage?.persist?.().then(ok=>{window.__persist=ok}).catch(()=>{});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{const i=document.getElementById('swInfo');if(i)i.textContent='Disponible hors ligne.'}).catch(()=>{});
 boot();
