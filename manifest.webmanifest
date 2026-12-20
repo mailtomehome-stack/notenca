@@ -1,6 +1,6 @@
 {
-  "name": "Notito",
-  "short_name": "Notito",
+  "name": "Noticito",
+  "short_name": "Noticito",
   "lang": "fr",
   "description": "Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.",
   "start_url": "./#noter",
