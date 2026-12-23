@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mGmEDoy4QKH1HrUqs9w0eJoPwoADn0hyMaCdlh9NEV8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/P46/ak35rqYKoDkLb1g00JZ+hVtisSDkL3y/O5TlpU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -290,6 +290,8 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 #consent .box{margin:0;padding:18px 16px;flex:1 0 auto;display:flex;flex-direction:column}
 #consent .g{flex:1 1 auto;display:flex;flex-direction:column;gap:12px}#consent .g>*{margin:0}#consent h2{font-size:22px;line-height:1.2}#consent h2:focus{outline:0}
 .pt{display:flex;gap:12px;font-size:15.5px;line-height:1.38}.pt svg{color:light-dark(#4b7d12,#76b82a)}
+@media(max-width:760px) and (max-height:630px){#consent .pt:nth-of-type(2),#consent .pt:nth-of-type(3){display:none}}
+.viv{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.38}
 #consent blockquote{padding:0;border:0;background:none;font-size:15px;line-height:1.38}#consent label.chk{font-size:15px;line-height:1.35;padding:11px;gap:10px}#consent .lab{display:block}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){
@@ -313,7 +315,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 @media(max-width:760px) and (max-height:700px){
  main>section.band{padding-block:10px}main>section>.wrap,.col,.cols,#stepScale,#stepSaved,.closed,.set>div>section{gap:9px}
  header.band{min-height:56px;padding-block:5px}.tile{font-size:14px;gap:3px}.tile svg{width:28px;height:28px}.tiles{gap:8px}.line{min-height:46px;padding:3px 12px}.ask{font-size:18px}.hint{font-size:14px;padding:7px 10px}
- .lines{gap:5px}.tiles.many .tile{font-size:12px;padding:2px}.tiles.many svg:has(circle[r="4"]){display:none}#v-apropos .ab-card{padding:8px 12px}#consent{padding:8px 12px}#consent>.wrap{gap:8px}#consent .box{padding:13px 14px}#consent .g{gap:9px}#consent h2{font-size:20px}.pt,#consent label.chk,#consent blockquote{font-size:14px}#consent label.chk{padding:9px}#consent small{font-size:13px}
+ .lines{gap:5px}.tiles.many .tile{font-size:12px;padding:2px}.tiles.many svg:has(circle[r="4"]){display:none}#v-apropos .ab-card{padding:8px 12px}#consent{padding:8px 12px}#consent>.wrap{gap:8px}#consent .box{padding:13px 14px}#consent .g{gap:9px}#consent h2{font-size:20px}.pt,.viv,#consent label.chk,#consent blockquote{font-size:14px}.viv{padding:7px 10px;line-height:1.34}#consent .g[data-g="1"]{gap:7px}#consent .g[data-g="1"]>.mute{line-height:1.38}#consent label.chk{padding:9px}#consent small{font-size:13px}
  footer.band{padding-block:2px;font-size:12.5px}.empty>svg{width:44px;height:44px}.card{padding:11px}
 }
 @media(min-width:761px){
@@ -418,6 +420,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
     <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><span><b>Vous retrouvez.</b> Vos ressentis et leur intensité, réunis en un relevé clair.</span></div>
     <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Vous arrêtez.</b> Le carnet se met en pause à la fin de la période choisie.</span></div>
     <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Vous gardez la main.</b> Vos notes restent sur cet appareil, dans ce navigateur. Rien n'est envoyé. Vous pouvez tout exporter ou tout effacer.</span></div>
+    <p class="viv"><b>« C'était quand, déjà ? »</b> En consultation, le temps est parfois compté et la mémoire, capricieuse. Votre relevé peut vous aider à mieux décrire ce que vous vivez. Le montrer ou non ? À vous de voir.</p>
     <p class="mute">Le carnet ne pose aucun diagnostic et ne produit ni alerte ni score. Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
     <button type="button" class="pri wide push" id="gN1">Commencer</button>
    </div>
@@ -634,7 +637,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
      <p>© 2026 Dominique Casoni. Notenca, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.11.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.11.1. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -1343,7 +1346,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.11.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.11.1',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
