@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JeAJlPwxFy/+DZrzk3P9+/V7Acbsz7mfGS644pU4Bww='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mGmEDoy4QKH1HrUqs9w0eJoPwoADn0hyMaCdlh9NEV8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
-<meta name="description" content="Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.">
+<meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -413,29 +413,29 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
   <div class="prog" id="gProg" aria-hidden="true"><i></i><i></i><i></i></div>
   <form class="box" id="fConsent">
    <div class="g" data-g="1">
-    <h2 tabindex="-1">Noter sans effort, en parler simplement</h2>
+    <h2 tabindex="-1">Noter sans effort, s'y retrouver simplement</h2>
     <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span><b>Vous notez.</b> Un ressenti, une intensité : deux touches.</span></div>
-    <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><span><b>Vous remettez.</b> Un relevé pour votre médecin, avec vos questions.</span></div>
-    <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Vous arrêtez.</b> Le carnet se met en pause après le rendez-vous.</span></div>
+    <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><span><b>Vous retrouvez.</b> Vos ressentis et leur intensité, réunis en un relevé clair.</span></div>
+    <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Vous arrêtez.</b> Le carnet se met en pause à la fin de la période choisie.</span></div>
     <div class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Vous gardez la main.</b> Vos notes restent sur cet appareil, dans ce navigateur. Rien n'est envoyé. Vous pouvez tout exporter ou tout effacer.</span></div>
-    <p class="mute">Le carnet ne pose aucun diagnostic et ne produit ni alerte ni score.</p>
+    <p class="mute">Le carnet ne pose aucun diagnostic et ne produit ni alerte ni score. Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
     <button type="button" class="pri wide push" id="gN1">Commencer</button>
    </div>
    <div class="g" data-g="2" hidden>
     <h2 tabindex="-1">Votre accord</h2>
-    <blockquote>Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</blockquote>
-    <label class="chk"><input type="checkbox" id="cOk"><span>J'accepte que ce carnet enregistre, sur cet appareil, les observations de santé que j'y note, pour préparer un relevé destiné à mon médecin.</span></label>
+    <blockquote>Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</blockquote>
+    <label class="chk"><input type="checkbox" id="cOk"><span>J'accepte que ce carnet enregistre, sur cet appareil, les observations de santé que j'y note, pour les réunir en un relevé personnel.</span></label>
     <label class="chk"><input type="checkbox" id="cCtx"><span><b>Facultatif.</b> Noter aussi le contexte de mes journées (durée de la nuit, repas sauté, alcool, médicament contre la douleur), pour le faire figurer dans le relevé.</span></label>
     <small>Vous pouvez retirer votre accord à tout moment, dans Réglages.</small>
     <button type="button" class="pri wide push" id="gN2" disabled>Continuer</button>
    </div>
    <div class="g" data-g="3" hidden>
-    <h2 tabindex="-1">Votre relevé et votre rendez-vous</h2>
+    <h2 tabindex="-1">Votre nom et votre période</h2>
     <div class="names"><div><label for="cFirst">Prénom</label><input type="text" id="cFirst" maxlength="40" autocomplete="given-name"></div><div><label for="cLast">Nom</label><input type="text" id="cLast" maxlength="40" autocomplete="family-name"></div></div>
     <small>Ils figurent en tête du relevé et restent sur cet appareil.</small>
-    <div><label class="lab" for="cEnd">Date du rendez-vous</label><input type="date" id="cEnd" required></div>
-    <div><p class="lab">Noter pendant</p><div class="chips" id="cDays" role="group" aria-label="Durée du carnet avant le rendez-vous"><button type="button" class="chip" data-d="15">15 j</button><button type="button" class="chip" data-d="30">30 j</button><button type="button" class="chip" data-d="60">60 j</button><button type="button" class="chip" data-d="90">90 j</button></div></div>
-    <small>Date inconnue ? Gardez celle-ci, vous la changerez en touchant « Rendez-vous ».</small>
+    <div><label class="lab" for="cEnd">Fin de la période</label><input type="date" id="cEnd" required></div>
+    <div><p class="lab">Noter pendant</p><div class="chips" id="cDays" role="group" aria-label="Durée du carnet"><button type="button" class="chip" data-d="15">15 j</button><button type="button" class="chip" data-d="30">30 j</button><button type="button" class="chip" data-d="60">60 j</button><button type="button" class="chip" data-d="90">90 j</button></div></div>
+    <small>Pas de date en tête ? Gardez celle-ci, vous la changerez en touchant le bouton en haut de l'écran.</small>
     <div class="push" style="display:grid;gap:4px"><button class="pri wide" id="cGo" disabled>Ouvrir mon carnet</button><button type="button" class="lk" id="cDemo" disabled>Voir d'abord un exemple</button></div>
    </div>
   </form>
@@ -448,7 +448,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 <header class="band">
  <button type="button" class="back" id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
  <div class="ttl"><small id="crumb">Notenca</small><h1 id="scrT" tabindex="-1">Noter</h1></div>
- <button type="button" class="rdv" id="pEdit"><span>Rendez-vous</span><b id="pLeft"></b></button>
+ <button type="button" class="rdv" id="pEdit"><span>Mon carnet</span><b id="pLeft"></b></button>
 </header>
 <div class="track"><i id="pBar" style="width:0"></i></div>
 
@@ -469,8 +469,8 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
     <div class="hint" id="hint" hidden><b>1</b><span>Touchez ce que vous ressentez. L'intensité viendra ensuite.</span></div>
     <div class="closed" id="closed" hidden>
      <p>Le carnet s'arrête ici pour ne pas devenir une surveillance sans fin. Vos notes et votre relevé restent disponibles.</p>
-     <div class="lines"><button type="button" class="line " id="seeRel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><span><b>Revoir le relevé</b><small>Celui de cette période</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="extend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Prolonger de 7 jours</b><small>Si le rendez-vous est repoussé</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="force"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span><b>Forcer une note</b><small>Marquée « hors période », hors du relevé</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-     <button type="button" class="pri wide push" id="newP">Noter un nouveau rendez-vous</button>
+     <div class="lines"><button type="button" class="line " id="seeRel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><span><b>Revoir le relevé</b><small>Celui de cette période</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="extend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Prolonger de 7 jours</b><small>Pour continuer encore un peu</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="force"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span><b>Forcer une note</b><small>Marquée « hors période », hors du relevé</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+     <button type="button" class="pri wide push" id="newP">Commencer une nouvelle période</button>
     </div>
     <div class="tiles" id="tiles" role="group" aria-label="Ressenti"></div>
 
@@ -522,29 +522,29 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
  <!-- RELEVÉ : choisir, questions, remettre -->
  <section class="band" id="v-releve" data-view hidden>
   <div class="wrap">
-   <ol class="steps" id="rSteps"><li>1. Choisir</li><li>2. Questions</li><li>3. Remettre</li></ol>
+   <ol class="steps" id="rSteps"><li>1. Choisir</li><li>2. À retenir</li><li>3. Mon relevé</li></ol>
    <div class="cols rel" id="rBody">
     <div class="col">
      <div class="col" data-r="">
       <div class="bar" role="group" aria-label="Ressenti du relevé"><span class="lbl">Quel ressenti ?</span><div class="chips" id="rSyms"></div></div>
       <div class="bar" role="group" aria-label="Période du relevé"><span class="lbl">Quelle période ?</span><div class="chips" id="rWins"></div></div>
       <div class="bar" role="group" aria-label="Pages du relevé"><span class="lbl">Combien de pages ?</span><div class="chips" id="rPages"></div></div>
-      <div id="rArcBar" hidden><button type="button" class="line " data-go="releve/passes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Rendez-vous passés</b><small id="rArcInfo"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <button type="button" class="pri wide push" data-go="releve/questions">Continuer vers mes questions</button>
+      <div id="rArcBar" hidden><button type="button" class="line " data-go="releve/passes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Périodes passées</b><small id="rArcInfo"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <button type="button" class="pri wide push" data-go="releve/questions">Continuer</button>
      </div>
      <div class="col" data-r="passes" hidden>
-      <p class="ask">Quel rendez-vous passé ?</p>
+      <p class="ask">Quelle période passée ?</p>
       <div class="lines" id="rArcs"></div>
      </div>
      <div class="col" data-r="questions" hidden>
       <div class="card" id="rNames" hidden><p style="margin:0 0 8px"><b>Ajoutez vos prénom et nom</b> : ils figurent en tête du relevé.</p><div class="names"><div><label for="rFirst">Prénom</label><input type="text" id="rFirst" maxlength="40" autocomplete="given-name"></div><div><label for="rLast">Nom</label><input type="text" id="rLast" maxlength="40" autocomplete="family-name"></div></div></div>
-      <label class="ask" for="rQs">Que voulez-vous demander ?</label>
-      <p class="mute">Une question par ligne, pour ce ressenti. Elles figurent telles quelles sur le relevé. Vous pouvez aussi passer.</p>
-      <textarea id="rQs" placeholder="Ex. : Faut-il continuer ce carnet, et combien de temps ?"></textarea>
+      <label class="ask" for="rQs">Que voulez-vous retenir ?</label>
+      <p class="mute">Une idée par ligne, pour ce ressenti. Elles figurent telles quelles sur le relevé. Vous pouvez aussi passer.</p>
+      <textarea id="rQs" placeholder="Ex. : Semaine chargée, deux soirées tardives."></textarea>
       <button type="button" class="pri wide push" data-go="releve/remettre">Voir mon relevé</button>
      </div>
      <div class="col" data-r="remettre" hidden>
-      <p class="ask desk">Votre relevé est prêt</p><p class="mute desk">Relisez-le, puis choisissez comment le remettre.</p>
+      <p class="ask desk">Votre relevé est prêt</p><p class="mute desk">Relisez-le, puis gardez-le sous la forme qui vous convient.</p>
       <button type="button" class="pri wide" id="rDl">Enregistrer ou partager</button>
       <div class="acts even"><button type="button" id="rPrint">Imprimer</button><button type="button" id="rCopy">Copier en texte</button></div>
       <small id="rMsg" role="status"></small>
@@ -553,7 +553,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
     </div>
     <div class="col" id="rPrev"><div class="sheetwrap" id="sheetWrap" role="button" tabindex="0" aria-label="Agrandir le relevé"></div><p class="mute" style="text-align:center">Touchez la page pour l'agrandir.</p></div>
    </div>
-   <div class="empty" id="relE" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se prépare ici pour votre médecin.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="lk" id="relDemo">Voir un exemple</button></div>
+   <div class="empty" id="relE" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se compose ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="lk" id="relDemo">Voir un exemple</button></div>
   </div>
  </section>
 
@@ -561,15 +561,15 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
  <section class="band" id="v-reglages" data-view hidden>
   <div class="wrap">
    <div class="set">
-    <div class="lines" id="setList" style="align-content:start"><button type="button" class="line " data-go="reglages/rdv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Rendez-vous</b><small id="lRdv"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/nom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Mon nom</b><small id="lNom"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/journee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Ma journée</b><small id="lCtx"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Code de verrouillage</b><small id="lCode"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span><b>Mes données</b><small>Sauvegarder, exporter, restaurer</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line" id="lInst" data-go="reglages/installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span><b>Installer l'appli</b><small>Sur l'écran d'accueil</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line red" data-go="reglages/effacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></svg><span><b>Tout effacer</b><small>Données ou accord</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="lines" id="setList" style="align-content:start"><button type="button" class="line " data-go="reglages/rdv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Période du carnet</b><small id="lRdv"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/nom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Mon nom</b><small id="lNom"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/journee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Ma journée</b><small id="lCtx"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Code de verrouillage</b><small id="lCode"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span><b>Mes données</b><small>Sauvegarder, exporter, restaurer</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line" id="lInst" data-go="reglages/installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span><b>Installer l'appli</b><small>Sur l'écran d'accueil</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line red" data-go="reglages/effacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></svg><span><b>Tout effacer</b><small>Données ou accord</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="setBody" class="col">
      <section data-s="rdv" hidden>
       <p id="rdvInfo"></p>
-      <div class="lines rdvb"><button type="button" class="pri wide" id="sMod">Modifier</button><button type="button" class="wide" id="sRdv">Nouveau rendez-vous</button></div>
+      <div class="lines rdvb"><button type="button" class="pri wide" id="sMod">Modifier</button><button type="button" class="wide" id="sRdv">Nouvelle période</button></div>
       <div id="arcList"></div>
      </section>
      <section data-s="nom" hidden>
-      <p class="mute">Ils figurent en tête de chaque relevé remis au médecin.</p>
+      <p class="mute">Ils figurent en tête de chaque relevé.</p>
       <div><label for="sFirst">Prénom</label><input type="text" id="sFirst" maxlength="40" autocomplete="given-name"></div>
       <div><label for="sLast">Nom</label><input type="text" id="sLast" maxlength="40" autocomplete="family-name"></div>
       <p class="mute">Enregistré au fil de la frappe.</p>
@@ -596,7 +596,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
       <div class="lines" id="instRow"><button type="button" class="pri wide" id="instNow" hidden>Installer Notenca</button><button type="button" class="wide" id="instBtn">Installer Notenca sur l'écran d'accueil</button></div>
      </section>
      <section data-s="effacer" hidden>
-      <p>Supprime toutes les notes, le contexte, les questions et la période de cet appareil. Retirer votre accord fait la même chose et vous ramène à l'écran d'accueil.</p>
+      <p>Supprime toutes les notes, le contexte, les lignes « À retenir » et la période de cet appareil. Retirer votre accord fait la même chose et vous ramène à l'écran d'accueil.</p>
       <p class="mute" id="consentInfo"></p>
       <button type="button" class="danger wide" id="wipe">Supprimer toutes mes données</button><button type="button" class="danger wide" id="revoke">Retirer mon accord</button>
      </section>
@@ -610,14 +610,14 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
    <h2 class="desk">À propos</h2>
    <div class="chips mob" id="abSeg" role="group" aria-label="Volets"><button type="button" class="chip" data-u="">Le principe</button><button type="button" class="chip" data-u="merci">Un merci</button><button type="button" class="chip" data-u="droits">Droits</button></div>
    <div class="ab-hero">
-    <div><b class="brand">Notenca</b><p class="motto">Noter sans effort. Se souvenir sans peine. <em>En parler simplement.</em></p></div>
-    <p class="txt">Entre deux rendez-vous, les détails s'estompent : quel jour, quelle intensité, après quoi. Ce carnet les recueille au fil des jours, à votre rythme, puis les rassemble en une page pour votre médecin. Il ne pose aucun diagnostic et ne donne ni alerte ni score : il garde ce que vous choisissez de noter, et rien d'autre.</p>
+    <div><b class="brand">Notenca</b><p class="motto">Noter sans effort. Se souvenir sans peine. <em>S'y retrouver simplement.</em></p></div>
+    <p class="txt">Au fil des jours, les détails s'estompent : quel jour, quelle intensité, après quoi. Ce carnet les recueille à votre rythme, puis les rassemble en un relevé clair. Il ne pose aucun diagnostic et ne donne ni alerte ni score : il garde ce que vous choisissez de noter, et rien d'autre. Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
    </div>
    <div class="ab-cards">
     <div class="ab-card"><span class="n">01</span><h3>Noter</h3><p class="lead">Deux touches, c'est noté.</p><p>Une icône, puis une intensité de 1 à 5. Une remarque si vous le souhaitez, au clavier ou à la voix.</p></div>
     <div class="ab-card"><span class="n">02</span><h3>Garder</h3><p class="lead">Vos notes restent chez vous.</p><p>Sans compte ni serveur, tout demeure sur cet appareil, chiffré par un code si vous le voulez. Exporter, effacer : vous gardez la main.</p></div>
-    <div class="ab-card"><span class="n">03</span><h3>Remettre</h3><p class="lead">Une page pour votre médecin.</p><p>Le relevé réunit les jours, les intensités et vos questions. Il prépare l'échange, sans jamais remplacer l'avis de votre médecin.</p></div>
-    <div class="ab-card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Il couvre la période qui précède votre rendez-vous, puis se met en pause : on observe pour en parler, non pour s'inquiéter.</p></div>
+    <div class="ab-card"><span class="n">03</span><h3>Retrouver</h3><p class="lead">Vos ressentis, en une page.</p><p>Le relevé réunit les jours, les intensités et ce que vous voulez retenir. Il ne remplace jamais l'avis d'un médecin.</p></div>
+    <div class="ab-card"><span class="n">04</span><h3>S'arrêter</h3><p class="lead">Un suivi qui a une fin.</p><p>Il couvre la période que vous avez choisie, puis se met en pause : on observe pour s'y retrouver, non pour s'inquiéter.</p></div>
    </div>
    <div class="ab-low">
     <div class="ab-box" id="abMerci">
@@ -633,7 +633,8 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
      <h3>Droits et contact</h3>
      <p>© 2026 Dominique Casoni. Notenca, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
-     <p class="mute">Version 1.10.3. <span id="swInfo"></span></p>
+     <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
+     <p class="mute">Version 1.11.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -653,14 +654,14 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 <dialog id="dlgP">
  <form method="dialog" id="fP">
   <h3 id="pTitle">Période du carnet</h3>
-  <label for="pEnd">Date du rendez-vous</label>
+  <label for="pEnd">Fin de la période</label>
   <input type="date" id="pEnd" required>
-  <label for="pDays">Durée (jours avant le rendez-vous)</label>
+  <label for="pDays">Durée (en jours, jusqu'à cette date)</label>
   <div class="chips" id="pPre" role="group" aria-label="Durées proposées" style="margin:4px 0">
    <button type="button" class="chip" data-d="15">15 j</button><button type="button" class="chip" data-d="30">30 j</button><button type="button" class="chip" data-d="60">60 j</button><button type="button" class="chip" data-d="90">90 j</button>
   </div>
   <input type="number" id="pDays" min="3" max="90" step="1" required aria-label="Autre durée, en jours">
-  <p class="mute" id="pArcNote" hidden>Le rendez-vous précédent est passé : sa période sera archivée, avec son relevé, dans l'onglet Relevé.</p>
+  <p class="mute" id="pArcNote" hidden>La période précédente est terminée : elle sera archivée, avec son relevé, dans l'onglet Relevé.</p>
   <div class="acts"><button class="pri" value="ok">Enregistrer</button><button value="cancel" formnovalidate>Annuler</button></div>
  </form>
 </dialog>
@@ -710,14 +711,14 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 <dialog id="dlgRules" aria-labelledby="rulT">
  <form method="dialog"><h3 id="rulT">Comment le relevé est établi</h3>
     <ul class="rules">
-     <li><b>Validé.</b> Prénom et nom du patient en tête du relevé.</li>
+     <li><b>Validé.</b> Vos prénom et nom en tête du relevé.</li>
      <li><b>Validé.</b> Un seul ressenti par relevé.</li>
      <li><b>Validé.</b> Les coïncidences ne s'affichent qu'à partir de 5 jours concernés, avec la mention « effectif faible » sous 10.</li>
      <li><b>Validé.</b> Seuils : nuit de moins de 6 h, repas sauté le jour même, alcool la veille.</li>
      <li><b>Validé.</b> Les notes forcées hors période restent hors du relevé.</li>
      <li><b>Hypothèse.</b> Chaque coïncidence figure à côté de sa fréquence sur tous les jours renseignés.</li>
      <li><b>Hypothèse.</b> Le médicament contre la douleur figure en simple décompte de jours.</li>
-     <li><b>Hypothèse.</b> « Période du carnet » couvre les jours avant le rendez-vous jusqu'à aujourd'hui ; 15, 30, 60 ou 90 jours finissent aujourd'hui ; un rendez-vous passé garde le relevé de sa période. Le relevé compte les jours plutôt que les notes.</li>
+     <li><b>Hypothèse.</b> « Période du carnet » va du premier jour de la période jusqu'à aujourd'hui ; 15, 30, 60 ou 90 jours finissent aujourd'hui ; une période passée garde son relevé. Le relevé compte les jours plutôt que les notes.</li>
     </ul>
   <button class="pri wide" value="ok">Compris</button></form>
 </dialog>
@@ -832,7 +833,7 @@ $('cDays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(
 $('gN1').addEventListener('click',()=>go('accueil/2'));
 $('gN2').addEventListener('click',()=>{if($('cOk').checked)go('accueil/3')});
 $('gBack').addEventListener('click',()=>{const p=gStep()===3?'accueil/2':'accueil/1';if(history.state?.p===p||(p==='accueil/1'&&history.state?.p==='noter'))history.back();else go(p,true)});
-function giveConsent(){S.first=$('cFirst').value.trim();S.last=$('cLast').value.trim();S.per={end:$('cEnd').value,days:gDays};S.consent={at:Date.now(),ctx:$('cCtx').checked,text:'Carnet personnel pour noter vos observations et en remettre un relevé à votre médecin.'}}
+function giveConsent(){S.first=$('cFirst').value.trim();S.last=$('cLast').value.trim();S.per={end:$('cEnd').value,days:gDays};S.consent={at:Date.now(),ctx:$('cCtx').checked,text:'Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.'}}
 $('fConsent').addEventListener('submit',e=>{e.preventDefault();if($('cGo').disabled||gStep()!==3)return;giveConsent();persist();go('noter',true);start()});
 $('cDemo').addEventListener('click',()=>{if($('cDemo').disabled)return;giveConsent();S.consent.ctx=true;loadDemo();persist();go('noter',true);start()});
 
@@ -857,7 +858,7 @@ function loadDemo(){
   prevAlc=alc}
  S.entries=E;S.days=D;S.demo=true;S.per={end:ymd(addD(t0(),10)),days:30};
  S.archives=[{start:ymd(addD(t0(),-66)),end:ymd(addD(t0(),-36)),days:30,at:Date.now(),ex:1}];
- S.qs={tete:'Faut-il continuer ce carnet, et combien de temps ?'}}
+ S.qs={tete:'Semaine chargée, deux soirées tardives.'}}
 function clearDemo(quiet){
  if(!S.demo)return;
  S.entries=S.entries.filter(e=>!e.ex);
@@ -870,7 +871,7 @@ $('demoClear').addEventListener('click',()=>clearDemo());
 const VIEWS=['noter','carnet','releve','reglages','apropos'];
 const SUB={noter:['intensite','note','journee'],releve:['questions','remettre','passes'],reglages:['rdv','nom','journee','code','donnees','installer','effacer'],apropos:['merci','droits']};
 const TT={noter:'Noter',carnet:'Carnet',releve:'Relevé',reglages:'Réglages',apropos:'À propos','noter/intensite':'Intensité','noter/note':"C'est noté",'noter/journee':'Ma journée',
- 'releve/questions':'Questions','releve/remettre':'Remettre','releve/passes':'Archives','reglages/rdv':'Rendez-vous','reglages/nom':'Mon nom','reglages/journee':'Ma journée','reglages/code':'Code','reglages/donnees':'Mes données','reglages/installer':"Installer l'appli",'reglages/effacer':'Tout effacer'};
+ 'releve/questions':'À retenir','releve/remettre':'Mon relevé','releve/passes':'Archives','reglages/rdv':'Période','reglages/nom':'Mon nom','reglages/journee':'Ma journée','reglages/code':'Code','reglages/donnees':'Mes données','reglages/installer':"Installer l'appli",'reglages/effacer':'Tout effacer'};
 const wideQ=matchMedia('(min-width:761px)');
 function cur(){
  let[v,u='']=location.hash.slice(1).split('/');
@@ -931,14 +932,14 @@ const dayMonth=d=>dShort(d).replace(/^1 /,'1er ');
 function drawPer(){
  const{start,end}=per(),today=t0(),total=S.per.days;
  const done=Math.min(total,Math.max(0,Math.round((today-start)/864e5)+1)),left=Math.round((end-today)/864e5);
- const lf=left>1?'J-'+left:left===1?'Demain':left===0?"Aujourd'hui":'Passé';
- $('pLeft').textContent=lf;$('pEdit').setAttribute('aria-label','Rendez-vous du '+dayMonth(end)+' : '+lf+'. '+(left<0?'Noter le suivant':'Modifier'));
+ const lf=left<0?'En pause':today<start?'Dès le '+dayMonth(start):'Jour '+done+' sur '+total;
+ $('pLeft').textContent=lf;$('pEdit').setAttribute('aria-label','Mon carnet : '+lf+'. '+(left<0?'Période terminée le '+dayMonth(end)+'. Commencer une nouvelle période':'Fin de la période le '+dayMonth(end)+'. Modifier'));
  $('pBar').style.width=(100*done/total)+'%';
  const[v,u]=cur(),o=over()&&!force,home=v==='noter'&&(!u||u==='journee'),first=!o&&!force&&!S.entries.length;
  $('closed').hidden=!(o&&home);$('tiles').hidden=o||!home;$('nLines').hidden=o||!home;
  $('stepScale').hidden=u!=='intensite';$('stepSaved').hidden=u!=='note';
  $('hint').hidden=!first||!home;$('ask').hidden=!home||first;
- $('ask').textContent=o?'Rendez-vous du '+dayMonth(end)+' passé':force?'Note exceptionnelle, hors période : que ressentez-vous ?':'Que ressentez-vous ?';
+ $('ask').textContent=o?'Période terminée le '+dayMonth(end):force?'Note exceptionnelle, hors période : que ressentez-vous ?':'Que ressentez-vous ?';
  if(o&&v==='noter'&&!u)$('scrT').textContent='Carnet en pause';
  $('demoBar').hidden=!S.demo}
 
@@ -1100,7 +1101,7 @@ const FACT=[
  {ph:'le lendemain d\u2019une prise d\u2019alcool',known:(c,p)=>p?.alc!=null,test:(c,p)=>p.alc===true}];
 function win(){
  if(rWin==='per'){const{end}=per(),start=per().start>t0()?t0():per().start,e=end<t0()?end:t0();return{W:Math.max(1,Math.round((e-start)/864e5)+1),end:e,lbl:'Période du carnet'}}
- if(String(rWin).startsWith('a')){const a=S.archives[+rWin.slice(1)];if(a){const s=pd(a.start),e=pd(a.end);return{W:Math.round((e-s)/864e5)+1,end:e,lbl:'Rendez-vous du '+dNum(e)}}rWin='per';return win()}
+ if(String(rWin).startsWith('a')){const a=S.archives[+rWin.slice(1)];if(a){const s=pd(a.start),e=pd(a.end);return{W:Math.round((e-s)/864e5)+1,end:e,lbl:'Période archivée'}}rWin='per';return win()}
  return{W:+rWin,end:t0(),lbl:rWin+' jours'}}
 function compute(k,W,end){
  const start=addD(end,-(W-1));
@@ -1138,11 +1139,11 @@ function sheetHTML(k){
   '<p class="warn">Pas assez de jours concernés sur cette période pour afficher une coïncidence (5 au minimum).</p>';
  const qs=qList(k);
  return'<article class="sheet" aria-label="Relevé imprimable">'+
- '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><div class="meta">Patient : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+' · Édité le '+dNum(new Date())+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
+ '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><div class="meta">Carnet de : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+' · Édité le '+dNum(new Date())+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
  '<section class="figs">'+figs.map(([v,l])=>'<div><b>'+esc(v)+'</b><small>'+esc(l)+'</small></div>').join('')+'</section>'+
  '<section><h2>Jours avec une note et intensité la plus forte</h2>'+chartSVG(R,W)+'<p class="cap">Une barre par jour avec au moins une note ; sa hauteur donne l\u2019intensité la plus forte notée ce jour-là. '+R.ents.length+' note'+(R.ents.length>1?'s':'')+' au total, '+R.strong+' jour'+(R.strong>1?'s':'')+' à 4 ou 5.'+(W>31?' La zone teintée couvre les 30 derniers jours.':'')+'</p></section>'+
  '<section><h2>Coïncidences notées dans le carnet</h2><div class="co">'+co+'</div><p class="warn" style="margin-top:2mm">Simple décompte de coïncidences dans le temps, sans test statistique. Une coïncidence n\u2019établit aucun lien de cause.</p></section>'+
- '<div class="cols"><section><h2>Questions à aborder</h2>'+(qs.length?'<ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'<span class="blank"></span><span class="blank"></span><span class="blank"></span>')+'</section>'+
+ '<div class="cols"><section><h2>À retenir</h2>'+(qs.length?'<ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'<span class="blank"></span><span class="blank"></span><span class="blank"></span>')+'</section>'+
  '<section><h2>Comment lire ces chiffres</h2><ul class="notes"><li>Notes prises par la personne elle-même, intensité de 1 (très léger) à 5 (très fort).</li><li>'+(S.consent?.ctx||R.ctxDays?'Contexte renseigné '+R.ctxDays+' jours sur '+W+'. Les jours sans contexte sont exclus des coïncidences.':'Contexte de la journée non noté.')+'</li><li>Les notes forcées après la fin de la période du carnet n\u2019y figurent pas.</li></ul></section></div>'+
  '<div class="foot"><span>Notenca, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.</span><span>Page 1 / 1</span></div></article>'}
 
@@ -1180,7 +1181,7 @@ function sheet2HTML(k,vw){
  const ctx=S.consent?.ctx||R.ctxDays;
  const leg='<p class="cap" style="margin-top:1.5mm">Le chiffre est l\u2019intensité la plus forte notée ce jour-là, de 1 à 5 ; plus la case est foncée, plus elle est forte. Case blanche : aucune note.</p>';
  return'<article class="sheet p2" aria-label="Relevé imprimable, page graphique">'+
- '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><span class="kick">Représentation graphique des notes</span><div class="meta">Patient : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
+ '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><span class="kick">Représentation graphique des notes</span><div class="meta">Carnet de : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
  '<div class="g2grid"><section><h2>Calendrier des jours avec une note</h2>'+calSVG(R,cw)+leg+'</section>'+
  '<div class="g2col"><section><h2>Notes selon l\u2019intensité</h2>'+hbarSVG([1,2,3,4,5].map(i=>[i+(i===1?' très léger':i===5?' très fort':''),per[i-1]]),cw,'Nombre de notes pour chaque intensité')+'<p class="cap" style="margin-top:1.5mm">Nombre de notes, '+R.ents.length+' au total.</p></section>'+
  '<section><h2>Heure des notes</h2>'+hbarSVG([['0 h – 6 h',mom[0]],['6 h – 12 h',mom[1]],['12 h – 18 h',mom[2]],['18 h – 24 h',mom[3]]],cw,'Nombre de notes selon l\u2019heure')+'<p class="cap" style="margin-top:1.5mm">Heure à laquelle la note a été prise.</p></section></div></div>'+
@@ -1216,13 +1217,13 @@ let qT=0;$('rQs').addEventListener('input',()=>{if(!rSym)return;S.qs[rSym]=$('rQ
 let rsT=0;const ro=new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(fitSheet,60)});ro.observe($('sheetWrap'));
 function relText(k){
  const{W,end}=win(),R=compute(k,W,end),L=[];
- L.push('Relevé : '+nm(k),'Patient : '+(fullName()||'________________'),'Période : '+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' jours)'+(S.demo?' · DONNÉES FICTIVES':''),'');
+ L.push('Relevé : '+nm(k),'Carnet de : '+(fullName()||'________________'),'Période : '+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' jours)'+(S.demo?' · DONNÉES FICTIVES':''),'');
  L.push('Jours avec une note : '+R.epD.length+' sur '+W+' ('+R.ents.length+' notes)',R.second[1].replace(/^./,c=>c.toUpperCase())+' : '+R.second[0],'Intensité médiane notée : '+(R.med==null?'–':fr(R.med))+' sur 5');
  if(R.medK)L.push('Jours avec médicament noté : '+R.medY+' sur '+R.medK+' renseignés');
  L.push('','Jours avec une note (intensité la plus forte) :');
  R.epD.forEach(x=>L.push('  '+dNum(x.d)+' : '+x.max+'/5'+(x.n>1?' ('+x.n+' notes)':'')));
  if(R.rows.length){L.push('','Coïncidences notées (simple décompte, aucun lien de cause établi) :');R.rows.forEach(r=>L.push('  '+r.a+' jours sur '+r.n+' avec une note ont eu lieu '+r.f.ph+(r.a<10?' (effectif faible)':'')+' ; sur tous les jours renseignés : '+pct(r.b,r.m)+' %.'))}
- const qs=qList(k);if(qs.length){L.push('','Questions à aborder :');qs.forEach((q,i)=>L.push('  '+(i+1)+'. '+q))}
+ const qs=qList(k);if(qs.length){L.push('','À retenir :');qs.forEach((q,i)=>L.push('  '+(i+1)+'. '+q))}
  L.push('','Notenca, carnet personnel d\u2019observations. L\u2019application n\u2019analyse pas l\u2019état de santé et ne pose aucun diagnostic.');
  return L.join('\n')}
 $('rCopy').addEventListener('click',()=>{navigator.clipboard.writeText(relText(rSym)).then(()=>$('rMsg').textContent='Relevé copié en texte.',()=>$('rMsg').textContent='Copie refusée par le navigateur.')});
@@ -1283,11 +1284,11 @@ function drawSets(){
  $('sLock').hidden=!hasCrypto;$('sLock').textContent=CK?'Changer le code':'Choisir un code';
  $('sUnlock').hidden=$('sRelock').hidden=!CK;
  const{start,end}=per();
- $('lRdv').textContent=dLong(end).replace(/^\S+ /,'').replace(/^1 /,'1er ')+' '+end.getFullYear()+(over()?', passé':', carnet de '+S.per.days+' jours');
+ $('lRdv').textContent=(over()?'Terminée le ':"Jusqu'au ")+dLong(end).replace(/^\S+ /,'').replace(/^1 /,'1er ')+' '+end.getFullYear()+(over()?'':', '+S.per.days+' jours');
  $('lNom').textContent=fullName()||'À compléter pour le relevé';$('lCtx').textContent='Contexte noté : '+(S.consent?.ctx?'oui':'non');$('lCode').textContent=CK?'Carnet chiffré':'Aucun code';
- $('sMod').hidden=over();$('rdvInfo').textContent=(over()?'Rendez-vous du '+dNum(end)+' passé.':'Prochain rendez-vous : '+dNum(end)+'.')+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
- $('arcList').innerHTML=S.archives.length?'<p class="mute">Rendez-vous passés (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer ce rendez-vous de la liste">Retirer</button></li>').join('')+'</ul>':''}
-$('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);persist();drawSets();toast('Rendez-vous retiré de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);persist();drawSets()})});
+ $('sMod').hidden=over();$('rdvInfo').textContent=(over()?'Période terminée le ':'Fin de la période : ')+dNum(end)+'.'+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
+ $('arcList').innerHTML=S.archives.length?'<p class="mute">Périodes passées (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer cette période de la liste">Retirer</button></li>').join('')+'</ul>':''}
+$('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));$('sMod').addEventListener('click',()=>openP(false));$('impGo').addEventListener('click',()=>$('imp').click());
 $('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
 $('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{S.days={};persist();drawAll();toast('Contexte effacé.')}));
@@ -1309,7 +1310,7 @@ $('sRelock').addEventListener('click',()=>{wq.then(()=>{let o=null;try{o=JSON.pa
 function wipeAll(){
  try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}
  CK=null;SALT=null;last=null;pick=null;gDays=0;S=fresh()}
-const nbNotes=()=>{const n=S.entries.length;return n>1?n+' notes seront supprimées':n?'1 note sera supprimée':'Le contexte, les questions et la période seront supprimés'};
+const nbNotes=()=>{const n=S.entries.length;return n>1?n+' notes seront supprimées':n?'1 note sera supprimée':'Le contexte, les lignes « À retenir » et la période seront supprimés'};
 $('wipe').addEventListener('click',()=>ask('Supprimer toutes les données ?',nbNotes()+' de cet appareil. Cette action est définitive. Les fichiers déjà téléchargés ne sont pas touchés. Votre accord reste enregistré.','Supprimer définitivement',()=>{const c=S.consent;wipeAll();S.consent=c;persist();go('noter',true);drawAll();toast('Toutes les données ont été supprimées.')},true));
 $('revoke').addEventListener('click',()=>ask('Retirer votre accord ?',nbNotes()+' de cet appareil, et l\'écran d\'accueil revient.','Retirer et effacer',()=>{wipeAll();history.replaceState(null,'','#accueil/1');gShown=0;shownScr='';$('cOk').checked=$('cCtx').checked=false;$('cFirst').value=$('cLast').value='';start()},true));
 
@@ -1317,7 +1318,7 @@ $('revoke').addEventListener('click',()=>ask('Retirer votre accord ?',nbNotes()+
 function archive(){const{start}=per();if(S.archives.some(a=>a.end===S.per.end))return;S.archives.unshift({start:ymd(start),end:S.per.end,days:S.per.days,at:Date.now()})}
 const markPre=()=>document.querySelectorAll('#pPre .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===String($('pDays').value)));
 function openP(isNew){
- $('pTitle').textContent=isNew?'Nouveau rendez-vous':'Période du carnet';
+ $('pTitle').textContent=isNew?'Nouvelle période':'Période du carnet';
  $('pEnd').value=isNew?ymd(addD(new Date(),29)):S.per.end;$('pDays').value=isNew?30:S.per.days;
  $('pArcNote').hidden=!over();markPre();$('dlgP').showModal()}
 $('pPre').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pDays').value=b.dataset.d;markPre()});
@@ -1342,7 +1343,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.10.3',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.11.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
