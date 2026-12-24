@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/P46/ak35rqYKoDkLb1g00JZ+hVtisSDkL3y/O5TlpU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5dSSRLRTrXk6mZuUz2Ho1BWFvsr+ODDY5aarz+gG224='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -637,7 +637,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
      <p>© 2026 Dominique Casoni. Notenca, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.11.1. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.11.2. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -935,8 +935,9 @@ const dayMonth=d=>dShort(d).replace(/^1 /,'1er ');
 function drawPer(){
  const{start,end}=per(),today=t0(),total=S.per.days;
  const done=Math.min(total,Math.max(0,Math.round((today-start)/864e5)+1)),left=Math.round((end-today)/864e5);
- const lf=left<0?'En pause':today<start?'Dès le '+dayMonth(start):'Jour '+done+' sur '+total;
- $('pLeft').textContent=lf;$('pEdit').setAttribute('aria-label','Mon carnet : '+lf+'. '+(left<0?'Période terminée le '+dayMonth(end)+'. Commencer une nouvelle période':'Fin de la période le '+dayMonth(end)+'. Modifier'));
+ const av=today<start,lf=left<0?'En pause':av?dayMonth(end):'Jour '+done+' sur '+total;
+ $('pEdit').firstElementChild.textContent=av?'Rdv santé':'Mon carnet';
+ $('pLeft').textContent=lf;$('pEdit').setAttribute('aria-label',av?'Rdv santé : '+lf+'. Modifier':'Mon carnet : '+lf+'. '+(left<0?'Période terminée le '+dayMonth(end)+'. Commencer une nouvelle période':'Fin de la période le '+dayMonth(end)+'. Modifier'));
  $('pBar').style.width=(100*done/total)+'%';
  const[v,u]=cur(),o=over()&&!force,home=v==='noter'&&(!u||u==='journee'),first=!o&&!force&&!S.entries.length;
  $('closed').hidden=!(o&&home);$('tiles').hidden=o||!home;$('nLines').hidden=o||!home;
@@ -1346,7 +1347,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.11.1',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.11.2',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
