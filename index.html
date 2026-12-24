@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sWIBGXlLzMrU1jDajQwI5qnnrQ2jezxGcJ5bmQieSVc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iRQwyaK1CZdOJVfoGeIdI4Tb9slRGq37WmHBG/YW+kw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -466,6 +466,30 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 @media(min-width:2300px) and (min-height:1150px){#app,#consent>.wrap{zoom:1.25}}
 @media(min-width:1100px) and (min-height:801px) and (max-height:1000px){#rBody:has(.p2){row-gap:10px}#rBody:has(.p2) .col[data-r]{padding:12px 16px;gap:9px}#rBody:has(.p2) [data-r=questions]>.mute{display:none}#rBody:has(.p2) #rQs{min-height:60px}}
 @media(min-width:1100px) and (min-height:600px) and (max-height:700px){#v-apropos .ab-hero p.txt,#v-apropos .ab-card p,#v-apropos .ab-box p{line-height:1.28}#v-apropos .maj{padding-block:2px}}
+/* PC et mobile : liaison facultative */
+#dlgCp{width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 16px);padding:0;border:1px solid light-dark(#b9bfda,#5b69a8);border-radius:20px;overflow:hidden}
+#dlgCp .ih{background:var(--band);color:#fff;padding:16px 24px}#dlgCp .ih h3{margin:0;font-size:22px;line-height:1.2}#dlgCp h3:focus,#dlgRe h3:focus{outline:none}
+#cpBody{padding:20px 24px 0;display:flex;flex-direction:column;gap:14px;min-height:250px}#cpBody>*{margin:0}#cpBody b.gros{font-size:20px;line-height:1.25}
+#cpBody .cq{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}
+#cpQr{background:#fff;border:1px solid #9aa1bd;border-radius:14px;overflow:hidden}#cpQr svg{display:block;width:100%;height:auto}
+#dlgCp ol,#v-reglages ol.cp{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:n}#dlgCp li,#v-reglages ol.cp li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;line-height:1.4}
+#dlgCp li:before,#v-reglages ol.cp li:before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accink);font-weight:700;display:grid;place-items:center}#dlgCp li span,#v-reglages ol.cp li span{padding-top:3px}
+#dlgCp .if{display:flex;justify-content:flex-end;padding:14px 24px 20px}#dlgCp .if button{min-width:140px;font-weight:700}
+a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700;align-self:flex-start;text-align:center}a.bt.pri{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#cpBt{display:flex;flex-wrap:wrap;gap:8px}#cpBt button{flex:0 1 auto}
+#dlgRe{max-width:min(560px,calc(100% - 24px));border:1px solid light-dark(#b9bfda,#5b69a8)}#dlgRe p{margin:0 0 10px}
+#reL{display:grid;gap:8px;max-height:calc(100dvh - 330px);min-height:60px;overflow-y:auto;scrollbar-width:none}#reL::-webkit-scrollbar{display:none}
+#dlgRe label.chk{display:flex;margin:0;padding:10px 12px}#dlgRe label.chk b{display:block;line-height:1.3}#dlgRe label.chk small{display:block;line-height:1.3}
+#dlgRe .acts{margin-top:12px}#dlgRe .acts .pri{flex:1 1 auto}
+#lockWait{margin:0 0 12px;font-weight:700}
+@media(max-width:600px){#dlgRe .acts button{flex:1 1 0}#dlgRe .acts .pri{flex:1 0 100%}}
+@media(max-width:600px) and (max-height:700px){#dlgRe{padding:10px 14px}#dlgRe h3{font-size:17px;margin:0 0 4px}#dlgRe p{font-size:14px;line-height:1.3;margin:0 0 8px}#dlgRe label.chk{padding:5px 10px;font-size:15px}#dlgRe label.chk small{font-size:13px}#dlgRe #reL{gap:5px;max-height:calc(100dvh - 236px)}}
+@media(max-width:760px){#cpBt button{flex:1 1 100%}}
+@media(max-width:600px){#dlgCp .ih{padding:12px 16px}#cpBody{padding:14px 16px 0;min-height:0;gap:10px}#cpBody .cq{grid-template-columns:minmax(0,1fr);gap:12px}#cpQr{width:min(240px,100%);margin:auto}#dlgCp ol{gap:8px}#dlgCp .if{padding:12px 16px 16px}#dlgCp .if button{flex:1}}
+@media(max-height:700px){#dlgRe{padding:14px 16px}#reL{max-height:calc(100dvh - 270px);gap:6px}#dlgRe label.chk{padding:7px 10px}}
+@media(min-width:1500px) and (min-height:900px){#setBody{grid-template:"rdv nom journee" auto "code donnees effacer" minmax(0,1fr) "installer donnees effacer" minmax(0,1fr) "couplage couplage couplage" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}#setBody>[data-s=couplage]{grid-area:couplage;flex-direction:row;align-items:center;gap:6px 24px;padding-block:12px}#setBody>[data-s=couplage]>h3{flex:none}#cpTxt{flex:1 1 0}#cpEtat{flex:1 1 0;font-weight:700}#cpBt{flex:none}body[data-v=reglages][data-u=couplage] [data-s=couplage]{border-color:var(--acc)}}
+@media(min-width:1500px) and (min-height:900px) and (max-height:1079px){body[data-v=reglages] main>section.band{padding-block:10px}#setBody{gap:10px clamp(12px,1.2vw,24px)}#setBody>section{padding-block:12px}#setBody>[data-s=couplage]{padding-block:8px}.set>div>section{gap:9px}#setBody .lines{gap:6px}}
+@media(min-width:1500px) and (min-height:900px) and (max-height:949px){#setBody{row-gap:7px}#setBody>section{padding-block:8px}.set>div>section{gap:6px}#setBody>[data-s=couplage]{padding-block:5px}#cpTxt,#cpEtat{font-size:14.5px;line-height:1.35}#cpBt button{font-size:15px;padding-inline:11px}}
 </style>
 <style id="sheetCss">
 .sheet{color-scheme:light;background:#fff;color:#14161a;padding:13mm 14mm 11mm;box-shadow:0 2px 24px rgba(0,0,0,.18);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:5mm;min-height:297mm;max-width:210mm;margin:0 auto}
@@ -521,6 +545,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
   <h1>Carnet verrouillé</h1>
   <p style="color:#e3e7fb">Vos notes sont chiffrées sur cet appareil. Entrez votre code pour les ouvrir.</p>
   <form class="box" id="fLock">
+   <p id="lockWait" role="status" hidden>Des notes vous attendent. Ouvrez le carnet pour les voir.</p>
    <label for="lockPass">Code</label>
    <input type="password" id="lockPass" autocomplete="current-password" required>
    <p class="err" id="lockErr" hidden>Code incorrect.</p>
@@ -686,7 +711,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
  <section class="band" id="v-reglages" data-view hidden>
   <div class="wrap">
    <div class="set">
-    <div class="lines" id="setList" style="align-content:start"><button type="button" class="line " data-go="reglages/rdv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Période du carnet</b><small id="lRdv"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/nom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Mon nom</b><small id="lNom"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/journee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Ma journée</b><small id="lCtx"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Code de verrouillage</b><small id="lCode"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span><b>Mes données</b><small>Sauvegarder, exporter, restaurer</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line" id="lInst" data-go="reglages/installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span><b>Installer l'appli</b><small>Sur l'écran d'accueil</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line red" data-go="reglages/effacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></svg><span><b>Tout effacer</b><small>Données ou accord</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="lines" id="setList" style="align-content:start"><button type="button" class="line " data-go="reglages/rdv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span><b>Période du carnet</b><small id="lRdv"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/nom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Mon nom</b><small id="lNom"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/journee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Ma journée</b><small id="lCtx"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Code de verrouillage</b><small id="lCode"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="reglages/donnees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span><b>Mes données</b><small>Sauvegarder, exporter, restaurer</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line" id="lInst" data-go="reglages/installer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span><b>Installer l'appli</b><small>Sur l'écran d'accueil</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line" data-go="reglages/couplage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M5 18h7M8.5 14v4"/><rect x="17" y="9" width="5" height="11" rx="1.5"/></svg><span><b>PC et mobile</b><small id="lCoup"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line red" data-go="reglages/effacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/></svg><span><b>Tout effacer</b><small>Données ou accord</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="setBody" class="col">
      <section data-s="rdv" hidden>
       <h3 class="big">Période du carnet</h3>
@@ -726,6 +751,13 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
       <h3 class="big">Installer l'appli</h3>
       <p>Installée, Notencas s'ouvre depuis l'écran d'accueil comme une appli, même sans connexion.</p>
       <div class="lines" id="instRow"><button type="button" class="pri wide" id="instNow" hidden>Installer Notencas</button><button type="button" class="wide" id="instBtn">Installer Notencas sur l'écran d'accueil</button></div>
+     </section>
+     <section data-s="couplage" hidden>
+      <h3 class="big">PC et mobile</h3>
+      <p id="cpTxt"></p>
+      <ol class="cp" id="cpPas" hidden><li><span>Sur le PC, ouvrez Notencas, puis <b>Réglages</b>, <b>PC et mobile</b>.</span></li><li><span>Touchez <b>Coupler mon mobile</b> : un code s'affiche.</span></li><li><span>Visez-le avec l'appareil photo de ce mobile, puis touchez le lien.</span></li></ol>
+      <p id="cpEtat" role="status"></p>
+      <div id="cpBt"><button type="button" class="pri" id="cpGo">Coupler mon mobile</button><button type="button" class="pri" id="cpEnv">Envoyer mes notes au PC</button><button type="button" id="cpPrep">Préparer pour le mobile</button><button type="button" id="cpRec">Recevoir du PC</button><button type="button" id="cpVoir">Voir les notes reçues</button><button type="button" id="cpAnn">Annuler la dernière réception</button><button type="button" id="cpOub">Oublier ce PC</button></div>
      </section>
      <section data-s="effacer" hidden>
       <h3 class="big">Tout effacer</h3>
@@ -767,7 +799,7 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
      <p>© 2026 Dominique Casoni. Notencas, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.12.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.13.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -829,6 +861,35 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
    </div>
    <div class="if"><button value="ok" id="instOk" class="pri">Compris</button></div>
   </div>
+ </form>
+</dialog>
+
+<dialog id="dlgCp" aria-labelledby="cpT">
+ <form method="dialog">
+  <div class="ih"><h3 id="cpT" tabindex="-1" autofocus>Coupler mon mobile</h3></div>
+  <div id="cpBody" role="status"></div>
+  <div class="if"><button value="ok" id="cpFin">Fermer</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgRe" aria-labelledby="reT">
+ <form method="dialog">
+  <h3 id="reT" tabindex="-1" autofocus></h3>
+  <p id="reP"></p>
+  <div id="reL"></div>
+  <p class="mute" id="reN" style="margin:10px 0 0"></p>
+  <div class="acts"><button class="pri" value="ok" id="reOk"></button><button value="tard">Plus tard</button><button value="non">Écarter</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgSec" aria-labelledby="secT">
+ <form method="dialog" id="fSec">
+  <h3 id="secT">Notes protégées</h3>
+  <p class="mute">Les notes reçues sont chiffrées avec le code de l'autre appareil. Saisissez ce code pour les voir.</p>
+  <label for="sec1">Code de l'autre appareil</label>
+  <input type="password" id="sec1" autocomplete="off">
+  <p class="err" id="secErr" hidden>Ce code n'ouvre pas ces notes.</p>
+  <div class="acts"><button class="pri" value="ok" id="secOk">Ouvrir</button><button value="cancel" formnovalidate>Plus tard</button></div>
  </form>
 </dialog>
 
@@ -939,9 +1000,9 @@ function boot(){
  start()}
 function start(){
  $('lock').hidden=true;
- if(!S.consent){$('app').hidden=true;$('consent').hidden=false;document.body.classList.remove('app');gate();return}
+ if(!S.consent){$('app').hidden=true;$('consent').hidden=false;document.body.classList.remove('app');gate();suite();return}
  $('consent').hidden=true;$('app').hidden=false;document.body.classList.add('app');
- route();drawAll()}
+ route();drawAll();suite()}
 
 /* ---- verrou ---- */
 let lockObj=null;
@@ -1010,9 +1071,9 @@ $('demoClear').addEventListener('click',()=>clearDemo());
 
 /* ================= navigation ================= */
 const VIEWS=['noter','carnet','releve','reglages','apropos'];
-const SUB={noter:['intensite','note','journee'],releve:['questions','remettre','passes'],reglages:['rdv','nom','journee','code','donnees','installer','effacer'],apropos:['merci','droits']};
+const SUB={noter:['intensite','note','journee'],releve:['questions','remettre','passes'],reglages:['rdv','nom','journee','code','donnees','installer','couplage','effacer'],apropos:['merci','droits']};
 const TT={noter:'Noter',carnet:'Carnet',releve:'Relevé',reglages:'Réglages',apropos:'À propos','noter/intensite':'Intensité','noter/note':"C'est noté",'noter/journee':'Ma journée',
- 'releve/questions':'À retenir','releve/remettre':'Mon relevé','releve/passes':'Archives','reglages/rdv':'Période','reglages/nom':'Mon nom','reglages/journee':'Ma journée','reglages/code':'Code','reglages/donnees':'Mes données','reglages/installer':"Installer l'appli",'reglages/effacer':'Tout effacer'};
+ 'releve/questions':'À retenir','releve/remettre':'Mon relevé','releve/passes':'Archives','reglages/rdv':'Période','reglages/nom':'Mon nom','reglages/journee':'Ma journée','reglages/code':'Code','reglages/donnees':'Mes données','reglages/installer':"Installer l'appli",'reglages/couplage':'Liaison','reglages/effacer':'Tout effacer'};
 const wideQ=matchMedia('(min-width:761px)'),bigQ=matchMedia('(min-width:1100px) and (min-height:600px)'),allQ=matchMedia('(min-width:1500px) and (min-height:900px)');
 function cur(){
  let[v,u='']=location.hash.slice(1).split('/');
@@ -1053,7 +1114,7 @@ function route(){
  if(v==='carnet'){if(!shownScr.startsWith('carnet'))starts=[0];drawList()}
  if(v==='reglages')drawSets();
  if(shownScr!==scr){document.querySelector('main').scrollTop=0;scrollTo(0,0);if(shownScr&&u!=='intensite')$('scrT').focus({preventScroll:true});shownScr=scr;$('toast').classList.remove('show')}}
-const nav=()=>{if(!S||!$('lock').hidden)return;S.consent?route():gate()};
+const nav=()=>{const ent=entree();if(!S||!$('lock').hidden)return;S.consent?route():gate();if(ent)suite()};
 addEventListener('hashchange',nav);addEventListener('popstate',nav);wideQ.addEventListener('change',nav);bigQ.addEventListener('change',nav);allQ.addEventListener('change',nav);
 $('back').addEventListener('click',back);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -1150,7 +1211,8 @@ $('ctx').addEventListener('click',e=>{
  if(S.demo)clearDemo(true);
  const key=ymd(addD(t0(),-ctxDay)),f=b.dataset.f,raw=b.dataset.v,v=raw==='true'?true:raw==='false'?false:+raw;
  const c=S.days[key]||(S.days[key]={});
- if(c[f]===v)delete c[f];else c[f]=v;
+ if(c[f]!==undefined)tombe([kJour(key,f,c[f])]);
+ if(c[f]===v)delete c[f];else{c[f]=v;detombe([kJour(key,f,v)])}
  if(!Object.keys(c).length)delete S.days[key];
  persist();drawCtx();drawToday()});
 
@@ -1233,8 +1295,8 @@ function toast(msg,fn){$('tMsg').textContent=msg;undoFn=fn;$('tUndo').hidden=!fn
 $('tUndo').addEventListener('click',()=>{undoFn?.();undoFn=null;$('toast').classList.remove('show')});
 function remove(id){
  const i=S.entries.findIndex(x=>x.id===id);if(i<0)return;
- const[en]=S.entries.splice(i,1);persist();drawAll();
- toast('Note supprimée.',()=>{S.entries.splice(i,0,en);persist();drawAll()})}
+ const[en]=S.entries.splice(i,1),tb=[kNote(en),kId(en)];if(!en.ex)tombe(tb);persist();drawAll();
+ toast('Note supprimée.',()=>{S.entries.splice(i,0,en);detombe(tb);persist();drawAll()})}
 
 /* ================= relevé ================= */
 let rSym=null,rWin='per',cw=688; /* cw : largeur utile d'une page A4, en pixels */
@@ -1440,13 +1502,13 @@ function drawSets(){
  const{start,end}=per();
  $('lRdv').textContent=(over()?'Terminée le ':"Jusqu'au ")+dLong(end).replace(/^\S+ /,'').replace(/^1 /,'1er ')+' '+end.getFullYear()+(over()?'':', '+S.per.days+' jours');
  $('lNom').textContent=fullName()||'À compléter pour le relevé';$('lCtx').textContent='Contexte noté : '+(S.consent?.ctx?'oui':'non');$('lCode').textContent=CK?'Carnet chiffré':'Aucun code';
- $('sMod').hidden=over();$('rdvInfo').textContent=(over()?'Période terminée le ':'Fin de la période : ')+dNum(end)+'.'+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
+ drawCp();$('sMod').hidden=over();$('rdvInfo').textContent=(over()?'Période terminée le ':'Fin de la période : ')+dNum(end)+'.'+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
  $('rdvNom').hidden=!rvLine(S.rv);$('rdvNom').innerHTML='Rendez-vous : <b>'+esc(rvLine(S.rv))+'</b>'+(S.rv.rel?', indiqué sur le relevé.':', absent du relevé.');
  $('arcList').innerHTML=S.archives.length?'<p class="mute">Périodes passées (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer cette période de la liste">Retirer</button></li>').join('')+'</ul>':''}
-$('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);persist();drawSets()})});
+$('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);tombe([kArc(a)]);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);detombe([kArc(a)]);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));$('sMod').addEventListener('click',()=>openP(false));$('impGo').addEventListener('click',()=>$('imp').click());
 $('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
-$('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{S.days={};persist();drawAll();toast('Contexte effacé.')}));
+$('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{for(const[d,c]of Object.entries(S.days))if(!c.ex)tombe(Object.entries(c).map(([f,v])=>kJour(d,f,v)));S.days={};persist();drawAll();toast('Contexte effacé.')}));
 for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{if(rSym)putSheet()},300)}});
 $('sLock').addEventListener('click',()=>{$('code1').value=$('code2').value='';$('codeErr').hidden=true;$('dlgCode').showModal()});
 $('fCode').addEventListener('submit',async e=>{
@@ -1464,7 +1526,7 @@ $('sRelock').addEventListener('click',()=>{wq.then(()=>{let o=null;try{o=JSON.pa
 
 function wipeAll(){
  try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}
- CK=null;SALT=null;last=null;pick=null;gDays=0;S=fresh()}
+ delier();CK=null;SALT=null;last=null;pick=null;gDays=0;S=fresh()}
 const nbNotes=()=>{const n=S.entries.length;return n>1?n+' notes seront supprimées':n?'1 note sera supprimée':'Le contexte, les lignes « À retenir » et la période seront supprimés'};
 $('wipe').addEventListener('click',()=>ask('Supprimer toutes les données ?',nbNotes()+' de cet appareil. Cette action est définitive. Les fichiers déjà téléchargés ne sont pas touchés. Votre accord reste enregistré.','Supprimer définitivement',()=>{const c=S.consent;wipeAll();S.consent=c;persist();go('noter',true);drawAll();toast('Toutes les données ont été supprimées.')},true));
 $('revoke').addEventListener('click',()=>ask('Retirer votre accord ?',nbNotes()+' de cet appareil, et l\'écran d\'accueil revient.','Retirer et effacer',()=>{wipeAll();history.replaceState(null,'','#accueil/1');gShown=0;shownScr='';$('cOk').checked=$('cCtx').checked=false;$('cFirst').value=$('cLast').value='';start()},true));
@@ -1498,7 +1560,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.12.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.13.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
@@ -1525,6 +1587,381 @@ $('majB').addEventListener('click',()=>majV&&$('maj').classList.contains('new')?
 majShow('','r','Version '+VER,'Installée sur cet appareil','Mise à jour');
 try{const w=sessionStorage.getItem('maj');if(w){sessionStorage.removeItem('maj');
  if(vNum(VER)>=vNum(w))majShow('ok','ok','Mise à jour faite','Vous utilisez la version '+VER,'Vérifier');else majShow('','no','Pas encore disponible','Réessayez dans quelques minutes','Réessayer')}}catch(e){}
+/*! qrcode-generator 2.0.4, (c) 2009 Kazuhiko Arase, licence MIT */
+var qrZ=(()=>{var F=Object.defineProperty;var q=Object.getOwnPropertyDescriptor;var z=Object.getOwnPropertyNames;var tt=Object.prototype.hasOwnProperty;var et=(a,w)=>{for(var g in w)F(a,g,{get:w[g],enumerable:!0})},nt=(a,w,g,i)=>{if(w&&typeof w=="object"||typeof w=="function")for(let o of z(w))!tt.call(a,o)&&o!==g&&F(a,o,{get:()=>w[o],enumerable:!(i=q(w,o))||i.enumerable});return a};var rt=a=>nt(F({},"__esModule",{value:!0}),a);var ht={};et(ht,{q:()=>Z});var v=function(a,w){let o=a,l=j[w],e=null,t=0,c=null,x=[],y={},d=function(r,u){t=o*4+17,e=(function(n){let f=new Array(n);for(let s=0;s<n;s+=1){f[s]=new Array(n);for(let p=0;p<n;p+=1)f[s][p]=null}return f})(t),h(0,0),h(t-7,0),h(0,t-7),D(),P(),I(r,u),o>=7&&E(r),c==null&&(c=W(o,l,x)),m(c,u)},h=function(r,u){for(let n=-1;n<=7;n+=1)if(!(r+n<=-1||t<=r+n))for(let f=-1;f<=7;f+=1)u+f<=-1||t<=u+f||(0<=n&&n<=6&&(f==0||f==6)||0<=f&&f<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=f&&f<=4?e[r+n][u+f]=!0:e[r+n][u+f]=!1)},_=function(){let r=0,u=0;for(let n=0;n<8;n+=1){d(!0,n);let f=O.getLostPoint(y);(n==0||r>f)&&(r=f,u=n)}return u},P=function(){for(let r=8;r<t-8;r+=1)e[r][6]==null&&(e[r][6]=r%2==0);for(let r=8;r<t-8;r+=1)e[6][r]==null&&(e[6][r]=r%2==0)},D=function(){let r=O.getPatternPosition(o);for(let u=0;u<r.length;u+=1)for(let n=0;n<r.length;n+=1){let f=r[u],s=r[n];if(e[f][s]==null)for(let p=-2;p<=2;p+=1)for(let A=-2;A<=2;A+=1)p==-2||p==2||A==-2||A==2||p==0&&A==0?e[f+p][s+A]=!0:e[f+p][s+A]=!1}},E=function(r){let u=O.getBCHTypeNumber(o);for(let n=0;n<18;n+=1){let f=!r&&(u>>n&1)==1;e[Math.floor(n/3)][n%3+t-8-3]=f}for(let n=0;n<18;n+=1){let f=!r&&(u>>n&1)==1;e[n%3+t-8-3][Math.floor(n/3)]=f}},I=function(r,u){let n=l<<3|u,f=O.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<6?e[s][8]=p:s<8?e[s+1][8]=p:e[t-15+s][8]=p}for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<8?e[8][t-s-1]=p:s<9?e[8][15-s-1+1]=p:e[8][15-s-1]=p}e[t-8][8]=!r},m=function(r,u){let n=-1,f=t-1,s=7,p=0,A=O.getMaskFunction(u);for(let B=t-1;B>0;B-=2)for(B==6&&(B-=1);;){for(let M=0;M<2;M+=1)if(e[f][B-M]==null){let T=!1;p<r.length&&(T=(r[p]>>>s&1)==1),A(f,B-M)&&(T=!T),e[f][B-M]=T,s-=1,s==-1&&(p+=1,s=7)}if(f+=n,f<0||t<=f){f-=n,n=-n;break}}},$=function(r,u){let n=0,f=0,s=0,p=new Array(u.length),A=new Array(u.length);for(let b=0;b<u.length;b+=1){let C=u[b].dataCount,L=u[b].totalCount-C;f=Math.max(f,C),s=Math.max(s,L),p[b]=new Array(C);for(let R=0;R<p[b].length;R+=1)p[b][R]=255&r.getBuffer()[R+n];n+=C;let Q=O.getErrorCorrectPolynomial(L),S=K(p[b],Q.getLength()-1).mod(Q);A[b]=new Array(Q.getLength()-1);for(let R=0;R<A[b].length;R+=1){let Y=R+S.getLength()-A[b].length;A[b][R]=Y>=0?S.getAt(Y):0}}let B=0;for(let b=0;b<u.length;b+=1)B+=u[b].totalCount;let M=new Array(B),T=0;for(let b=0;b<f;b+=1)for(let C=0;C<u.length;C+=1)b<p[C].length&&(M[T]=p[C][b],T+=1);for(let b=0;b<s;b+=1)for(let C=0;C<u.length;C+=1)b<A[C].length&&(M[T]=A[C][b],T+=1);return M},W=function(r,u,n){let f=G.getRSBlocks(r,u),s=J();for(let A=0;A<n.length;A+=1){let B=n[A];s.put(B.getMode(),4),s.put(B.getLength(),O.getLengthInBits(B.getMode(),r)),B.write(s)}let p=0;for(let A=0;A<f.length;A+=1)p+=f[A].dataCount;if(s.getLengthInBits()>p*8)throw"code length overflow. ("+s.getLengthInBits()+">"+p*8+")";for(s.getLengthInBits()+4<=p*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=p*8||(s.put(236,8),s.getLengthInBits()>=p*8));)s.put(17,8);return $(s,f)};y.addData=function(r,u){u=u||"Byte";let n=null;switch(u){case"Numeric":n=ot(r);break;case"Alphanumeric":n=it(r);break;case"Byte":n=st(r);break;case"Kanji":n=ft(r);break;default:throw"mode:"+u}x.push(n),c=null},y.isDark=function(r,u){if(r<0||t<=r||u<0||t<=u)throw r+","+u;return e[r][u]},y.getModuleCount=function(){return t},y.make=function(){if(o<1){let r=1;for(;r<40;r++){let u=G.getRSBlocks(r,l),n=J();for(let s=0;s<x.length;s++){let p=x[s];n.put(p.getMode(),4),n.put(p.getLength(),O.getLengthInBits(p.getMode(),r)),p.write(n)}let f=0;for(let s=0;s<u.length;s++)f+=u[s].dataCount;if(n.getLengthInBits()<=f*8)break}o=r}d(!1,_())},y.createTableTag=function(r,u){r=r||2,u=typeof u>"u"?r*4:u;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+u+"px;",n+='">',n+="<tbody>";for(let f=0;f<y.getModuleCount();f+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+r+"px;",n+=" height: "+r+"px;",n+=" background-color: ",n+=y.isDark(f,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(r,u,n,f){let s={};typeof arguments[0]=="object"&&(s=arguments[0],r=s.cellSize,u=s.margin,n=s.alt,f=s.title),r=r||2,u=typeof u>"u"?r*4:u,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,f=typeof f=="string"?{text:f}:f||{},f.text=f.text||null,f.id=f.text?f.id||"qrcode-title":null;let p=y.getModuleCount()*r+u*2,A,B,M,T,b="",C;for(C="l"+r+",0 0,"+r+" -"+r+",0 0,-"+r+"z ",b+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',b+=s.scalable?"":' width="'+p+'px" height="'+p+'px"',b+=' viewBox="0 0 '+p+" "+p+'" ',b+=' preserveAspectRatio="xMinYMin meet"',b+=f.text||n.text?' role="img" aria-labelledby="'+U([f.id,n.id].join(" ").trim())+'"':"",b+=">",b+=f.text?'<title id="'+U(f.id)+'">'+U(f.text)+"</title>":"",b+=n.text?'<description id="'+U(n.id)+'">'+U(n.text)+"</description>":"",b+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',b+='<path d="',M=0;M<y.getModuleCount();M+=1)for(T=M*r+u,A=0;A<y.getModuleCount();A+=1)y.isDark(M,A)&&(B=A*r+u,b+="M"+B+","+T+C);return b+='" stroke="transparent" fill="black"/>',b+="</svg>",b},y.createDataURL=function(r,u){r=r||2,u=typeof u>"u"?r*4:u;let n=y.getModuleCount()*r+u*2,f=u,s=n-u;return at(n,n,function(p,A){if(f<=p&&p<s&&f<=A&&A<s){let B=Math.floor((p-f)/r),M=Math.floor((A-f)/r);return y.isDark(M,B)?0:1}else return 1})},y.createImgTag=function(r,u,n){r=r||2,u=typeof u>"u"?r*4:u;let f=y.getModuleCount()*r+u*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(r,u),s+='"',s+=' width="',s+=f,s+='"',s+=' height="',s+=f,s+='"',n&&(s+=' alt="',s+=U(n),s+='"'),s+="/>",s};let U=function(r){let u="";for(let n=0;n<r.length;n+=1){let f=r.charAt(n);switch(f){case"<":u+="&lt;";break;case">":u+="&gt;";break;case"&":u+="&amp;";break;case'"':u+="&quot;";break;default:u+=f;break}}return u},V=function(r){r=typeof r>"u"?2:r;let n=y.getModuleCount()*1+r*2,f=r,s=n-r,p,A,B,M,T,b={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},C={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},L="";for(p=0;p<n;p+=2){for(B=Math.floor((p-f)/1),M=Math.floor((p+1-f)/1),A=0;A<n;A+=1)T="\u2588",f<=A&&A<s&&f<=p&&p<s&&y.isDark(B,Math.floor((A-f)/1))&&(T=" "),f<=A&&A<s&&f<=p+1&&p+1<s&&y.isDark(M,Math.floor((A-f)/1))?T+=" ":T+="\u2588",L+=r<1&&p+1>=s?C[T]:b[T];L+=`
+`}return n%2&&r>0?L.substring(0,L.length-n-1)+Array(n+1).join("\u2580"):L.substring(0,L.length-1)};return y.createASCII=function(r,u){if(r=r||1,r<2)return V(u);r-=1,u=typeof u>"u"?r*2:u;let n=y.getModuleCount()*r+u*2,f=u,s=n-u,p,A,B,M,T=Array(r+1).join("\u2588\u2588"),b=Array(r+1).join("  "),C="",L="";for(p=0;p<n;p+=1){for(B=Math.floor((p-f)/r),L="",A=0;A<n;A+=1)M=1,f<=A&&A<s&&f<=p&&p<s&&y.isDark(B,Math.floor((A-f)/r))&&(M=0),L+=M?T:b;for(B=0;B<r;B+=1)C+=L+`
+`}return C.substring(0,C.length-1)},y.renderTo2dContext=function(r,u){u=u||2;let n=y.getModuleCount();for(let f=0;f<n;f++)for(let s=0;s<n;s++)r.fillStyle=y.isDark(f,s)?"black":"white",r.fillRect(s*u,f*u,u,u)},y};v.stringToBytes=function(a){let w=[];for(let g=0;g<a.length;g+=1){let i=a.charCodeAt(g);w.push(i&255)}return w};v.createStringToBytes=function(a,w){let g=(function(){let o=ct(a),l=function(){let c=o.read();if(c==-1)throw"eof";return c},e=0,t={};for(;;){let c=o.read();if(c==-1)break;let x=l(),y=l(),d=l(),h=String.fromCharCode(c<<8|x),_=y<<8|d;t[h]=_,e+=1}if(e!=w)throw e+" != "+w;return t})(),i=63;return function(o){let l=[];for(let e=0;e<o.length;e+=1){let t=o.charCodeAt(e);if(t<128)l.push(t);else{let c=g[o.charAt(e)];typeof c=="number"?(c&255)==c?l.push(c):(l.push(c>>>8),l.push(c&255)):l.push(i)}}return l}};var k={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},j={L:1,M:0,Q:3,H:2},N={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},O=(function(){let a=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,i=21522,o={},l=function(e){let t=0;for(;e!=0;)t+=1,e>>>=1;return t};return o.getBCHTypeInfo=function(e){let t=e<<10;for(;l(t)-l(w)>=0;)t^=w<<l(t)-l(w);return(e<<10|t)^i},o.getBCHTypeNumber=function(e){let t=e<<12;for(;l(t)-l(g)>=0;)t^=g<<l(t)-l(g);return e<<12|t},o.getPatternPosition=function(e){return a[e-1]},o.getMaskFunction=function(e){switch(e){case N.PATTERN000:return function(t,c){return(t+c)%2==0};case N.PATTERN001:return function(t,c){return t%2==0};case N.PATTERN010:return function(t,c){return c%3==0};case N.PATTERN011:return function(t,c){return(t+c)%3==0};case N.PATTERN100:return function(t,c){return(Math.floor(t/2)+Math.floor(c/3))%2==0};case N.PATTERN101:return function(t,c){return t*c%2+t*c%3==0};case N.PATTERN110:return function(t,c){return(t*c%2+t*c%3)%2==0};case N.PATTERN111:return function(t,c){return(t*c%3+(t+c)%2)%2==0};default:throw"bad maskPattern:"+e}},o.getErrorCorrectPolynomial=function(e){let t=K([1],0);for(let c=0;c<e;c+=1)t=t.multiply(K([1,H.gexp(c)],0));return t},o.getLengthInBits=function(e,t){if(1<=t&&t<10)switch(e){case k.MODE_NUMBER:return 10;case k.MODE_ALPHA_NUM:return 9;case k.MODE_8BIT_BYTE:return 8;case k.MODE_KANJI:return 8;default:throw"mode:"+e}else if(t<27)switch(e){case k.MODE_NUMBER:return 12;case k.MODE_ALPHA_NUM:return 11;case k.MODE_8BIT_BYTE:return 16;case k.MODE_KANJI:return 10;default:throw"mode:"+e}else if(t<41)switch(e){case k.MODE_NUMBER:return 14;case k.MODE_ALPHA_NUM:return 13;case k.MODE_8BIT_BYTE:return 16;case k.MODE_KANJI:return 12;default:throw"mode:"+e}else throw"type:"+t},o.getLostPoint=function(e){let t=e.getModuleCount(),c=0;for(let d=0;d<t;d+=1)for(let h=0;h<t;h+=1){let _=0,P=e.isDark(d,h);for(let D=-1;D<=1;D+=1)if(!(d+D<0||t<=d+D))for(let E=-1;E<=1;E+=1)h+E<0||t<=h+E||D==0&&E==0||P==e.isDark(d+D,h+E)&&(_+=1);_>5&&(c+=3+_-5)}for(let d=0;d<t-1;d+=1)for(let h=0;h<t-1;h+=1){let _=0;e.isDark(d,h)&&(_+=1),e.isDark(d+1,h)&&(_+=1),e.isDark(d,h+1)&&(_+=1),e.isDark(d+1,h+1)&&(_+=1),(_==0||_==4)&&(c+=3)}for(let d=0;d<t;d+=1)for(let h=0;h<t-6;h+=1)e.isDark(d,h)&&!e.isDark(d,h+1)&&e.isDark(d,h+2)&&e.isDark(d,h+3)&&e.isDark(d,h+4)&&!e.isDark(d,h+5)&&e.isDark(d,h+6)&&(c+=40);for(let d=0;d<t;d+=1)for(let h=0;h<t-6;h+=1)e.isDark(h,d)&&!e.isDark(h+1,d)&&e.isDark(h+2,d)&&e.isDark(h+3,d)&&e.isDark(h+4,d)&&!e.isDark(h+5,d)&&e.isDark(h+6,d)&&(c+=40);let x=0;for(let d=0;d<t;d+=1)for(let h=0;h<t;h+=1)e.isDark(h,d)&&(x+=1);let y=Math.abs(100*x/t/t-50)/5;return c+=y*10,c},o})(),H=(function(){let a=new Array(256),w=new Array(256);for(let i=0;i<8;i+=1)a[i]=1<<i;for(let i=8;i<256;i+=1)a[i]=a[i-4]^a[i-5]^a[i-6]^a[i-8];for(let i=0;i<255;i+=1)w[a[i]]=i;let g={};return g.glog=function(i){if(i<1)throw"glog("+i+")";return w[i]},g.gexp=function(i){for(;i<0;)i+=255;for(;i>=256;)i-=255;return a[i]},g})(),K=function(a,w){if(typeof a.length>"u")throw a.length+"/"+w;let g=(function(){let o=0;for(;o<a.length&&a[o]==0;)o+=1;let l=new Array(a.length-o+w);for(let e=0;e<a.length-o;e+=1)l[e]=a[e+o];return l})(),i={};return i.getAt=function(o){return g[o]},i.getLength=function(){return g.length},i.multiply=function(o){let l=new Array(i.getLength()+o.getLength()-1);for(let e=0;e<i.getLength();e+=1)for(let t=0;t<o.getLength();t+=1)l[e+t]^=H.gexp(H.glog(i.getAt(e))+H.glog(o.getAt(t)));return K(l,0)},i.mod=function(o){if(i.getLength()-o.getLength()<0)return i;let l=H.glog(i.getAt(0))-H.glog(o.getAt(0)),e=new Array(i.getLength());for(let t=0;t<i.getLength();t+=1)e[t]=i.getAt(t);for(let t=0;t<o.getLength();t+=1)e[t]^=H.gexp(H.glog(o.getAt(t))+l);return K(e,0).mod(o)},i},G=(function(){let a=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(o,l){let e={};return e.totalCount=o,e.dataCount=l,e},g={},i=function(o,l){switch(l){case j.L:return a[(o-1)*4+0];case j.M:return a[(o-1)*4+1];case j.Q:return a[(o-1)*4+2];case j.H:return a[(o-1)*4+3];default:return}};return g.getRSBlocks=function(o,l){let e=i(o,l);if(typeof e>"u")throw"bad rs block @ typeNumber:"+o+"/errorCorrectionLevel:"+l;let t=e.length/3,c=[];for(let x=0;x<t;x+=1){let y=e[x*3+0],d=e[x*3+1],h=e[x*3+2];for(let _=0;_<y;_+=1)c.push(w(d,h))}return c},g})(),J=function(){let a=[],w=0,g={};return g.getBuffer=function(){return a},g.getAt=function(i){let o=Math.floor(i/8);return(a[o]>>>7-i%8&1)==1},g.put=function(i,o){for(let l=0;l<o;l+=1)g.putBit((i>>>o-l-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(i){let o=Math.floor(w/8);a.length<=o&&a.push(0),i&&(a[o]|=128>>>w%8),w+=1},g},ot=function(a){let w=k.MODE_NUMBER,g=a,i={};i.getMode=function(){return w},i.getLength=function(e){return g.length},i.write=function(e){let t=g,c=0;for(;c+2<t.length;)e.put(o(t.substring(c,c+3)),10),c+=3;c<t.length&&(t.length-c==1?e.put(o(t.substring(c,c+1)),4):t.length-c==2&&e.put(o(t.substring(c,c+2)),7))};let o=function(e){let t=0;for(let c=0;c<e.length;c+=1)t=t*10+l(e.charAt(c));return t},l=function(e){if("0"<=e&&e<="9")return e.charCodeAt(0)-48;throw"illegal char :"+e};return i},it=function(a){let w=k.MODE_ALPHA_NUM,g=a,i={};i.getMode=function(){return w},i.getLength=function(l){return g.length},i.write=function(l){let e=g,t=0;for(;t+1<e.length;)l.put(o(e.charAt(t))*45+o(e.charAt(t+1)),11),t+=2;t<e.length&&l.put(o(e.charAt(t)),6)};let o=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return i},st=function(a){let w=k.MODE_8BIT_BYTE,g=a,i=v.stringToBytes(a),o={};return o.getMode=function(){return w},o.getLength=function(l){return i.length},o.write=function(l){for(let e=0;e<i.length;e+=1)l.put(i[e],8)},o},ft=function(a){let w=k.MODE_KANJI,g=a,i=v.stringToBytes;(function(e,t){let c=i(e);if(c.length!=2||(c[0]<<8|c[1])!=t)throw"sjis not supported."})("\u53CB",38726);let o=i(a),l={};return l.getMode=function(){return w},l.getLength=function(e){return~~(o.length/2)},l.write=function(e){let t=o,c=0;for(;c+1<t.length;){let x=(255&t[c])<<8|255&t[c+1];if(33088<=x&&x<=40956)x-=33088;else if(57408<=x&&x<=60351)x-=49472;else throw"illegal char at "+(c+1)+"/"+x;x=(x>>>8&255)*192+(x&255),e.put(x,13),c+=2}if(c<t.length)throw"illegal char at "+(c+1)},l},X=function(){let a=[],w={};return w.writeByte=function(g){a.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,i,o){i=i||0,o=o||g.length;for(let l=0;l<o;l+=1)w.writeByte(g[l+i])},w.writeString=function(g){for(let i=0;i<g.length;i+=1)w.writeByte(g.charCodeAt(i))},w.toByteArray=function(){return a},w.toString=function(){let g="";g+="[";for(let i=0;i<a.length;i+=1)i>0&&(g+=","),g+=a[i];return g+="]",g},w},ut=function(){let a=0,w=0,g=0,i="",o={},l=function(t){i+=String.fromCharCode(e(t&63))},e=function(t){if(t<0)throw"n:"+t;if(t<26)return 65+t;if(t<52)return 97+(t-26);if(t<62)return 48+(t-52);if(t==62)return 43;if(t==63)return 47;throw"n:"+t};return o.writeByte=function(t){for(a=a<<8|t&255,w+=8,g+=1;w>=6;)l(a>>>w-6),w-=6},o.flush=function(){if(w>0&&(l(a<<6-w),a=0,w=0),g%3!=0){let t=3-g%3;for(let c=0;c<t;c+=1)i+="="}},o.toString=function(){return i},o},ct=function(a){let w=a,g=0,i=0,o=0,l={};l.read=function(){for(;o<8;){if(g>=w.length){if(o==0)return-1;throw"unexpected end of file./"+o}let c=w.charAt(g);if(g+=1,c=="=")return o=0,-1;if(c.match(/^\s$/))continue;i=i<<6|e(c.charCodeAt(0)),o+=6}let t=i>>>o-8&255;return o-=8,t};let e=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(t==43)return 62;if(t==47)return 63;throw"c:"+t};return l},lt=function(a,w){let g=a,i=w,o=new Array(a*w),l={};l.setPixel=function(x,y,d){o[y*g+x]=d},l.write=function(x){x.writeString("GIF87a"),x.writeShort(g),x.writeShort(i),x.writeByte(128),x.writeByte(0),x.writeByte(0),x.writeByte(0),x.writeByte(0),x.writeByte(0),x.writeByte(255),x.writeByte(255),x.writeByte(255),x.writeString(","),x.writeShort(0),x.writeShort(0),x.writeShort(g),x.writeShort(i),x.writeByte(0);let y=2,d=t(y);x.writeByte(y);let h=0;for(;d.length-h>255;)x.writeByte(255),x.writeBytes(d,h,255),h+=255;x.writeByte(d.length-h),x.writeBytes(d,h,d.length-h),x.writeByte(0),x.writeString(";")};let e=function(x){let y=x,d=0,h=0,_={};return _.write=function(P,D){if(P>>>D)throw"length over";for(;d+D>=8;)y.writeByte(255&(P<<d|h)),D-=8-d,P>>>=8-d,h=0,d=0;h=P<<d|h,d=d+D},_.flush=function(){d>0&&y.writeByte(h)},_},t=function(x){let y=1<<x,d=(1<<x)+1,h=x+1,_=c();for(let m=0;m<y;m+=1)_.add(String.fromCharCode(m));_.add(String.fromCharCode(y)),_.add(String.fromCharCode(d));let P=X(),D=e(P);D.write(y,h);let E=0,I=String.fromCharCode(o[E]);for(E+=1;E<o.length;){let m=String.fromCharCode(o[E]);E+=1,_.contains(I+m)?I=I+m:(D.write(_.indexOf(I),h),_.size()<4095&&(_.size()==1<<h&&(h+=1),_.add(I+m)),I=m)}return D.write(_.indexOf(I),h),D.write(d,h),D.flush(),P.toByteArray()},c=function(){let x={},y=0,d={};return d.add=function(h){if(d.contains(h))throw"dup key:"+h;x[h]=y,y+=1},d.size=function(){return y},d.indexOf=function(h){return x[h]},d.contains=function(h){return typeof x[h]<"u"},d};return l},at=function(a,w,g){let i=lt(a,w);for(let t=0;t<w;t+=1)for(let c=0;c<a;c+=1)i.setPixel(c,t,g(c,t));let o=X();i.write(o);let l=ut(),e=o.toByteArray();for(let t=0;t<e.length;t+=1)l.writeByte(e[t]);return l.flush(),"data:image/gif;base64,"+l},Z=v,wt=v.stringToBytes;return rt(ht);})();
+const qrcode=qrZ.q;
+/* ================= PC et mobile : liaison facultative (1.13.0) =================
+   Rien ne part sans un geste ; aucune requête tant que l'appareil n'est pas relié.
+   La clé vit dans IndexedDB, non extractible : ni en clair, ni dans les sauvegardes. */
+const CP_ID='notenca',PORT0=47810,CP_SENS='envoyer-au-pc|'+CP_ID+'|',CP_EXE='https://mailtomehome-stack.github.io/coach-des-fetes/pc/Installer-Notencas.exe',CP_MAX=12e6,CP_URL=60000;
+const u64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const o64=s=>unb64(s.replace(/-/g,'+').replace(/_/g,'/'));
+const octets=t=>new TextEncoder().encode(t);
+const nonce=()=>u64(crypto.getRandomValues(new Uint8Array(18)));
+const estMob=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const enFen=()=>matchMedia('(display-mode: standalone)').matches;
+const relie=()=>{try{return localStorage.getItem('notenca.relie')||''}catch(e){return''}};
+const relier=v=>{try{v?localStorage.setItem('notenca.relie',v):localStorage.removeItem('notenca.relie')}catch(e){}};
+const direct=()=>'targetAddressSpace' in Request.prototype;
+async function permis(l){for(const name of l)try{return(await navigator.permissions.query({name})).state}catch(e){}return''}
+
+/* --- coffre du couplage --- */
+const coffre=(mode,f)=>new Promise((ok,ko)=>{const r=indexedDB.open('notenca-couplage',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onerror=()=>ko(r.error);
+ r.onsuccess=()=>{const d=r.result,t=d.transaction('c',mode),q=f(t.objectStore('c'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();ko(t.error)}}});
+const lisPc=n=>coffre('readonly',s=>s.get(n)).catch(()=>null);
+const gardePc=(n,pc)=>coffre('readwrite',s=>s.put({c:pc.c,p:pc.p,a:pc.a,nom:pc.nom||''},n));
+let PCM=null;
+function delier(){PCM=null;relier('');cpMsg='';try{localStorage.removeItem('notenca.essai');localStorage.removeItem('notenca.detour')}catch(e){}return coffre('readwrite',s=>s.clear()).catch(()=>{})}
+
+/* --- code de couplage : seules des adresses de réseau privé sont admises --- */
+const adresseSure=a=>/^[a-z0-9-]{1,63}\.local$/.test(a)||/^(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}$/.test(a)&&a.split('.').every(n=>+n<256);
+function lisCode(t){
+ const m=String(t).trim().match(/#pc=1\.([\w-]{43})\.(\d{5})\.([\w.-]{4,200})$/);if(!m)return null;
+ const a=m[3].split('_').filter(adresseSure).slice(0,4),p=+m[2];
+ return a.length&&p>=PORT0&&p<PORT0+4?{k:m[1],p,a}:null}
+
+/* --- mobile vers programme : chiffré ; toute réponse qui ne correspond pas est rejetée ---
+   erreurs : 'cle' (couplage oublié), 'absent' (PC injoignable), 'reponse', 'taille' */
+async function scelle(pc,o){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:octets(CP_SENS+'mobile>pc')},pc.c,octets(JSON.stringify(o)))),r=new Uint8Array(12+c.length);
+ r.set(iv);r.set(c,12);return r}
+async function descelle(pc,u){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12),additionalData:octets(CP_SENS+'pc>mobile')},pc.c,u.slice(12))))}
+function majPc(pc,a,q){pc.a=[...new Set([a,...(Array.isArray(q.a)?q.a:[]).filter(x=>typeof x==='string'&&adresseSure(x)),...pc.a])].slice(0,4);if(typeof q.pc==='string')pc.nom=q.pc.slice(0,40)}
+async function auMobile(pc,demande){
+ const n=nonce(),corps=await scelle(pc,{...demande,n});
+ if(!direct()){ // Safari, Firefox : détour par une page du PC, qui revient à #pr=
+  const h=u64(corps);if(h.length>CP_URL)throw'taille';
+  await gardePc('detour',pc);localStorage.setItem('notenca.detour',JSON.stringify({n,q:demande.q}));
+  const a=pc.a[0];
+  if(demande.q==='bonjour')localStorage.setItem('notenca.essai',(+localStorage.getItem('notenca.essai')||0)+1);
+  else{pc.a.push(pc.a.shift());await gardePc('pc',pc)} // au prochain essai, l'adresse suivante
+  location.href='http://'+a+':'+pc.p+'/passer/'+CP_ID+'#'+h;return new Promise(()=>{})}
+ const ms=await permis(['local-network','local-network-access'])==='prompt'?90000:demande.z||demande.q==='retrait'?20000:6000;
+ for(const a of [...pc.a]){
+  const x=new AbortController(),t=setTimeout(()=>x.abort(),ms);
+  try{let r;
+   try{r=await fetch('http://'+a+':'+pc.p+'/r/'+CP_ID,{method:'POST',body:corps,signal:x.signal,targetAddressSpace:'local',cache:'no-store'})}catch(e){continue}
+   if(r.status===403)throw'cle';if(!r.ok)throw'reponse';
+   let q;try{q=await descelle(pc,new Uint8Array(await r.arrayBuffer()))}catch(e){throw'reponse'}
+   if(q.n!==n)throw'reponse';
+   majPc(pc,a,q);return q}
+  finally{clearTimeout(t)}}
+ throw'absent'}
+
+/* --- appli ouverte sur le PC vers programme --- erreurs : 'absent', 'vieux', 'pris' */
+let port=-1;
+async function unPort(k,o,ms){
+ const x=new AbortController(),t=setTimeout(()=>x.abort(),ms);
+ try{const r=await fetch('http://127.0.0.1:'+(PORT0+k)+'/pc/'+CP_ID,{method:'POST',body:JSON.stringify(o),signal:x.signal,targetAddressSpace:'loopback',cache:'no-store'});return{s:r.status,q:r.ok?await r.json():null}}
+ finally{clearTimeout(t)}}
+async function auPC(demande,ms=90000){
+ for(let essai=0;essai<2;essai++){
+  if(port<0){ // une question sans contenu d'abord : rien n'est confié avant d'avoir trouvé le programme
+   try{await Promise.any([0,1,2,3].map(async k=>{const r=await unPort(k,{q:'attend',v:!document.hidden},ms);if(r.s!==200&&r.s!==400)throw 0;port=k}))}catch(e){throw'absent'}}
+  let r;try{r=await unPort(port,demande,ms)}catch(e){port=-1;continue}
+  if(r.q)return r.q;
+  if(r.s!==400&&r.s!==410)port=-1;
+  throw{400:'vieux',410:'pris'}[r.s]||'absent'}
+ throw'absent'}
+
+/* ---- adresses d'entrée : lues avant le routeur, effacées aussitôt ---- */
+let dem=null;
+function entree(){
+ const h=location.hash;let d=null,m;
+ if(/^#pc=/.test(h))d={t:'pc',pc:lisCode(location.href)};
+ else if(h==='#pcl=1')d={t:'pcl'};
+ else if((m=h.match(/^#pr=([\w-]+)$/)))d={t:'pr',r:m[1]};
+ else if((m=h.match(/^#lu=([\w-]{1,200})\.(\d{5})$/)))d={t:'lu',n:m[1],k:+m[2]-PORT0};
+ else if(/[?&]coupler(?:[=&]|$)/.test(location.search))d={t:'coupler'};
+ if(!d)return false;
+ history.replaceState(history.state,'',location.pathname);
+ if(d.t==='pcl'){if(!estMob){relier('pc');veille()}return true}
+ dem=d;return true}
+/* un code de verrouillage ou l'accord passent d'abord ; la demande attend son tour */
+async function suite(){
+ const d=dem;
+ if(!S.consent){if(d&&d.t==='coupler'){dem=null;if(!estMob)ouvreCp()}return}
+ dem=null;$('lockWait').hidden=true;
+ if(!d){if(relie()==='pc')veille();return}
+ if(d.t==='coupler'){go('reglages/couplage',true);if(!estMob)ouvreCp()}
+ else if(d.t==='pc')demandePc(d.pc);
+ else if(d.t==='pr')retour(d.r);
+ else if(d.t==='lu'&&d.k>=0&&d.k<4){
+  try{const r=await unPort(d.k,{q:'lire',n:d.n},20000);if(!r.q||typeof r.q.z!=='string')throw 0;await recoit(r.q.z)}catch(e){toast('Ces notes ne sont plus disponibles sur le PC. Envoyez-les de nouveau depuis le mobile.')}}}
+
+/* ---- mobile : relier, envoyer, recevoir, oublier ---- */
+const CPE={cle:'Le PC a oublié ce mobile. Sur le PC, touchez « Coupler mon mobile », puis visez le nouveau code.',
+ absent:'Le PC ne répond pas. Vérifiez qu\'il est allumé et sur le même Wi-Fi que ce mobile, puis réessayez.',
+ refus:'L\'accès au réseau local est refusé à Notencas. Autorisez-le dans les réglages du site, puis réessayez.',
+ reponse:'Réponse inattendue du PC. Rien n\'a changé ici, réessayez.',
+ taille:'Vos notes sont trop volumineuses pour ce passage. Utilisez « Sauvegarder mes notes », dans « Mes données ».'};
+let cpMsg='',cpOcc=false;
+const cpDit=t=>{cpMsg=t;drawCp()};
+async function cpFait(t,f){
+ if(cpOcc)return;cpOcc=true;cpDit(t);
+ try{await f()}
+ catch(e){let k=typeof e==='string'?e:'reponse';
+  if(k==='absent'&&estMob&&await permis(['local-network','local-network-access'])==='denied')k='refus';
+  cpMsg=CPE[k]||CPE.reponse;if(k==='absent'&&!estMob)cpMsg='La liaison ne répond pas sur ce PC. Touchez « Coupler mon mobile » pour la vérifier.'}
+ finally{cpOcc=false;drawCp()}}
+function demandePc(pc){
+ if(!hasCrypto||!pc){toast('Ce code de couplage est incomplet ou ne vient pas d\'un réseau de maison. Rien n\'a changé.');return}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+ ask('Relier cet appareil à votre PC ?','N\'acceptez que si vous venez de viser le code affiché par Notencas sur votre propre PC. Aucune note ne part maintenant : vous les enverrez quand vous le voudrez.'+(PCM?' Ce PC remplacera celui déjà relié.':'')+(ios?' Vous êtes dans Safari : ce sont les notes de Safari qui seront reliées, pas celles de l\'appli installée.':''),'Relier',()=>{
+  go('reglages/couplage');
+  cpFait('Liaison en cours… Si le navigateur demande l\'accès au réseau local, autorisez-le.',async()=>{
+   let k=o64(pc.k);pc.c=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);k.fill(0);delete pc.k;
+   if(!direct())for(let i=(+localStorage.getItem('notenca.essai')||0)%pc.a.length;i>0;i--)pc.a.push(pc.a.shift());
+   finBonjour(pc,await auMobile(pc,{q:'bonjour'}))})})}
+async function finBonjour(pc,q){
+ if(q.r!=='ok')throw'reponse';
+ PCM=pc;relier('mobile');try{localStorage.removeItem('notenca.essai')}catch(e){}let ok=true;try{await gardePc('pc',pc)}catch(e){ok=false}
+ cpDit(ok?'C\'est relié. Vous pouvez envoyer vos notes.':'C\'est relié, mais ce navigateur ne garde pas le couplage : il sera perdu à la fermeture.')}
+async function finDepot(q){if(q.r!=='ok')throw'reponse';if(PCM)await gardePc('pc',PCM).catch(()=>{});cpDit('Vos notes sont arrivées sur le PC à '+hm(Date.now())+'. Acceptez-les dans Notencas, sur le PC.')}
+async function finRetrait(q){
+ if(PCM)await gardePc('pc',PCM).catch(()=>{});
+ if(q.r==='rien'){cpDit('Rien ne vous attend sur le PC. Là-bas, touchez d\'abord « Préparer pour le mobile ».');return}
+ if(q.r!=='ok'||typeof q.z!=='string')throw'reponse';
+ cpMsg='';await recoit(q.z)}
+async function retour(r){ // réponse du détour : elle doit répondre à la demande en cours
+ let d=null;try{d=JSON.parse(localStorage.getItem('notenca.detour'));localStorage.removeItem('notenca.detour')}catch(e){}
+ const pc=await lisPc('detour');coffre('readwrite',s=>s.delete('detour')).catch(()=>{});
+ if(!d||!pc){toast('Cette réponse ne correspond à aucune demande. Rien n\'a changé.');return}
+ go('reglages/couplage');
+ cpFait('Lecture de la réponse…',async()=>{
+  let q;try{q=await descelle(pc,o64(r))}catch(e){throw'reponse'}
+  if(q.n!==d.n)throw'reponse';majPc(pc,pc.a[0],q);
+  if(d.q==='bonjour')return finBonjour(pc,q);
+  PCM=pc;return d.q==='depot'?finDepot(q):finRetrait(q)})}
+
+/* ---- contenu envoyé ---- */
+const empr=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+ a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const kNote=e=>'n'+empr(JSON.stringify([e.s,e.i,e.t,e.n||'',e.f?1:0])),kId=e=>'i'+empr(e.id),kJour=(d,f,v)=>'j'+empr(d+'|'+f+'|'+v),kArc=a=>'a'+empr(a.end+'|'+a.days);
+/* suppressions : retenues sous forme d'empreintes, seulement si l'appareil est relié */
+function tombe(ks){if(!relie()||S.demo)return;const o=S.sup||(S.sup={});for(const k of ks)o[k]=Date.now();
+ const l=Object.keys(o);if(l.length>6000)for(const k of l.sort((a,b)=>o[a]-o[b]).slice(0,l.length-6000))delete o[k]}
+function detombe(ks){if(S.sup)for(const k of ks)delete S.sup[k]}
+const rienAEnvoyer=()=>!real()&&!Object.keys(S.sup||{}).length;
+async function paquet(){
+ const o={f:'notencas',v:1,e:S.entries.filter(e=>!e.ex).map(e=>({id:e.id,s:e.s,i:e.i,t:e.t,n:e.n||'',...(e.f?{f:1}:{})})),j:Object.fromEntries(Object.entries(S.days).filter(([,c])=>!c.ex)),c:S.custom,x:[S.first,S.last],s:Object.keys(S.sup||{}),
+  ...(S.demo?{q:{},a:[]}:{q:S.qs,p:S.per,r:S.rv,a:S.archives.filter(a=>!a.ex)})};
+ let t=JSON.stringify(o);
+ if(CK){const iv=crypto.getRandomValues(new Uint8Array(12));t=JSON.stringify({f:'notencas',v:1,enc:{salt:b64(SALT),iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},CK,octets(t)))}})}
+ const z=u64(octets(t));if(z.length>CP_MAX)throw'taille';
+ return{h:empr(z),z,t:''}}
+
+/* ---- comparaison, note par note : rien n'est modifié ici ---- */
+const SK={};
+const fini=(n,a,b)=>typeof n==='number'&&Number.isInteger(n)&&n>=a&&n<=b;
+function lisPaquet(o){
+ const e=[],vus=new Set();let ko=0;
+ for(const x of Array.isArray(o.e)?o.e:[]){
+  if(!isObj(x)||typeof x.id!=='string'||!x.id||x.id.length>80||typeof x.s!=='string'||!x.s.trim()||x.s.length>200||!fini(x.i,1,5)||!fini(x.t,0,8.64e15)||typeof x.n!=='string'){ko++;continue}
+  if(vus.has(x.id))continue;vus.add(x.id);e.push({id:x.id,s:x.s,i:x.i,t:x.t,n:x.n,...(x.f===1?{f:1}:{})})}
+ const tx=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+ return{e,ko,j:impDays(o.j),c:Array.isArray(o.c)?o.c.filter(x=>typeof x==='string'&&x.trim()&&x.length<=200):[],q:Object.fromEntries(Object.entries(impQs(o.q)).filter(([k])=>k!=='__proto__')),
+  p:isObj(o.p)&&isYmd(o.p.end)&&fini(o.p.days,1,9999)?{end:o.p.end,days:o.p.days}:null,r:impRv(o.r),a:impArcs(o.a),x:Array.isArray(o.x)?[tx(o.x[0],40),tx(o.x[1],40)]:['',''],
+  s:new Set(Array.isArray(o.s)?o.s.filter(k=>typeof k==='string'&&/^[nija][a-z0-9]{1,14}$/.test(k)):[])}}
+const lignes=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function compare(R){
+ const demo=S.demo,E=S.entries.filter(e=>!e.ex),J=Object.fromEntries(Object.entries(S.days).filter(([,c])=>!c.ex)),sup=S.sup||{},vu=S.vu||{};
+ const base=demo?{per:S.keep?.per||S.per,qs:S.keep?.qs||{},archives:S.keep?.archives||[],rv:impRv(S.keep?.rv)}:S;
+ const P={neuf:[],compl:[],deux:[],rev:[],del:[],jn:[],jd:[],jr:[],jx:[],lig:[],arc:[],cust:[],nom:null,per:null,vide:!E.length,ctxNon:false,ko:R.ko};
+ const ici=new Map(E.map(e=>[kNote(e),e])),ids=new Map(E.map(e=>[e.id,e])),la=new Set(R.e.map(kNote));
+ for(const r of R.e){
+  const k=kNote(r);if(ici.has(k))continue;
+  const m=ids.get(r.id);
+  if(m){
+   if(m.s===r.s&&m.i===r.i&&m.t===r.t&&!m.f===!r.f&&(m.n||'')!==r.n&&(r.n.startsWith(m.n||'')||(m.n||'').startsWith(r.n))){if(r.n.length>(m.n||'').length&&!vu[k])P.compl.push([m.id,r.n,k])}
+   else if(!vu[k]&&!sup[k])P.deux.push({...r,id:r.id.slice(0,60)+'~'+k});
+   else if(sup[k]&&!vu[k])P.rev.push({...r,id:r.id.slice(0,60)+'~'+k})}
+  else if(sup[k]||sup[kId(r)]){if(!vu[k])P.rev.push(r)}
+  else P.neuf.push(r)}
+ for(const e of E){const k=kNote(e);if((R.s.has(k)||R.s.has(kId(e)))&&!la.has(k)&&!R.e.some(r=>r.id===e.id)&&!vu['x'+k])P.del.push(e)}
+ if(!S.consent.ctx)P.ctxNon=Object.keys(R.j).length>0;
+ else for(const[d,c]of Object.entries(R.j))for(const f of Object.keys(c)){
+  const a=J[d]?.[f],k=kJour(d,f,c[f]);if(a===c[f])continue;
+  if(a!==undefined){if(!vu[k])P.jd.push([d,f,c[f],k])}
+  else if(sup[k]){if(!vu[k])P.jr.push([d,f,c[f],k])}
+  else P.jn.push([d,f,c[f],k])}
+ for(const[d,c]of Object.entries(J))for(const f of Object.keys(c)){const k=kJour(d,f,c[f]);if(R.s.has(k)&&R.j[d]?.[f]===undefined&&!vu['x'+k])P.jx.push([d,f,c[f],k])}
+ for(const[s,t]of Object.entries(R.q)){const a=lignes(base.qs[s]);for(const l of lignes(t)){const k='l'+empr(s+'|'+l);if(!a.includes(l)&&!vu[k])P.lig.push([s,l,k])}}
+ for(const a of R.a)if(!base.archives.some(b=>b.end===a.end&&b.days===a.days)&&!sup[kArc(a)])P.arc.push(a);
+ for(const c of R.c)if(!S.custom.includes(c)&&!BASE.some(b=>b[1]===c)&&!P.cust.includes(c))P.cust.push(c);
+ if(!S.first&&!S.last&&(R.x[0]||R.x[1]))P.nom=R.x;
+ if(R.p){const k='p'+empr(JSON.stringify([R.p,R.r]));if(JSON.stringify([R.p,R.r])!==JSON.stringify([{end:base.per.end,days:base.per.days},impRv(base.rv)])&&!vu[k])P.per=[R.p,R.r,k]}
+ return P}
+const nb=(n,s,p)=>n+' '+(n>1?p:s);
+/* lignes proposées : [clé, titre, détail, cochée d'avance] */
+function propose(P){
+ const L=[],j=a=>new Set(a.map(x=>x[0])).size,add=[];
+ const auto=[...(P.jn.length?['« Ma journée » : '+nb(j(P.jn),'jour complété','jours complétés')]:[]),...(P.arc.length?[nb(P.arc.length,'période passée','périodes passées')]:[]),...(P.cust.length?[nb(P.cust.length,'ressenti personnel','ressentis personnels')]:[]),...(P.nom?['vos prénom et nom']:[])];
+ if(P.neuf.length)L.push(['neuf','Ajouter '+nb(P.neuf.length,'note nouvelle','notes nouvelles'),auto.join(', ')||'Rien n\'est remplacé ici.',1]);
+ else if(auto.length)L.push(['neuf','Compléter ce carnet',auto.join(', '),1]);
+ if(P.compl.length)L.push(['compl','Compléter '+nb(P.compl.length,'remarque','remarques'),'La version la plus longue est gardée.',1]);
+ if(P.deux.length)L.push(['deux','Garder les deux versions ('+nb(P.deux.length,'note','notes')+')','Différentes d\'un appareil à l\'autre.',1]);
+ if(P.lig.length)L.push(['lig','Ajouter '+nb(P.lig.length,'ligne','lignes')+' « À retenir »','À la suite des vôtres.',1]);
+ if(P.per)L.push(['per','Prendre l\'autre période','Jusqu\'au '+dNum(pd(P.per[0].end))+', '+P.per[0].days+' jours. Elle remplace celle d\'ici.',P.vide?1:0]);
+ if(P.jd.length)L.push(['jd','Remplacer « Ma journée » ('+nb(j(P.jd),'jour','jours')+')','Sans cocher, votre version reste.',0]);
+ const s=[...(P.del.length?[nb(P.del.length,'note','notes')]:[]),...(P.jx.length?[nb(j(P.jx),'jour','jours')+' de « Ma journée »']:[])],v=[...(P.rev.length?[nb(P.rev.length,'note','notes')]:[]),...(P.jr.length?[nb(j(P.jr),'jour','jours')+' de « Ma journée »']:[])];
+ if(s.length)L.push(['del','Supprimer ici '+s.join(' et '),'Supprimé sur l\'autre appareil. Sans cocher, tout reste.',0]);
+ if(v.length)L.push(['rev','Reprendre '+v.join(' et '),'Supprimé ici, encore présent sur l\'autre appareil.',0]);
+ return L}
+/* application des seuls choix cochés ; S.recu garde de quoi revenir en arrière */
+function applique(P,oui,L){
+ if(S.demo)clearDemo(true);
+ const u={at:Date.now(),ids:[],sup:[],n:[],j:[],q:[],arc:[],cust:[],vu:[],ts:{},td:[]},vu=S.vu||(S.vu={}),sup=S.sup||(S.sup={});
+ const voir=k=>{if(!vu[k]){vu[k]=1;u.vu.push(k)}},leve=k=>{if(sup[k]){u.ts[k]=sup[k];delete sup[k]}},pose=k=>{if(!sup[k]){sup[k]=Date.now();u.td.push(k)}};
+ const non=k=>L.some(l=>l[0]===k)&&!oui.has(k),ajoute=e=>{S.entries.push(e);u.ids.push(e.id)};
+ const jour=(d,f,v)=>{const c=S.days[d]||(S.days[d]={});u.j.push([d,f,c[f]??null,v??null]);if(v===undefined)delete c[f];else c[f]=v;if(!Object.keys(c).length)delete S.days[d]};
+ if(oui.has('neuf')){P.neuf.forEach(ajoute);P.jn.forEach(([d,f,v])=>jour(d,f,v));
+  for(const a of P.arc){S.archives.push(a);u.arc.push(kArc(a))}S.archives.sort((a,b)=>a.end<b.end?1:-1);
+  for(const c of P.cust){S.custom.push(c);u.cust.push(c)}
+  if(P.nom){u.nom=P.nom;[S.first,S.last]=P.nom}}
+ if(oui.has('compl'))for(const[id,n]of P.compl){const e=S.entries.find(x=>x.id===id);u.n.push([id,e.n||'',n]);e.n=n}
+ if(non('compl'))P.compl.forEach(x=>voir(x[2]));
+ if(oui.has('deux'))P.deux.forEach(ajoute);
+ if(non('deux'))P.deux.forEach(e=>voir(kNote(e)));
+ if(oui.has('lig'))for(const s of new Set(P.lig.map(x=>x[0]))){const av=S.qs[s]??null,ap=[...lignes(av),...P.lig.filter(x=>x[0]===s).map(x=>x[1])].join('\n');S.qs[s]=ap;u.q.push([s,av,ap])}
+ if(non('lig'))P.lig.forEach(x=>voir(x[2]));
+ if(oui.has('per')){u.per=[S.per,S.rv,P.per[0],P.per[1]];S.per=P.per[0];S.rv=P.per[1]}
+ if(non('per'))voir(P.per[2]);
+ if(oui.has('jd'))P.jd.forEach(([d,f,v])=>jour(d,f,v));
+ if(non('jd'))P.jd.forEach(x=>voir(x[3]));
+ if(oui.has('del')){for(const e of P.del){S.entries=S.entries.filter(x=>x.id!==e.id);u.sup.push(e);pose(kNote(e));pose(kId(e))}P.jx.forEach(([d,f,,k])=>{jour(d,f);pose(k)})}
+ if(non('del')){P.del.forEach(e=>voir('x'+kNote(e)));P.jx.forEach(x=>voir('x'+x[3]))}
+ if(oui.has('rev')){for(const e of P.rev){leve(kNote(e));leve(kId(e));ajoute(e)}P.jr.forEach(([d,f,v,k])=>{leve(k);jour(d,f,v)})}
+ if(non('rev')){P.rev.forEach(e=>voir(kNote(e)));P.jr.forEach(x=>voir(x[3]))}
+ delete S.att;S.recu=u;last=null;persist();drawAll();drawPer();return u}
+/* retour en arrière : ce que vous avez noté ou corrigé depuis reste en place */
+function annuleRecu(){
+ const u=S.recu;if(!u)return;const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ S.entries=S.entries.filter(e=>!u.ids.includes(e.id));for(const e of u.sup)if(!S.entries.some(x=>x.id===e.id))S.entries.push(e);
+ for(const[id,av,ap]of u.n){const e=S.entries.find(x=>x.id===id);if(e&&e.n===ap)e.n=av}
+ for(const[d,f,av,ap]of [...u.j].reverse()){const c=S.days[d]||(S.days[d]={});if((c[f]??null)===ap){if(av===null)delete c[f];else c[f]=av}if(!Object.keys(c).length)delete S.days[d]}
+ for(const[s,av,ap]of u.q)if(S.qs[s]===ap){if(av===null)delete S.qs[s];else S.qs[s]=av}
+ S.archives=S.archives.filter(a=>!u.arc.includes(kArc(a)));S.custom=S.custom.filter(c=>!u.cust.includes(c)||S.entries.some(e=>e.s===c));
+ if(u.nom&&eq([S.first,S.last],u.nom))S.first=S.last='';
+ if(u.per&&eq([S.per,S.rv],[u.per[2],u.per[3]])){S.per=u.per[0];S.rv=u.per[1]}
+ for(const k of u.vu)delete S.vu?.[k];for(const k of u.td)delete S.sup?.[k];S.sup=Object.assign(S.sup||{},u.ts);
+ delete S.recu;last=null;persist();drawAll();drawPer();toast('Réception annulée. Le carnet est revenu à son état d\'avant.')}
+
+/* ---- réception : les notes attendent votre accord, à part du carnet ---- */
+async function recoit(z){
+ if(typeof z!=='string'||!z||z.length>CP_MAX||!/^[\w-]+$/.test(z)){toast('Le contenu reçu est illisible. Rien n\'a changé.');return}
+ S.att={z,at:Date.now()};await persist();await montre()}
+const demandeCode=f=>new Promise(ok=>{
+ $('sec1').value='';$('secErr').hidden=true;let r=null;const d=$('dlgSec');d.returnValue='';
+ $('fSec').onsubmit=async e=>{if(e.submitter?.value!=='ok')return;e.preventDefault();
+  $('secOk').disabled=true;$('secOk').textContent='Ouverture…';
+  try{r=await f($('sec1').value);d.close()}catch(x){$('secErr').hidden=false}finally{$('secOk').disabled=false;$('secOk').textContent='Ouvrir'}};
+ d.onclose=()=>{$('sec1').value='';ok(r)};d.showModal()});
+async function montre(){
+ if(!S.att)return;const S0=S;let o;
+ const rate=t=>{delete S.att;persist();drawCp();toast(t)};
+ try{o=JSON.parse(new TextDecoder().decode(o64(S.att.z)));if(!isObj(o)||o.f!=='notencas')throw 0}catch(e){rate('Le contenu reçu est illisible. Rien n\'a changé.');return}
+ if(o.v!==1){toast('L\'autre appareil utilise une version plus récente. Mettez Notencas à jour ici, dans « À propos ».');return}
+ if(o.enc){
+  const x=o.enc,ouvre=async k=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(x.iv)},k,unb64(x.ct))));
+  if(!isObj(x)||[x.salt,x.iv,x.ct].some(v=>typeof v!=='string')){rate('Le contenu reçu est illisible. Rien n\'a changé.');return}
+  o=null;if(SK[x.salt])o=await ouvre(SK[x.salt]).catch(()=>null);
+  if(!o)o=await demandeCode(async p=>{const k=await derive(p,unb64(x.salt)),r=await ouvre(k);SK[x.salt]=k;return r});
+  if(S!==S0)return;
+  if(!isObj(o)){drawCp();return}
+  o.clair=!CK}
+ const P=compare(lisPaquet(o)),L=propose(P);
+ const reste=[...(P.ctxNon?['« Ma journée » est désactivée ici : ses réponses ne sont pas reprises.']:[]),...(P.ko?[nb(P.ko,'note illisible laissée','notes illisibles laissées')+' de côté.']:[]),...(o.clair&&L.length?['Ce carnet n\'a pas de code : une fois ajoutées, ces notes y seront gardées sans chiffrement.']:[])];
+ if(!L.length){delete S.att;persist();drawCp();toast('Rien de nouveau : ce carnet a déjà tout.'+(reste.length?' '+reste.join(' '):''));return}
+ stopMic();if($('dlgCp').open)$('dlgCp').close();
+ $('reT').textContent=estMob?'Des notes viennent de votre PC':'Des notes viennent de votre mobile';
+ $('reP').textContent='Rien n\'a encore changé dans ce carnet. Choisissez ce que vous voulez en faire.';
+ $('reL').innerHTML=L.map(([k,t,d,c])=>'<label class="chk"><input type="checkbox" data-k="'+k+'"'+(c?' checked':'')+'><span><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span></label>').join('');
+ $('reN').textContent=reste.join(' ');$('reN').hidden=!reste.length;$('reOk').textContent='Appliquer mes choix';
+ const d=$('dlgRe');d.returnValue='';
+ d.onclose=()=>{
+  if(S!==S0)return;
+  if(d.returnValue==='ok'){const oui=new Set([...d.querySelectorAll('[data-k]:checked')].map(x=>x.dataset.k)),Q=compare(lisPaquet(o));applique(Q,new Set([...oui].filter(k=>k!=='per'||Q.per)),L.filter(l=>l[0]!=='per'||Q.per));cpMsg='';drawCp();toast(oui.size?'C\'est fait.':'Rien n\'a changé dans ce carnet.',oui.size?annuleRecu:null)}
+  else if(d.returnValue==='non'){delete S.att;persist();drawCp();toast('Notes écartées. Ce carnet n\'a pas changé.')}
+  else{drawCp();toast('Ces notes vous attendent dans Réglages, « PC et mobile ».')}};
+ d.showModal()}
+
+/* ---- PC : guetter les arrivées (fenêtre reliée seulement) ---- */
+let vT=0,vOcc=false;
+const pret=()=>S&&S.consent&&$('lock').hidden&&!pick&&!last&&![...document.querySelectorAll('dialog[open]')].some(d=>d.id!=='dlgCp');
+async function veille(){
+ clearTimeout(vT);if(vOcc||estMob||relie()!=='pc'||!enFen())return;
+ vOcc=true;let ms=3000;
+ try{const q=await auPC({q:'attend',v:!document.hidden},4000),x=Array.isArray(q.recues)&&q.recues[0];
+  if(x){
+   if(S&&S.consent&&$('lock').hidden){if(pret()){const S0=S,r=await auPC({q:'prendre',h:x.h},20000);if(S===S0)await recoit(r.z)}}
+   else $('lockWait').hidden=false}}
+ catch(e){if(e!=='pris')ms=20000}
+ vOcc=false;clearTimeout(vT);vT=setTimeout(veille,ms)}
+document.addEventListener('visibilitychange',()=>{if(relie()==='pc')veille()});
+
+/* ---- PC : « Coupler mon mobile » ---- */
+let cpTour=0,cpVu,cpEt='';
+const CPB=(p,t)=>'<a class="bt '+(p?'pri':'')+'" id="cpInst" href="'+CP_EXE+'" download>'+t+'</a>';
+const CPN='<p class="mute">Pour Windows, 8 Mo, sans droits d\'administrateur. Le fichier n\'est pas signé : Windows peut afficher un avertissement. Pour le retirer : Paramètres de Windows, Applications.</p>';
+const CPV={
+ cherche:()=>'<b class="gros">Recherche de la liaison…</b><p>Si le navigateur demande l\'accès aux applis de cet appareil ou au réseau local, autorisez-le : c\'est par là que le mobile vous rejoint.</p>',
+ code:()=>'<div class="cq"><div id="cpQr" role="img" aria-label="Code à viser avec le mobile"></div><ol><li><span>Mettez le mobile sur le <b>même Wi-Fi</b> que ce PC.</span></li><li><span>Visez ce code avec son <b>appareil photo</b>, puis touchez le lien.</span></li><li><span>Dans Notencas, touchez <b>Relier</b>.</span></li></ol></div><p class="mute">Ce code sert de clé : ne le photographiez pas et ne le montrez à personne.</p>',
+ reseau:()=>'<b class="gros">Ce PC n\'est relié à aucun réseau de maison</b><p>Connectez-le au Wi-Fi ou à la box : le code paraîtra ici tout seul.</p>',
+ absent:()=>relie()==='pc'?'<b class="gros">La liaison est arrêtée</b><p>Démarrez-la : le code paraîtra ici tout seul.</p><a class="bt pri" id="cpOuv" href="envoyer-au-pc:ouvrir">Démarrer la liaison</a><p>Rien ne se passe ? Réinstallez-la, vos notes restent en place.</p>'+CPB(0,'Télécharger l\'installateur'):'<b class="gros">Installez d\'abord la liaison sur ce PC</b><p>Ouvrez le fichier téléchargé et répondez « Oui ». Laissez cette fenêtre ouverte : le code y paraîtra tout seul.</p>'+CPB(1,'Télécharger l\'installateur')+CPN,
+ vieux:()=>'<b class="gros">La liaison de ce PC est trop ancienne</b><p>L\'installateur la met à jour. Laissez cette fenêtre ouverte : le code y paraîtra tout seul.</p>'+CPB(1,'Télécharger l\'installateur')+CPN,
+ refus:()=>'<b class="gros">Le navigateur bloque la liaison</b><p>Dans cette fenêtre, ouvrez le menu, puis les autorisations du site, et autorisez l\'accès aux applis de cet appareil ou au réseau local. Rouvrez ensuite « Coupler mon mobile ».</p>',
+ ailleurs:()=>'<b class="gros">Notencas se couple dans sa propre fenêtre</b><p>Déjà installée ? Ouvrez-la par son icône « Notencas », puis Réglages, « PC et mobile ». Sinon, l\'installateur la pose sur ce PC et l\'ouvre.</p>'+CPB(1,'Télécharger l\'installateur')+CPN,
+ autre:()=>'<b class="gros">La liaison existe pour Windows seulement</b><p>Sur cet ordinateur, passez vos notes par « Sauvegarder mes notes » puis « Restaurer », dans « Mes données ».</p>',
+ fait:()=>'<b class="gros">C\'est relié</b><p>Sur le mobile, touchez <b>Envoyer mes notes au PC</b>. Elles arriveront ici, et rien ne changera sans votre accord.</p>'};
+function cpEtape(e){if(cpEt===e)return;cpEt=e;$('cpBody').innerHTML=CPV[e]();$('cpFin').textContent=e==='fait'?'Terminé':'Fermer'}
+function dessineQr(l){const q=qrcode(0,'M');q.addData(l);q.make();const n=q.getModuleCount();let d='';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+ $('cpQr').innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h'+(n+8)+'v'+(n+8)+'H0z"/><path fill="#000" d="'+d+'"/></svg>'}
+function ouvreCp(){
+ cpEt='';cpVu=undefined;const n=++cpTour;if(!$('dlgCp').open)$('dlgCp').showModal();
+ if(!enFen()){cpEtape(/Windows/.test(navigator.userAgent)?'ailleurs':'autre');return}
+ cpEtape('cherche');let der='';
+ (async function suit(){
+  if(n!==cpTour||!$('dlgCp').open)return;
+  try{const q=await auPC({q:'couple'},cpEt==='cherche'?90000:4000);
+   if(n!==cpTour||!$('dlgCp').open)return;
+   if(relie()!=='pc'){relier('pc');drawCp()}
+   veille();
+   if(cpVu===undefined)cpVu=q.mobile;
+   if(q.mobile!==cpVu){cpEtape('fait');return}
+   if(!q.reseau||typeof q.lien!=='string'||!/^https:\/\//.test(q.lien)||!lisCode(q.lien)){der='';cpEtape('reseau')}
+   else{if(cpEt!=='code')der='';cpEtape('code');if(q.lien!==der){der=q.lien;dessineQr(q.lien)}}}
+  catch(e){if(n!==cpTour||!$('dlgCp').open)return;der='';
+   if(await permis(['loopback-network','local-network-access'])==='denied'){cpEtape('refus');return}
+   cpEtape(e==='vieux'?'vieux':'absent')}
+  setTimeout(suit,2000)})()}
+$('dlgCp').addEventListener('close',()=>{cpTour++;cpEt='';$('cpBody').textContent='';if(dem&&S&&S.consent&&$('lock').hidden)suite()});
+
+/* ---- Réglages, « PC et mobile » ---- */
+function drawCp(){
+ if(!S)return;const r=relie(),mob=r==='mobile'||estMob&&r!=='pc',on=r==='mobile';
+ $('lCoup').textContent=S.att?'Des notes vous attendent':on?'Relié à '+(PCM?.nom||'votre PC'):r==='pc'?'Liaison prête':'Facultatif';
+ $('cpTxt').textContent=!hasCrypto?'La liaison n\'est pas disponible dans ce navigateur.':on?'Relié à '+(PCM?.nom||'votre PC')+'. Vos notes passent par le Wi-Fi de la maison, chiffrées, seulement quand vous le demandez.':mob?'Facultatif : ce mobile se suffit à lui-même. Pour retrouver aussi vos notes sur un PC Windows :':'Facultatif : retrouvez ici les notes de votre mobile. Elles passent par le Wi-Fi de la maison, chiffrées, seulement quand vous le demandez.';
+ $('cpPas').hidden=!hasCrypto||!mob||on;$('cpEtat').textContent=cpMsg;$('cpEtat').hidden=!cpMsg;
+ const m=(id,v)=>{$(id).hidden=!v||!hasCrypto;$(id).disabled=cpOcc};
+ m('cpGo',!mob);m('cpEnv',on);m('cpRec',on);m('cpOub',on);m('cpPrep',r==='pc'&&enFen());m('cpVoir',S.att);m('cpAnn',S.recu);
+ $('cpBt').hidden=[...$('cpBt').children].every(b=>b.hidden)}
+$('cpGo').addEventListener('click',ouvreCp);
+$('cpVoir').addEventListener('click',montre);
+$('cpAnn').addEventListener('click',()=>ask('Annuler la dernière réception ?','Le carnet revient à son état d\'avant l\'arrivée du '+dNum(new Date(S.recu.at))+' à '+hm(S.recu.at)+'. Ce que vous avez noté depuis reste en place.','Revenir en arrière',()=>{annuleRecu();drawCp()}));
+$('cpOub').addEventListener('click',()=>ask('Oublier ce PC ?','La clé du couplage est effacée de ce mobile. Vos notes restent ici, et celles déjà acceptées restent sur le PC.','Oublier',()=>{delier().then(()=>cpDit('PC oublié.'))}));
+const charge=async()=>{PCM=PCM||await lisPc('pc');if(!PCM){relier('');throw'cle'}};
+$('cpEnv').addEventListener('click',()=>{if(rienAEnvoyer()){cpDit('Rien à envoyer pour l\'instant (l\'exemple ne part pas).');return}
+ cpFait('Envoi en cours…',async()=>{await charge();const o=await paquet();await finDepot(await auMobile(PCM,{q:'depot',...o}))})});
+$('cpRec').addEventListener('click',()=>cpFait('Le PC est interrogé…',async()=>{await charge();await finRetrait(await auMobile(PCM,{q:'retrait'}))}));
+$('cpPrep').addEventListener('click',()=>{if(rienAEnvoyer()){cpDit('Rien à préparer pour l\'instant (l\'exemple ne part pas).');return}
+ cpFait('Préparation…',async()=>{const o=await paquet(),q=await auPC({q:'depot',...o},20000);if(!q.ok)throw'reponse';cpDit('Vos notes attendent le mobile. Sur le mobile : Réglages, « PC et mobile », « Recevoir du PC ».')})});
+if(relie()==='mobile')lisPc('pc').then(p=>{PCM=PCM||p;if(S&&S.consent)drawCp()});
+addEventListener('pageshow',e=>{if(e.persisted&&cpOcc){cpOcc=false;cpMsg='';drawCp()}});
 $('rPrint').addEventListener('click',()=>{try{window.print()}catch(e){$('rMsg').textContent='Impression indisponible : téléchargez le relevé.'}});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('instRow').hidden=true;$('lInst').remove();document.querySelector('[data-s=installer]').removeAttribute('data-s')}
 $('instBtn').addEventListener('click',()=>$('dlgInst').showModal());
@@ -1538,7 +1975,7 @@ $('instA').addEventListener('click',()=>instOs(false));$('instI').addEventListen
 instOs(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1));
 navigator.storage?.persist?.().then(ok=>{window.__persist=ok}).catch(()=>{});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').then(()=>{const i=document.getElementById('swInfo');if(i)i.textContent='Disponible hors ligne.'}).catch(()=>{});
-boot();
+entree();boot();
 if(/[?&]installer(?:[=&]|$)/.test(location.search)&&!$('instRow').hidden){
  if('onbeforeinstallprompt' in window&&!instEv){instBox(true,true);setTimeout(()=>{if(!instEv&&$('instNow2').disabled)instBox(false)},4000)}
  $('dlgInst').showModal()}
