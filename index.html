@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uqAvqTVoFfwGkSzr0hlC3jpmpQ5vZ9tJevIYekUUaAU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2+t+GYjJSqbhULO/psqn/m7YTD9bfbZeteR0w9/OEI8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -506,6 +506,79 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
 #dlgMod .acts{margin-top:14px}
 @media(max-height:700px){#dlgMod{padding:14px 16px}#dlgMod label,#dlgMod .lb{margin:6px 0 2px}#dlgMod .acts{margin-top:10px}#dlgMod textarea{min-height:58px;height:58px}}
 @media(max-width:760px) and (max-height:700px){#consent .g{gap:6px!important}#consent{padding-block:5px!important}}
+/* ---- allure (1.16.0) ---- */
+:root{--i1:#f8e3a1;--i2:#f4c988;--i3:#eba878;--i4:#d9835f;--i5:#ad4f49;
+--lag:light-dark(#d6f3f0,#1b4c53);--lagb:light-dark(#438d8c,#86cac8);--lagi:light-dark(#1f6d6d,#bdeae7);--serif:Georgia,"Times New Roman",serif}
+/* titres : le caractère du nom Notencas */
+header.band h1,#consent .hd h1,#lock h1,.gate h2,.empty h2,p.ask,label.ask{font-family:var(--serif);font-weight:400}
+header.band h1{font-size:24px}.empty h2{font-size:26px}p.ask,label.ask{font-size:22px}#consent h2{font-size:24px}
+@media(max-width:760px) and (max-height:700px){header.band h1{font-size:22px}p.ask,label.ask{font-size:18px}#consent h2{font-size:20px}}
+/* médaillons : un même habit pour tous les pictogrammes */
+.line>svg:first-child:not(.ch){box-sizing:border-box;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--lag);color:var(--lagi)}
+.line.red>svg:first-child:not(.ch){background:light-dark(#fbe9e6,#4a2430)}
+.sy{width:30px;height:30px;box-sizing:border-box;padding:6px;border-radius:50%;background:var(--lag);stroke:var(--lagi);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(min-height:701px){
+ .tiles:not(.many) .tile svg{box-sizing:border-box;width:56px;height:56px;padding:11px;border-radius:50%;background:var(--bg)}
+ #consent .pt svg{box-sizing:border-box;width:36px;height:36px;padding:7px;border-radius:50%;background:var(--lag);color:var(--lagi)}
+}
+@media(min-height:701px) and (max-height:790px){.tiles:not(.many) .tile svg{width:38px;height:38px;padding:7px}}
+@media(min-width:1100px) and (min-height:701px){.tiles:not(.many) .tile svg{width:clamp(62px,4.6vw,88px);height:clamp(62px,4.6vw,88px);padding:clamp(12px,1vw,19px)}}
+/* intensité : pastilles, comme dans le carnet */
+.lvl .bar{display:flex;gap:5px;width:auto!important;height:auto;background:none;opacity:1}
+.lvl .bar i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor}.lvl .bar i.on{background:currentColor}
+.dots i{border:1px solid light-dark(#b9bdd2,#56608f);background:none}.dots i.on{border-color:light-dark(#6d4a3a,#fff3e6)}
+/* choix rangés en lignes complètes */
+#cDays,#rWins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#rWins .chip:first-child{grid-column:1/-1}
+#ctx .chips:has([data-f=sl]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#cDays .chip,#rWins .chip,#ctx .chip[data-f=sl]{padding-inline:0!important;white-space:nowrap}
+#ctx .chips:not(:has([data-f=sl])) .chip{min-width:64px}
+@media(max-width:1099px){#when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1099px){#ctx .chips:has([data-f=sl]){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media(max-width:760px){
+ #filters,#rSyms{gap:6px}#filters .chip,#rSyms .chip{padding-inline:10px;font-size:14px}
+ /* la remarque occupe la place libre */
+ #stepSaved>div:nth-child(3){flex:1 1 auto;display:flex;flex-direction:column}#stepSaved .noterow{flex:1 1 auto}#stepSaved .mic{align-self:flex-end;height:56px}#note{resize:none}
+}
+@media(max-width:760px) and (min-height:781px){body[data-u=journee] :is(#ctx,#ctxCard){gap:22px}}
+/* carnet : un cadre par jour */
+#list .ents,#rec .ents{border:1px solid var(--line);border-radius:14px;padding:0 10px;margin:4px 0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--bg)}
+#list .ent:last-child,#rec .ent:last-child{border-bottom:0}
+#list .ent{grid-template-columns:44px 30px minmax(0,1fr) auto;gap:0 9px}#rec .ent{grid-template-columns:46px 30px minmax(0,1fr)!important;gap:0 9px}
+#list .ent>.sy,#rec .ent>.sy{grid-column:2;grid-row:1/3}#list .ent>span:not(.eb,.nt),#rec .ent>span:not(.nt){grid-column:3}#list .ent .nt,#rec .ent .nt{grid-column:3}#list .ent .eb{grid-column:4}
+.ent .eb button{padding:0;display:grid;place-items:center}.ent .eb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){#list .dots{margin-left:0}#list .ent .nm{margin-right:8px}#list .tag{margin-left:0}}
+:is(#list,#rec) .ent:not(:has(.nt))>span:not(.eb){grid-row:1/3}#v-carnet #filters:empty{display:none}
+/* calendrier de la période */
+.cal{border:1px solid var(--line);padding:14px 16px;border-radius:18px;background:var(--panel)}
+.cal h3{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.cal h3 small{font-weight:400}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}
+.cg>*{height:32px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent}.cg>b{height:18px;font-size:13px;font-weight:700}
+.cg .on{background:var(--lag);border-color:var(--lagb);color:var(--ink);font-weight:700}.cg .td{border:2px solid var(--acc);color:var(--ink);font-weight:700}
+.cg.mini{gap:3px}.cg.mini>:not(b){height:22px;font-size:13px;border-radius:7px}
+.cal .lg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:10px 0 0;line-height:1.2}.cal .lg span{display:flex;gap:6px;align-items:center}.cal .lg i{width:14px;height:14px;border-radius:5px;background:var(--lag);border:1px solid var(--lagb)}.cal .lg i.td{background:none;border:2px solid var(--acc)}
+#carCal{flex:none}
+#v-carnet .pose #list{flex:0 0 auto;min-height:0}#v-carnet .avec #pager{display:none}
+#rdvCal{width:100%;max-width:520px}
+@media(min-width:761px) and (max-width:1099px){#carCal{max-width:520px}}
+@media(min-width:1100px) and (min-height:600px){
+ .cg{gap:6px;font-size:15px}.cg>*{height:40px}.cg.mini>:not(b){height:26px}.cg.mini{gap:4px}
+ #v-carnet .avec{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(360px,440px);gap:14px clamp(20px,2vw,36px)}#v-carnet .avec>#filters{grid-column:1/-1}#v-carnet .avec>#list{grid-row:2;grid-column:1}#v-carnet .avec>#carCal{grid-row:2;grid-column:2;align-self:start;margin-top:8px}
+ #v-carnet .avec>#filters:empty{display:none}
+}
+/* écrans encore vides : une illustration, pas un grand blanc */
+.empty>svg.ill{width:min(230px,60vw);height:auto;stroke-width:2;color:var(--lagi)}
+.ill .p{fill:var(--bg);stroke:var(--lagb)}.ill .f{fill:var(--lag);stroke:none}.ill .l{stroke:var(--lagb)}.ill .s{fill:var(--acc);stroke:none}
+@media(max-height:700px){.empty>svg.ill{width:150px;height:auto}}
+@media(min-width:1100px) and (min-height:701px){.empty>svg.ill{width:300px}.empty h2{font-size:32px}.empty p{font-size:17px}}
+/* relevé, téléphone : la page se compose sous les choix */
+@media(max-width:760px){
+ body[data-v=releve][data-u=""] .apercu>#rPrev{display:flex!important;order:2;flex:1 1 0;min-height:0}
+ body[data-v=releve][data-u=""] .apercu>.col:first-child,body[data-v=releve][data-u=""] .apercu [data-r=""]{display:contents}
+ .apercu [data-r=""]>*{order:1}.apercu [data-r=""]>.push{order:3;margin-top:0!important}
+}
+/* retour sous le doigt et à la souris, sans halo */
+@media(hover:hover){button:not(:disabled,.lvl,.pri,.lk,.red,.danger,[aria-pressed=true],[aria-current=true]):hover{border-color:var(--lagb)}.pri:not(:disabled):hover{background:#86c83a;border-color:#86c83a}.back:hover,.rdv:hover{border-color:#a9b4e6!important}nav.tabs a:hover{color:#fff}}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .1s}button:not(:disabled):active{transform:scale(.98)}[data-view]:not([hidden]){animation:fondu .16s ease-out}@keyframes fondu{from{opacity:.35}}}
 </style>
 <style id="sheetCss">
 .sheet{color-scheme:light;background:#fff;color:#14161a;padding:13mm 14mm 11mm;box-shadow:0 2px 24px rgba(0,0,0,.18);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:5mm;min-height:297mm;max-width:210mm;margin:0 auto}
@@ -694,8 +767,9 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
    <h2 class="vh">Toutes mes notes</h2>
    <div class="chips" id="filters" role="group" aria-label="Filtrer"></div>
    <div id="list"></div>
+   <div class="cal" id="carCal" hidden></div>
    <div class="pager" id="pager"><button type="button" id="newer">‹ Récentes</button><span id="rng"></span><button type="button" id="more">Anciennes ›</button></div>
-   <div class="empty" id="carE" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><h2>Votre carnet est vide</h2><p class="mute">Chaque note que vous prenez se range ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button></div>
+   <div class="empty" id="carE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="122" rx="86" ry="12"/><path class="p" d="M100 28C84 16 58 14 28 18v92c30-4 56-2 72 10 16-12 42-14 72-10V18c-30-4-56-2-72 10z"/><path class="l" d="M100 28v92M42 40c14-1 28 0 42 5M42 58c14-1 28 0 42 5M42 76c10-1 20 0 30 3M116 63c14-5 28-6 42-5M116 81c10-3 20-4 30-4"/><path class="s" d="M134 15h18v34l-9-8-9 8z"/></svg><h2>Votre carnet est vide</h2><p class="mute">Chaque note que vous prenez se range ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button></div>
   </div>
  </section>
 
@@ -733,7 +807,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
     </div>
     <div class="col" id="rPrev"><div class="sheetwrap" id="sheetWrap" role="button" tabindex="0" aria-label="Agrandir le relevé"></div><p class="mute" style="text-align:center">Touchez la page pour l'agrandir.</p></div>
    </div>
-   <div class="empty" id="relE" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se compose ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="lk" id="relDemo">Voir un exemple</button></div>
+   <div class="empty" id="relE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="128" rx="78" ry="9"/><rect class="p" x="74" y="8" width="82" height="112" rx="8" transform="rotate(6 115 64)"/><rect class="p" x="50" y="10" width="86" height="114" rx="8"/><path class="l" d="M62 28h38M62 38h26M62 84h62M62 96h62M62 108h40"/><path class="f" d="M64 60h9v12h-9zM78 52h9v20h-9zM92 64h9v8h-9zM106 56h9v16h-9z"/><path class="l" d="M62 72h62"/><path class="s" d="M112 10h14v28l-7-6-7 6z"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se compose ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="lk" id="relDemo">Voir un exemple</button></div>
   </div>
  </section>
 
@@ -748,6 +822,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
       <p id="rdvInfo"></p>
       <p id="rdvNom" hidden></p>
       <div class="lines rdvb"><button type="button" class="pri wide" id="sMod">Modifier</button><button type="button" class="wide" id="sRdv">Nouvelle période</button></div>
+      <div class="cal" id="rdvCal" hidden></div>
       <div id="arcList"></div>
      </section>
      <section data-s="nom" hidden>
@@ -829,7 +904,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
      <p>© 2026 Dominique Casoni. Notencas, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.15.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.16.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -1314,7 +1389,7 @@ function drawTiles(){
  $('tiles').classList.toggle('many',syms().length>12);
  $('tiles').innerHTML=syms().map(([k,l])=>'<button type="button" class="tile" data-k="'+esc(k)+'" aria-pressed="'+(pick===k)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'+esc(l)+'</button>').join('');
  drawPer()}
-$('scale').innerHTML=LV.map((l,i)=>'<button type="button" class="lvl" data-v="'+(i+1)+'"><i class="bar" style="width:'+(18+i*14)+'px"></i><b>'+(i+1)+'</b><span>'+l+'</span></button>').join('');
+$('scale').innerHTML=LV.map((l,i)=>'<button type="button" class="lvl" data-v="'+(i+1)+'"><i class="bar" aria-hidden="true">'+[0,1,2,3,4].map(n=>'<i'+(n<=i?' class="on"':'')+'></i>').join('')+'</i><b>'+(i+1)+'</b><span>'+l+'</span></button>').join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;if(b.dataset.k==='autre'){openOther();return}choose(b.dataset.k)});
 function choose(k){
  pick=k;
@@ -1399,9 +1474,9 @@ const ctxLine=c=>{if(!c)return'';const p=[];
  if(c.alc!=null)p.push(c.alc?'alcool':'pas d\'alcool');
  if(c.med!=null)p.push(c.med?'médicament pris':'pas de médicament');
  return p.join(' · ')};
-const entHTML=e=>'<li class="ent"><time>'+hm(e.t)+'</time><span><span class="nm">'+esc(nm(e.s))+'</span><span class="dots" aria-label="Intensité '+e.i+' sur 5">'+
- [1,2,3,4,5].map(n=>'<i style="background:'+(n<=e.i?'var(--i'+e.i+')':'')+'"></i>').join('')+'</span>'+(e.ex?'<span class="tag">exemple</span>':'')+(forced(e)?'<span class="tag">hors période</span>':'')+
- '</span><span class="eb"><button type="button" class="ghost mod" data-mod="'+esc(e.id)+'" aria-label="Corriger cette note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button><button type="button" class="ghost" data-del="'+esc(e.id)+'" aria-label="Supprimer cette note">Suppr.</button></span>'+(e.n?'<span class="nt">'+esc(e.n)+'</span>':'')+'</li>';
+const entHTML=e=>'<li class="ent"><time>'+hm(e.t)+'</time><svg class="sy" viewBox="0 0 24 24" aria-hidden="true">'+(IC[e.s]||'<circle cx="12" cy="12" r="4"/>')+'</svg><span><span class="nm">'+esc(nm(e.s))+'</span><span class="dots" aria-label="Intensité '+e.i+' sur 5">'+
+ [1,2,3,4,5].map(n=>'<i'+(n<=e.i?' class="on" style="background:var(--i'+e.i+')"':'')+'></i>').join('')+'</span>'+(e.ex?'<span class="tag">exemple</span>':'')+(forced(e)?'<span class="tag">hors période</span>':'')+
+ '</span><span class="eb"><button type="button" class="ghost mod" data-mod="'+esc(e.id)+'" aria-label="Corriger cette note" title="Corriger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button><button type="button" class="ghost" data-del="'+esc(e.id)+'" aria-label="Supprimer cette note" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button></span>'+(e.n?'<span class="nt">'+esc(e.n)+'</span>':'')+'</li>';
 function drawToday(){
  const k=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.t))===k).sort((a,b)=>b.t-a.t);
  const cl=S.consent?.ctx?ctxLine(S.days[k]):'';
@@ -1431,7 +1506,7 @@ function drawList(){
  const g=new Map();es.forEach(e=>{const k=ymd(new Date(e.t));if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
  if(S.consent?.ctx&&!filt)for(const k of Object.keys(S.days))if(!g.has(k))g.set(k,[]);
  const rows=[...g.keys()].sort().reverse().flatMap(k=>g.get(k).length?g.get(k).map(e=>[k,e]):[[k,null]]),L=$('list');
- $('carE').hidden=!!rows.length;L.hidden=$('filters').hidden=!rows.length;$('pager').hidden=!rows.length;L.innerHTML='';
+ $('carE').hidden=!!rows.length;L.hidden=$('filters').hidden=!rows.length;$('pager').hidden=!rows.length;L.innerHTML='';poseCal(false);
  if(!rows.length)return;
  while(starts.length>1&&starts[starts.length-1]>=rows.length)starts.pop();
  $('rng').textContent='00 sept. – 00 sept.';
@@ -1447,7 +1522,7 @@ function drawList(){
  nextAt=i;const a=dShort(pd(rows[i-1][0])),b=dShort(pd(rows[from][0]));
  $('rng').textContent=a===b?a:a+' – '+b;
  $('newer').disabled=starts.length<2;$('more').disabled=i>=rows.length;
- $('newer').style.visibility=$('more').style.visibility=starts.length<2&&i>=rows.length?'hidden':''}
+ $('newer').style.visibility=$('more').style.visibility=starts.length<2&&i>=rows.length?'hidden':'';poseCal(starts.length<2&&i>=rows.length)}
 onPick('filters',k=>{filt=k;starts=[0];drawList()});
 $('more').addEventListener('click',()=>{starts.push(nextAt);drawList()});
 $('newer').addEventListener('click',()=>{if(starts.length>1)starts.pop();drawList()});
@@ -1590,7 +1665,7 @@ function drawRel(){
  $('rDl').disabled=$('rCopy').disabled=$('rQs').disabled=false;
  if(!$('rNames').contains(document.activeElement)){$('rNames').hidden=!!(S.first&&S.last);$('rFirst').value=S.first||'';$('rLast').value=S.last||''}
  if(document.activeElement!==$('rQs'))$('rQs').value=S.qs[rSym]||'';
- drawPages();putSheet()}
+ drawPages();poseApercu();putSheet()}
 onPick('rSyms',k=>{rSym=k;$('rQs').value=S.qs[k]||'';drawRel()});
 for(const id of['rWins','rArcs'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;rWin=b.dataset.w;if(id==='rArcs')back();drawRel()});
 let qT=0;$('rQs').addEventListener('input',()=>{if(!rSym)return;S.qs[rSym]=$('rQs').value;persist();clearTimeout(qT);qT=setTimeout(()=>{if(rSym)putSheet()},300)});
@@ -1702,6 +1777,27 @@ $('fMod').addEventListener('submit',async ev=>{
  met(e,ap,av);const p=persist();drawAll();await p;
  toast(canStore?'Note corrigée.':'Note corrigée, mais pas encore enregistrée.',()=>{const o=S&&S.entries.find(y=>y.id===av.id);if(!o)return;met(o,{s:av.s,i:av.i,t:av.t,n:av.n},ap);persist();drawAll()})});
 
+/* ================= allure (1.16.0) : calendrier de la période, aperçu du relevé ================= */
+/* un jour porte une note ou n'en porte pas : ni compte, ni intensité, ni série à tenir */
+function calHTML(k){
+ const{start,end}=per(),a=new Set(S.entries.filter(e=>!k||e.s===k).map(e=>ymd(new Date(e.t)))),td=ymd(new Date()),n=S.per.days;let c='',nb=0;
+ for(let i=(start.getDay()+6)%7;i>0;i--)c+='<span></span>';
+ for(let i=0;i<n;i++){const d=addD(start,i),y=ymd(d),on=a.has(y);nb+=on;c+='<span class="'+(on?'on ':'')+(y===td?'td':'')+'">'+d.getDate()+'</span>'}
+ return'<h3>Ma période <small>'+esc(dShort(start))+' – '+esc(dShort(end))+'</small></h3><div class="cg'+(n>42?' mini':'')+'" role="img" aria-label="Calendrier de la période : '+nb+(nb>1?' jours':' jour')+' avec une note'+(k?' ('+esc(nm(k))+')':'')+' sur '+n+'">'+['L','M','M','J','V','S','D'].map(x=>'<b>'+x+'</b>').join('')+c+'</div><p class="lg"><span><i></i>Jour avec une note</span><span><i class="td"></i>Aujourd\'hui</span></p>'}
+const tient=()=>{const m=document.querySelector('main');return m.scrollHeight<=m.clientHeight+1};
+/* le calendrier ne paraît que s'il tient à côté de toutes les notes : il ne masque jamais une note et n'ajoute aucun défilement */
+function poseCal(tout){
+ const c=$('carCal'),w=c.parentElement,L=$('list');w.classList.remove('avec','pose');c.hidden=true;
+ if(!tout||S.per.days>126)return;
+ c.innerHTML=calHTML(filt);c.hidden=false;w.classList.add('avec');
+ if(L.scrollHeight>L.clientHeight||L.scrollWidth>L.clientWidth||!tient()){w.classList.remove('avec');c.hidden=true;return}
+ if(!bigQ.matches)w.classList.add('pose')}
+function poseRdv(){
+ const c=$('rdvCal');c.hidden=true;if($('v-reglages').hidden||allQ.matches||c.parentElement.hidden||S.per.days>126)return;
+ c.innerHTML=calHTML();c.hidden=false;if(!tient())c.hidden=true}
+function poseApercu(){const b=$('rBody');b.classList.remove('apercu');if(wideQ.matches||cur()[1])return;b.classList.add('apercu');if(!tient()||$('sheetWrap').clientHeight<200)b.classList.remove('apercu')}
+let alT=0;addEventListener('resize',()=>{clearTimeout(alT);alT=setTimeout(()=>{if(!S||!S.consent||!$('lock').hidden)return;if(!$('v-carnet').hidden)drawList();if(!$('v-reglages').hidden)poseRdv();if(!$('v-releve').hidden&&rSym){poseApercu();fitSheet()}},80)});
+
 /* ================= réglages ================= */
 function drawSets(){
  $('exNote').textContent=CK?' Elle sera chiffrée : votre code actuel sera demandé pour la restaurer.':'';$('csvS').textContent=CK?'Fichier CSV, lisible sans votre code':'Fichier CSV';
@@ -1717,7 +1813,7 @@ function drawSets(){
  $('lNom').textContent=fullName()||'À compléter pour le relevé';$('lCtx').textContent='Contexte noté : '+(S.consent?.ctx?'oui':'non');$('lCode').textContent=CK?'Carnet chiffré':'Aucun code';
  drawCp();$('sMod').hidden=over();$('rdvInfo').textContent=(over()?'Période terminée le ':'Fin de la période : ')+dNum(end)+'.'+' Carnet ouvert depuis le '+dNum(start)+' ('+S.per.days+' jours).';
  $('rdvNom').hidden=!rvLine(S.rv);$('rdvNom').innerHTML='Rendez-vous : <b>'+esc(rvLine(S.rv))+'</b>'+(S.rv.rel?', indiqué sur le relevé.':', absent du relevé.');
- $('arcList').innerHTML=S.archives.length?'<p class="mute">Périodes passées (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer cette période de la liste">Retirer</button></li>').join('')+'</ul>':''}
+ $('arcList').innerHTML=S.archives.length?'<p class="mute">Périodes passées (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer cette période de la liste">Retirer</button></li>').join('')+'</ul>':'';poseRdv()}
 $('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);tombe([kArc(a)]);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);detombe([kArc(a)]);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));$('sMod').addEventListener('click',()=>openP(false));$('impGo').addEventListener('click',()=>$('imp').click());
 $('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
@@ -1773,7 +1869,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.15.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.16.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
