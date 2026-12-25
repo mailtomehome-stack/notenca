@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iRQwyaK1CZdOJVfoGeIdI4Tb9slRGq37WmHBG/YW+kw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8rs2DSupS3FOS/7wQUDDfj7CvUSCUAqPC6yaarJkBCU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -490,6 +490,11 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
 @media(min-width:1500px) and (min-height:900px){#setBody{grid-template:"rdv nom journee" auto "code donnees effacer" minmax(0,1fr) "installer donnees effacer" minmax(0,1fr) "couplage couplage couplage" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}#setBody>[data-s=couplage]{grid-area:couplage;flex-direction:row;align-items:center;gap:6px 24px;padding-block:12px}#setBody>[data-s=couplage]>h3{flex:none}#cpTxt{flex:1 1 0}#cpEtat{flex:1 1 0;font-weight:700}#cpBt{flex:none}body[data-v=reglages][data-u=couplage] [data-s=couplage]{border-color:var(--acc)}}
 @media(min-width:1500px) and (min-height:900px) and (max-height:1079px){body[data-v=reglages] main>section.band{padding-block:10px}#setBody{gap:10px clamp(12px,1.2vw,24px)}#setBody>section{padding-block:12px}#setBody>[data-s=couplage]{padding-block:8px}.set>div>section{gap:9px}#setBody .lines{gap:6px}}
 @media(min-width:1500px) and (min-height:900px) and (max-height:949px){#setBody{row-gap:7px}#setBody>section{padding-block:8px}.set>div>section{gap:6px}#setBody>[data-s=couplage]{padding-block:5px}#cpTxt,#cpEtat{font-size:14.5px;line-height:1.35}#cpBt button{font-size:15px;padding-inline:11px}}
+/* fiabilité */
+#avis small{display:block;color:inherit;font-weight:400}#avis:not([hidden])~#demoBar{display:none}#avis{min-height:44px}#avis button{min-height:44px;flex:none}
+@media(max-width:760px) and (max-height:700px){.ko #note{min-height:64px}}
+.ko .okb{background:light-dark(#fff6d6,#3a3212);border-color:#c79a00}.ko .okb svg{display:none}
+@media(min-width:1100px) and (min-height:600px){#avis{grid-area:1/1/2/3;padding:0 24px}}
 </style>
 <style id="sheetCss">
 .sheet{color-scheme:light;background:#fff;color:#14161a;padding:13mm 14mm 11mm;box-shadow:0 2px 24px rgba(0,0,0,.18);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:5mm;min-height:297mm;max-width:210mm;margin:0 auto}
@@ -554,6 +559,19 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
  </div>
 </section>
 
+<!-- Carnet illisible -->
+<section class="gate band" id="abime" hidden>
+ <div class="wrap">
+  <h1>Carnet illisible</h1>
+  <div class="box">
+   <p><b>Le contenu enregistré sur cet appareil est abîmé.</b> Rien n'a été effacé.</p>
+   <p>Gardez d'abord une copie du contenu abîmé. Ouvrez ensuite un carnet vide : vous pourrez y restaurer une sauvegarde, dans Réglages, « Mes données ».</p>
+   <p id="abMsg" class="mute" role="status"></p>
+   <div class="acts"><button type="button" class="pri" id="abDl">Garder une copie</button><button type="button" id="abNeuf">Ouvrir un carnet vide</button></div>
+  </div>
+ </div>
+</section>
+
 <!-- Accord explicite, en trois étapes -->
 <section class="gate band" id="consent" hidden>
  <div class="wrap">
@@ -593,6 +611,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
 
 <!-- Application -->
 <div id="app" hidden>
+<div class="demo" id="avis" role="alert" hidden><span>Vos notes ne s'enregistrent pas. Gardez cette fenêtre ouverte.<small id="avisMsg"></small></span><button type="button" id="avisSauv">Sauvegarder</button></div>
 <div class="demo" id="demoBar" hidden><span>Exemple : données fictives.<span class="desk"> Votre première note les efface.</span></span><button type="button" id="demoClear">Effacer l'exemple</button></div>
 <header class="band">
  <button type="button" class="back" id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -743,7 +762,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
       <h3 class="big">Mes données</h3>
       <div class="card"><b>Garder une copie</b><p class="mute" style="margin:2px 0 8px">Vos notes vivent dans ce navigateur, sur cet appareil seulement. Il peut les effacer (nettoyage, navigation privée) : gardez une copie.</p><button type="button" class="pri wide" id="exJson">Sauvegarder mes notes</button></div>
       <p class="err" id="storeMsg"></p>
-      <div class="lines"><button type="button" class="line " id="impGo"><span><b>Restaurer une sauvegarde</b><small>Remplace le contenu actuel, après confirmation</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="exCsv"><span><b>Exporter pour un tableur</b><small>Fichier CSV</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="cpCsv"><span><b>Copier le tableau</b><small>CSV, dans le presse-papiers</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="lines"><button type="button" class="line " id="impGo"><span><b>Restaurer une sauvegarde</b><small>Remplace le contenu actuel, après confirmation</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="abGo" hidden><span><b>Récupérer le carnet abîmé</b><small>Copie du contenu mis de côté</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="exCsv"><span><b>Exporter pour un tableur</b><small>Fichier CSV</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="cpCsv"><span><b>Copier le tableau</b><small>CSV, dans le presse-papiers</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <input type="file" id="imp" accept=".json,application/json" class="vh" tabindex="-1" aria-label="Fichier de sauvegarde à restaurer">
       <small id="exMsg" role="status"></small>
      </section>
@@ -799,7 +818,7 @@ a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48
      <p>© 2026 Dominique Casoni. Notencas, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite sous licence d'utilisation. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.13.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.14.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -977,23 +996,17 @@ const hasCrypto=!!(window.crypto&&crypto.subtle);
 async function derive(pass,salt){
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function seal(){
+async function seal(t,k,sel){
  const iv=crypto.getRandomValues(new Uint8Array(12));
- const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},CK,new TextEncoder().encode(JSON.stringify(S)));
- return JSON.stringify({enc:1,kdf:'PBKDF2-SHA256',iter:ITER,salt:b64(SALT),iv:b64(iv),ct:b64(ct)})}
-function persist(){
- const plain=CK?null:JSON.stringify(S);
- wq=wq.then(async()=>{localStorage.setItem(KEY,CK?await seal():plain);canStore=true})
-  .catch(()=>{canStore=false})
-  .finally(()=>{$('storeMsg').textContent=canStore?'':"Le stockage de ce navigateur n'est pas disponible : les notes seront perdues à la fermeture. Exportez-les."});
- return wq}
-
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t));
+ return JSON.stringify({enc:1,kdf:'PBKDF2-SHA256',iter:ITER,salt:b64(sel),iv:b64(iv),ct:b64(ct)})}
 function boot(){
  let raw=null;
  try{raw=localStorage.getItem(KEY)}catch(e){canStore=false}
- if(raw){try{const o=JSON.parse(raw);if(o&&o.enc){showLock(o);return}S=norm(o)}catch(e){S=fresh()}}
+ RAW=raw;
+ if(raw){const o=lit(raw);if(!o){showAbime(raw);return}if(o.enc){showLock(o);return}S=norm(o);pose(raw,S)}
  else{
-  S=fresh();
+  S=fresh();pose(null,S);
   try{const old=JSON.parse(localStorage.getItem(OLD)||'null');
    if(old&&Array.isArray(old.entries)){S.entries=old.entries.filter(e=>!e.ex);S.custom=old.custom||[];if(old.per)S.per=old.per}}catch(e){}
  }
@@ -1012,10 +1025,12 @@ $('fLock').addEventListener('submit',async e=>{
  const b=$('lockGo');b.disabled=true;b.textContent='Ouverture…';
  try{const salt=unb64(lockObj.salt),k=await derive($('lockPass').value,salt);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(lockObj.iv)},k,unb64(lockObj.ct));
-  S=norm(JSON.parse(new TextDecoder().decode(pt)));CK=k;SALT=salt;$('lockPass').value='';start()}
+  S=norm(JSON.parse(new TextDecoder().decode(pt)));CK=k;SALT=salt;pose(RAW,S);$('lockPass').value='';
+  if(PEND){const p=PEND,t=S;PEND=null;S=p.m;reunit(JSON.parse(p.b),t);persist()}
+  start();accorde()}
  catch(err){$('lockErr').hidden=false}
  finally{b.disabled=false;b.textContent='Ouvrir'}});
-$('lockLost').addEventListener('click',()=>ask('Code oublié','Le carnet est chiffré avec ce code : sans lui, il ne peut pas être rouvert. Vous pouvez seulement tout effacer et recommencer (une sauvegarde JSON faite avant reste utilisable).','Tout effacer',()=>{try{localStorage.removeItem(KEY)}catch(e){}CK=null;SALT=null;S=fresh();start()}));
+$('lockLost').addEventListener('click',()=>ask('Code oublié','Le carnet est chiffré avec ce code : sans lui, il ne peut pas être rouvert. Vous pouvez seulement tout effacer et recommencer (une sauvegarde JSON faite avant reste utilisable).','Tout effacer',()=>{try{localStorage.removeItem(KEY)}catch(e){}GEN++;PEND=null;CK=null;SALT=null;S=fresh();pose(null,S);start()}));
 
 /* ---- accord explicite ---- */
 let gShown=0,gDays=0;
@@ -1068,6 +1083,126 @@ function clearDemo(quiet){
  const kp=S.keep||{};S.qs=kp.qs||{};S.archives=[...S.archives.filter(a=>!a.ex),...(kp.archives||[])];S.demo=false;S.per=kp.per||{end:ymd(addD(t0(),29)),days:30};S.rv=impRv(kp.rv);delete S.keep;
  persist();drawAll();if(!quiet)toast("Exemple effacé. Le carnet est vide.")}
 $('demoClear').addEventListener('click',()=>clearDemo());
+
+/* ================= écriture contrôlée (1.14.0) =================
+   RAW : dernier contenu du stockage lu ou écrit par cette fenêtre ; COMMUN : le carnet correspondant.
+   Si le stockage a changé entre-temps, une autre fenêtre a écrit : on réunit avant d'écrire. */
+const KAB=KEY+'.abime';
+let RAW=null,COMMUN='null',BCK=null,BSALT=null,GEN=0,PEND=null,reT=0;
+const pose=(raw,o)=>{RAW=raw;COMMUN=JSON.stringify(o);BCK=CK;BSALT=SALT};
+const verrou=async f=>{ // une seule fenêtre à la fois ; sans verrou disponible en 3 s, on continue
+ if(!navigator.locks)return f();
+ let parti=false;
+ try{return await navigator.locks.request('notenca-carnet',{signal:AbortSignal.timeout(3000)},()=>{parti=true;return f()})}
+ catch(e){if(parti)throw e;return f()}};
+async function ecrit(){
+ if(!S||!S.consent)return;
+ const g=GEN,cur=localStorage.getItem(KEY);
+ if(cur!==RAW&&!await rejoint(cur))return;
+ if(g!==GEN)return;
+ const t=JSON.stringify(S),k=CK,sel=SALT,out=k?await seal(t,k,sel):t;
+ if(g!==GEN)return;
+ if(localStorage.getItem(KEY)!==RAW)return ecrit(); // écrit ailleurs pendant le chiffrement
+ localStorage.setItem(KEY,out);
+ if(localStorage.getItem(KEY)!==out)throw 0;
+ RAW=out;COMMUN=t;BCK=k;BSALT=sel}
+/* cas courant, sans code et sans autre écriture : tout de suite, pour ne rien perdre à la fermeture */
+function vite(){
+ if(!S||!S.consent||CK||localStorage.getItem(KEY)!==RAW)return false;
+ const t=JSON.stringify(S);localStorage.setItem(KEY,t);if(localStorage.getItem(KEY)!==t)throw 0;
+ RAW=COMMUN=t;BCK=BSALT=null;return true}
+function persist(){
+ wq=wq.then(()=>vite()||verrou(ecrit)).then(()=>{canStore=true},()=>{canStore=false}).then(()=>{drawAvis();return canStore});
+ return wq}
+function drawAvis(){
+ clearTimeout(reT);if(!canStore)reT=setTimeout(()=>{if(!canStore&&S&&S.consent)persist()},15000);
+ $('storeMsg').textContent=canStore?'':"Le stockage de ce navigateur n'est pas disponible : les notes seront perdues à la fermeture. Exportez-les.";
+ $('avis').hidden=canStore||!S||!S.consent;$('avisSauv').hidden=!S||!real();if(canStore)$('avisMsg').textContent='';
+ $('stepSaved').classList.toggle('ko',!canStore);
+ if(last){$('svMeta').textContent=svMeta();if(document.body.dataset.u==='note')$('scrT').textContent=canStore?TT['noter/note']:'En attente'}}
+const svMeta=()=>hm(last.t)+(last.t0!=null&&last.t!==last.t0?' (moment corrigé)':'')+(canStore?', rangée dans Carnet':', pas encore enregistrée');
+$('avisSauv').addEventListener('click',()=>save('notencas-observations-'+stamp()+'.json',backup(),$('avisMsg')));
+addEventListener('beforeunload',e=>{if(!canStore&&S&&S.consent&&real())e.preventDefault()});
+
+/* ---- réunir deux fenêtres : b = carnet commun, m = le mien, t = l'autre ---- */
+const plat=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const tri=v=>JSON.stringify(v,(k,x)=>plat(x)?Object.fromEntries(Object.entries(x).sort(([a],[c])=>a<c?-1:1)):x);
+const egal=(a,c)=>a===c||tri(a)===tri(c);
+function trois(b,m,t,prof){
+ if(egal(m,b))return t;if(egal(t,b)||egal(m,t))return m;
+ if(!prof||!plat(m)||!plat(t))return m;
+ const o={};b=plat(b)?b:{};
+ for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=trois(b[k],m[k],t[k],prof-1);if(v!==undefined)o[k]=v}
+ return o}
+function liste(b,m,t,cle){ // ajouts des deux côtés gardés, suppressions respectées, sauf si l'autre a modifié l'élément
+ const M=a=>new Map((Array.isArray(a)?a:[]).map(x=>[cle(x),x])),B=M(b),I=M(m),T=M(t),r=[];
+ for(const k of new Set([...I.keys(),...T.keys()])){const v=trois(B.get(k),I.get(k),T.get(k),0);if(v!==undefined)r.push(v)}
+ return r}
+function reunit(b,t){
+ const m=S,o=trois(b,m,t,1);b=b||{};
+ const les=new Map(m.entries.map(e=>[e.id,e]));
+ o.entries=liste(b.entries,m.entries,t.entries,e=>e.id).map(e=>{const a=les.get(e.id);if(!a||a===e)return e;for(const k in a)if(!(k in e))delete a[k];return Object.assign(a,e)}); // mêmes objets : la note en cours reste reliée
+ o.archives=liste(b.archives,m.archives,t.archives,a=>a.end+'|'+a.days).sort((x,y)=>x.end<y.end?1:-1);
+ o.custom=liste(b.custom,m.custom,t.custom,x=>x);
+ o.days=trois(b.days,m.days,t.days,2)||{};for(const k in o.days)if(!Object.keys(o.days[k]).length)delete o.days[k];
+ for(const k of['qs','sup','vu']){const v=trois(b[k],m[k],t[k],1);if(v===undefined)delete o[k];else o[k]=v}
+ for(const k in S)if(!(k in o))delete S[k];Object.assign(S,o)}
+const lisible=o=>plat(o)&&(o.enc?[o.salt,o.iv,o.ct].every(x=>typeof x==='string'&&x&&/^[\w+/]+=*$/.test(x)):(!('entries'in o)||Array.isArray(o.entries)&&o.entries.every(e=>plat(e)&&typeof e.s==='string'&&Number.isFinite(e.t))));
+const lit=raw=>{try{const o=JSON.parse(raw);return lisible(o)?o:null}catch(e){return null}};
+const ouvreAvec=async(o,k)=>norm(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},k,unb64(o.ct)))));
+const fermeTout=()=>document.querySelectorAll('dialog[open]').forEach(d=>{d.returnValue='';d.close()});
+/* rend false si cette fenêtre doit s'arrêter là (carnet effacé ou verrouillé ailleurs) */
+async function rejoint(cur){
+ if(cur===null){ // tout a été effacé dans une autre fenêtre
+  fermeTout();stopMic();GEN++;CK=SALT=null;last=pick=null;gDays=0;S=fresh();pose(null,S);history.replaceState(null,'','#accueil/1');gShown=0;shownScr='';
+  $('cOk').checked=$('cCtx').checked=false;$('cFirst').value=$('cLast').value='';start();return false}
+ const o=lit(cur);
+ if(!o){localStorage.setItem(KAB,cur);RAW=cur;return true} // illisible : mis de côté, le carnet ouvert ici est entier
+ let t=null,cl=null;
+ if(o.enc){
+  cl=[[CK,SALT],[BCK,BSALT]].find(([k,s])=>k&&s&&b64(s)===o.salt);
+  if(cl)t=await ouvreAvec(o,cl[0]).catch(()=>null);
+  if(!t){ // le code a changé ailleurs : verrouiller, garder à part ce qui n'est pas encore réuni
+   fermeTout();stopMic();if(tri(S)!==tri(JSON.parse(COMMUN)))PEND={b:COMMUN,m:S};
+   GEN++;S=CK=SALT=null;last=pick=null;RAW=cur;showLock(o);return false}
+ }else{t=norm(o);if(CK&&CK===BCK)CK=SALT=null} // code retiré ailleurs
+ reunit(JSON.parse(COMMUN),t);RAW=cur;COMMUN=JSON.stringify(t);BCK=o.enc?cl[0]:null;BSALT=o.enc?cl[1]:null;
+ if(last&&!S.entries.includes(last)){last=null;go('noter',true)}
+ redessine();return true}
+function redessine(){if(!S||!S.consent||!$('lock').hidden)return;drawAll();drawPer();drawAvis();if(!pick&&!last)route()}
+/* l'autre fenêtre vient d'écrire, ou celle-ci revient au premier plan */
+function accorde(){
+ wq=wq.then(()=>verrou(async()=>{
+  const cur=localStorage.getItem(KEY);if(cur===RAW||!$('abime').hidden)return;
+  if(!S||!S.consent){if(S&&cur===null){RAW=null;return}const o=!S&&cur!==null&&lit(cur);if(o&&o.enc){RAW=cur;lockObj=o;return}$('lock').hidden=true;S=CK=SALT=null;PEND=cur===null?null:PEND;boot();return}
+  if(await rejoint(cur)&&tri(S)!==tri(JSON.parse(COMMUN)))setTimeout(persist)})).catch(()=>{});
+ return wq}
+let acT=0;
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){clearTimeout(acT);acT=setTimeout(accorde,60)}});
+
+/* ---- carnet illisible : rien n'est écrasé ---- */
+let abRaw=null;
+function showAbime(raw){abRaw=raw;S=null;document.body.classList.remove('app');$('app').hidden=$('consent').hidden=$('lock').hidden=true;$('abime').hidden=false}
+$('abDl').addEventListener('click',()=>save('notencas-carnet-abime-'+stamp()+'.json',abRaw,$('abMsg')));
+$('abNeuf').addEventListener('click',()=>{
+ try{localStorage.removeItem(KEY);localStorage.setItem(KAB,abRaw)}
+ catch(e){try{localStorage.setItem(KEY,abRaw)}catch(x){}$('abMsg').textContent='Impossible de mettre ce contenu de côté : gardez d\'abord une copie, puis réessayez.';return}
+ abRaw=null;$('abime').hidden=true;boot()});
+const drawAb=()=>{let v=null;try{v=localStorage.getItem(KAB)}catch(e){}$('abGo').hidden=!v};
+$('abGo').addEventListener('click',()=>{let v=null;try{v=localStorage.getItem(KAB)}catch(e){}if(v)save('notencas-carnet-abime-'+stamp()+'.json',v,$('exMsg'))});
+
+/* ---- changement de jour, appli restée ouverte ---- */
+let jourVu=ymd(new Date());
+function reveil(){
+ const j=ymd(new Date());if(j===jourVu)return false;
+ jourVu=j;ctxDay=0;if(!S||!S.consent||!$('lock').hidden)return false;
+ if(document.querySelector('dialog[open]')||pick||last){drawAll();drawPer()}else{drawAll();route()}
+ return true}
+const minuit=()=>setTimeout(()=>{reveil();minuit()},Math.max(1000,addD(t0(),1)-Date.now()+500));
+minuit();
+const revient=()=>{if(document.hidden)return;reveil();accorde();if(!canStore&&S&&S.consent)persist()};
+document.addEventListener('visibilitychange',revient);addEventListener('pageshow',revient);
+$('ctx').addEventListener('click',e=>{if(reveil()){e.stopImmediatePropagation();toast('Un nouveau jour a commencé : touchez de nouveau votre réponse.')}},true);
 
 /* ================= navigation ================= */
 const VIEWS=['noter','carnet','releve','reglages','apropos'];
@@ -1161,22 +1296,23 @@ function choose(k){
  drawTiles();go('noter/intensite');
  $('scale').querySelector('.lvl').focus({preventScroll:true})}
 $('scChange').addEventListener('click',back);
-$('scale').addEventListener('click',e=>{
- const b=e.target.closest('.lvl');if(!b||!pick||e.detail>1)return; /* e.detail>1 : double touche involontaire */
+let enCours=false;
+$('scale').addEventListener('click',async e=>{
+ const b=e.target.closest('.lvl');if(!b||!pick||enCours||e.detail>1)return; /* e.detail>1 : double touche involontaire */
  if(S.demo)clearDemo(true);
  const en={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),s:pick,i:+b.dataset.v,t:Date.now(),n:''};
  if(force){en.f=1;force=false}
- S.entries.push(en);persist();last=en;pick=null;
+ S.entries.push(en);enCours=true;await persist();enCours=false;if(!S||!S.entries.includes(en))return;last=en;pick=null;
  $('svTitle').textContent=nm(en.s)+' · '+en.i+'/5';
- $('svMeta').textContent=hm(en.t)+', rangée dans Carnet';
+ $('svMeta').textContent=svMeta();
  $('note').value='';drawWhen(0);
- drawTiles();drawToday();go('noter/note',true)});
+ drawTiles();drawToday();go('noter/note',true);drawAvis()});
 const WHEN=[[0,'Maintenant'],[30,'Il y a 30 min'],[60,'Il y a 1 h'],[180,'Il y a 3 h']];
 function drawWhen(sel){$('when').innerHTML=WHEN.map(([m,l])=>'<button type="button" class="chip" data-m="'+m+'" aria-pressed="'+(m===sel)+'">'+l+'</button>').join('')}
 $('when').addEventListener('click',e=>{
  const b=e.target.closest('.chip');if(!b||!last)return;
  const m=+b.dataset.m;if(last.t0==null)last.t0=last.t;last.t=last.t0-m*6e4;
- persist();drawWhen(m);$('svMeta').textContent=hm(last.t)+(m?' (moment corrigé)':'')+', rangée dans Carnet';drawToday()});
+ persist();drawWhen(m);$('svMeta').textContent=svMeta();drawToday()});
 $('note').addEventListener('input',()=>{if(!last)return;last.n=$('note').value;persist();drawToday()});
 $('done').addEventListener('click',()=>{stopMic();back()});
 $('toCar').addEventListener('click',()=>{stopMic();go('carnet',true)});
@@ -1493,6 +1629,7 @@ $('imp').addEventListener('change',async()=>{
 
 /* ================= réglages ================= */
 function drawSets(){
+ drawAb();
  $('sCtx').checked=!!S.consent?.ctx;
  for(const[id,f]of[['sFirst','first'],['sLast','last']])if(document.activeElement!==$(id))$(id).value=S[f]||'';
  $('consentInfo').textContent=S.consent?'Accord donné le '+dNum(new Date(S.consent.at))+' à '+hm(S.consent.at)+'.':'';
@@ -1518,14 +1655,14 @@ $('fCode').addEventListener('submit',async e=>{
  if(a.length<6){$('codeErr').textContent='6 caractères au moins.';$('codeErr').hidden=false;return}
  if(a!==b){$('codeErr').textContent='Les deux saisies diffèrent.';$('codeErr').hidden=false;return}
  $('codeOk').disabled=true;$('codeOk').textContent='Chiffrement…';
- try{SALT=crypto.getRandomValues(new Uint8Array(16));CK=await derive(a,SALT);await persist();$('dlgCode').close();toast(canStore?'Carnet chiffré sur cet appareil.':'Chiffré, mais le stockage est indisponible.')}
+ try{SALT=crypto.getRandomValues(new Uint8Array(16));CK=await derive(a,SALT);await persist();$('dlgCode').close();toast(canStore&&CK?'Carnet chiffré sur cet appareil.':'Chiffré, mais le stockage est indisponible.')}
  catch(err){CK=null;$('codeErr').textContent='Chiffrement impossible ici.';$('codeErr').hidden=false}
  finally{$('code1').value=$('code2').value='';$('codeOk').disabled=false;$('codeOk').textContent='Chiffrer';drawSets()}});
 $('sUnlock').addEventListener('click',()=>ask('Retirer le code ?','Le carnet sera de nouveau gardé en clair dans ce navigateur.','Retirer',()=>{CK=null;SALT=null;persist();drawSets();toast('Code retiré.')}));
 $('sRelock').addEventListener('click',()=>{wq.then(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.enc){S=null;CK=null;SALT=null;showLock(o)}})});
 
 function wipeAll(){
- try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(OLD);localStorage.removeItem(KAB)}catch(e){}GEN++;RAW=null;
  delier();CK=null;SALT=null;last=null;pick=null;gDays=0;S=fresh()}
 const nbNotes=()=>{const n=S.entries.length;return n>1?n+' notes seront supprimées':n?'1 note sera supprimée':'Le contexte, les lignes « À retenir » et la période seront supprimés'};
 $('wipe').addEventListener('click',()=>ask('Supprimer toutes les données ?',nbNotes()+' de cet appareil. Cette action est définitive. Les fichiers déjà téléchargés ne sont pas touchés. Votre accord reste enregistré.','Supprimer définitivement',()=>{const c=S.consent;wipeAll();S.consent=c;persist();go('noter',true);drawAll();toast('Toutes les données ont été supprimées.')},true));
@@ -1536,7 +1673,7 @@ function archive(){const{start}=per();if(S.archives.some(a=>a.end===S.per.end))r
 const markPre=()=>document.querySelectorAll('#pPre .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===String($('pDays').value)));
 function openP(isNew){
  $('pTitle').textContent=isNew?'Nouvelle période':'Période du carnet';
- $('pEnd').value=isNew?ymd(addD(new Date(),29)):S.per.end;$('pDays').value=isNew?30:S.per.days;
+ $('pEnd').value=isNew?ymd(addD(new Date(),29)):S.per.end;$('pDays').max=isNew?90:Math.max(90,S.per.days);$('pDays').value=isNew?30:S.per.days;
  const rv=isNew?impRv():S.rv;$('pNom').value=rv.nom;$('pSpec').value=rv.spec;$('pRel').checked=rv.rel;$('pArcNote').hidden=!over();markPre();$('dlgP').showModal()}
 $('pPre').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pDays').value=b.dataset.d;markPre()});
 $('pDays').addEventListener('input',markPre);
@@ -1544,7 +1681,7 @@ $('pEdit').addEventListener('click',()=>openP(over()));
 $('fP').addEventListener('submit',e=>{
  if(e.submitter?.value!=='ok')return;
  const end=$('pEnd').value,days=Math.round(+$('pDays').value);
- if(!end||!(days>=3&&days<=90)){e.preventDefault();return}
+ if(!end||!(days>=3&&days<=+$('pDays').max)){e.preventDefault();return}
  if(over()&&end!==S.per.end)archive();
  S.per={end,days};S.rv=impRv({nom:$('pNom').value,spec:$('pSpec').value,rel:$('pRel').checked});force=false;persist();drawAll();if(!$('v-reglages').hidden)drawSets()});
 $('force').addEventListener('click',()=>{force=true;drawPer();$('tiles').querySelector('.tile')?.focus()});
@@ -1560,7 +1697,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.13.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.14.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
