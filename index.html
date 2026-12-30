@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2+t+GYjJSqbhULO/psqn/m7YTD9bfbZeteR0w9/OEI8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-djnqYe8gx6u+VamHKxqRy0/PzB3vzdchVr1UTJBzSvI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2556">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -344,6 +344,15 @@ select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:
 #rdvNom{overflow-wrap:anywhere}
 @media(max-width:760px) and (max-height:700px){#dlgP{padding:14px 16px}#dlgP h3{margin:0}#dlgP label{margin:4px 0 2px}#dlgP .acts{margin-top:8px}#pRdv{margin-top:8px;padding-top:6px}}
 @media(max-height:620px){#dlgP{padding:10px 16px}#dlgP h3{margin:0}#dlgP label{margin:2px 0}#dlgP #pArcNote{margin:6px 0 0;font-size:13.5px;line-height:1.3}#dlgP .acts{margin-top:6px}#pRdv{margin-top:6px;padding-top:4px}#pRdv label.chk{margin-top:4px}}
+/* horaires de sommeil facultatifs */
+#ctx .hs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:0 10px;align-items:end}
+#ctx .hs label{display:block;margin:0 0 4px;font-weight:700;font-size:15px}
+#ctx .hs input{display:block;width:100%;min-width:0;height:44px;margin:0;font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
+#ctx .hs button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}#ctx .hs button[hidden]{display:none}
+#ctx .hs button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* très petits écrans : « Ma journée » entière, sans défilement */
+@media(max-width:760px) and (max-height:639px){#ctxCard,#ctx{gap:5px!important}#ctx>small{display:none}#ctx .hs label{margin:0 0 2px}
+ #ctx>div:has([data-f=med]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}#ctx>div:has([data-f=med]) .ctxq{margin:0!important}}
 /* mise à jour */
 .maj{display:flex;align-items:center;gap:12px;border:1px solid var(--acc);border-radius:14px;padding:9px 12px;margin:10px 0 0;background:light-dark(#f1f8e8,#26331c)}
 .maj svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -599,6 +608,7 @@ header.band h1{font-size:24px}.empty h2{font-size:26px}p.ask,label.ask{font-size
 @media(max-width:600px){.sheet .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet .figs div:nth-child(3){border-left:0;padding-left:0}}
 .sheet svg.chart{width:100%;height:180px;display:block}
 .sheet .cap,.sheet .warn{font-size:13px;color:#4a5258}
+.sheet .hsr{margin-top:-2.5mm}
 .sheet .co{display:grid;gap:2.5mm}
 .sheet .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3mm 6mm;align-items:center;padding-bottom:2.5mm;border-bottom:1px solid #e3e8e8}
 @media(max-width:600px){.sheet .row{grid-template-columns:minmax(0,1fr)}}
@@ -676,7 +686,7 @@ header.band h1{font-size:24px}.empty h2{font-size:26px}p.ask,label.ask{font-size
     <h2 tabindex="-1">Votre accord</h2>
     <blockquote>Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair. L'application n'analyse pas votre état de santé et ne pose aucun diagnostic.</blockquote>
     <label class="chk"><input type="checkbox" id="cOk"><span>J'accepte que ce carnet enregistre, sur cet appareil, les observations de santé que j'y note, pour les réunir en un relevé personnel.</span></label>
-    <label class="chk"><input type="checkbox" id="cCtx"><span><b>Facultatif.</b> Noter aussi le contexte de mes journées (durée de la nuit, repas sauté, alcool, médicament contre la douleur), pour le faire figurer dans le relevé.</span></label>
+    <label class="chk"><input type="checkbox" id="cCtx"><span><b>Facultatif.</b> Noter aussi le contexte de mes journées (durée et horaires de la nuit, repas sauté, alcool, médicament contre la douleur), pour le faire figurer dans le relevé.</span></label>
     <small>Vous pouvez retirer votre accord à tout moment, dans Réglages.</small>
     <button type="button" class="pri wide push" id="gN2" disabled>Continuer</button>
    </div>
@@ -834,7 +844,7 @@ header.band h1{font-size:24px}.empty h2{font-size:26px}p.ask,label.ask{font-size
      </section>
      <section data-s="journee" hidden>
       <h3 class="big">Ma journée</h3>
-      <label class="chk"><input type="checkbox" id="sCtx"><span>Noter la durée de la nuit, un repas sauté, l'alcool et le médicament contre la douleur.</span></label>
+      <label class="chk"><input type="checkbox" id="sCtx"><span>Noter la durée et les horaires de la nuit, un repas sauté, l'alcool et le médicament contre la douleur.</span></label>
       <p class="mute">Désactiver masque « Ma journée » ; ce qui est déjà noté reste dans le carnet jusqu'à ce que vous l'effaciez.</p>
       <button type="button" class="wide" id="sCtxWipe">Effacer le contexte déjà noté</button>
      </section>
@@ -904,7 +914,7 @@ header.band h1{font-size:24px}.empty h2{font-size:26px}p.ask,label.ask{font-size
      <p>© 2026 Dominique Casoni. Notencas, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.16.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.17.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -1435,15 +1445,28 @@ const CTX=[
  ['rep','Repas sauté',[[true,'Oui'],[false,'Non']]],
  ['alc','Alcool ce jour-là',[[true,'Oui'],[false,'Non']]],
  ['med','Médicament contre la douleur',[[true,'Oui'],[false,'Non']]]];
+const HS=[['cou','Coucher'],['lev','Lever']],isH=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const hsHTML=c=>'<div class="hs">'+HS.map(([f,q])=>'<div><label for="hs-'+f+'">'+q+'</label><input type="time" id="hs-'+f+'" data-h="'+f+'" value="'+(c[f]||'')+'"></div>').join('')+'<button type="button" id="hsX" aria-label="Effacer les horaires" title="Effacer les horaires"'+(c.cou||c.lev?'':' hidden')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+function poseH(f,v){
+ const key=ymd(addD(t0(),-ctxDay)),a=S.days[key]?.[f];if((a||'')===v)return;
+ if(a!==undefined)tombe([kJour(key,f,a)]);
+ const c=S.days[key]||(S.days[key]={});
+ if(v){c[f]=v;detombe([kJour(key,f,v)])}else delete c[f];
+ if(!Object.keys(c).length)delete S.days[key]}
 function drawCtx(){
  const on=!!S.consent?.ctx;$('ctxCard').hidden=!on;$('ctxOff').hidden=on;if(!on)return;
  const key=ymd(addD(t0(),-ctxDay)),c=S.days[key]||{};
  $('dToday').setAttribute('aria-pressed',ctxDay===0);$('dYest').setAttribute('aria-pressed',ctxDay===1);
  const one=([f,q,opts])=>'<div><p class="ctxq">'+q+'</p><div class="chips" role="group" aria-label="'+q+'">'+opts.map(([v,l])=>'<button type="button" class="chip" data-f="'+f+'" data-v="'+v+'" aria-pressed="'+(c[f]===v)+'">'+l+'</button>').join('')+'</div></div>';
- $('ctx').innerHTML=one(CTX[0])+'<div class="two">'+one(CTX[1])+one(CTX[2])+'</div>'+one(CTX[3])+'<small>Enregistré à chaque touche. Touchez de nouveau un choix pour l\'effacer.</small>'}
+ $('ctx').innerHTML=one(CTX[0])+hsHTML(c)+'<div class="two">'+one(CTX[1])+one(CTX[2])+'</div>'+one(CTX[3])+'<small>Enregistré à chaque touche. Touchez de nouveau un choix pour l\'effacer.</small>'}
 $('dToday').addEventListener('click',()=>{ctxDay=0;drawCtx()});
 $('dYest').addEventListener('click',()=>{ctxDay=1;drawCtx()});
+$('ctx').addEventListener('change',e=>{ // sans redessiner : le champ garde la main pendant la frappe
+ const f=e.target.dataset.h,v=e.target.value;if(!f||v&&!isH(v))return;
+ if(S.demo){clearDemo(true)}
+ poseH(f,v);persist();drawToday();$('hsX').hidden=!$('hs-cou').value&&!$('hs-lev').value});
 $('ctx').addEventListener('click',e=>{
+ if(e.target.closest('#hsX')){HS.forEach(([f])=>poseH(f,''));persist();drawCtx();drawToday();$('hs-cou').focus({preventScroll:true});return}
  const b=e.target.closest('.chip');if(!b)return;
  if(S.demo)clearDemo(true);
  const key=ymd(addD(t0(),-ctxDay)),f=b.dataset.f,raw=b.dataset.v,v=raw==='true'?true:raw==='false'?false:+raw;
@@ -1470,6 +1493,7 @@ function stopMic(){if(dic&&listening)try{dic.stop()}catch(e){}}
 /* ================= carnet ================= */
 const ctxLine=c=>{if(!c)return'';const p=[];
  if(c.sl!=null)p.push('nuit '+(c.sl<=4?'< 5 h':c.sl>=9?'≥ 9 h':c.sl+' h'));
+ if(c.cou)p.push('coucher '+c.cou);if(c.lev)p.push('lever '+c.lev);
  if(c.rep!=null)p.push(c.rep?'repas sauté':'pas de repas sauté');
  if(c.alc!=null)p.push(c.alc?'alcool':'pas d\'alcool');
  if(c.med!=null)p.push(c.med?'médicament pris':'pas de médicament');
@@ -1571,7 +1595,7 @@ function compute(k,W,end){
  const medK=days.filter(x=>x.c?.med!=null),medY=medK.filter(x=>x.c.med).length;
  const rows=FACT.map(f=>{const kn=days.filter(x=>f.known(x.c,x.p)),ek=kn.filter(x=>x.n);
   return{f,a:ek.filter(x=>f.test(x.c,x.p)).length,n:ek.length,b:kn.filter(x=>f.test(x.c,x.p)).length,m:kn.length}}).filter(r=>r.a>=5);
- const ctxDays=days.filter(x=>x.c&&Object.keys(x.c).some(f=>f!=='ex')).length;
+ const ctxDays=days.filter(x=>x.c&&Object.keys(x.c).some(f=>f!=='ex'&&f!=='cou'&&f!=='lev')).length;
  return{start,end,days,epD,ents,second:cmp?[prevCount(start,W),'sur les '+W+' jours d\u2019avant']:[recent,'dont les 30 derniers jours'],
   med:median(ents.map(e=>e.i)),medK:medK.length,medY,rows,ctxDays,strong:epD.filter(x=>x.max>=4).length}}
 function chartSVG(R,W){const shade=W>31;
@@ -1586,6 +1610,10 @@ function chartSVG(R,W){const shade=W>31;
   if((i===0||x.d.getDate()===1||(W<=31&&x.d.getDay()===1))&&cx-lastX>52){lastX=cx;g+='<line x1="'+cx+'" x2="'+cx+'" y1="'+y(0)+'" y2="'+(y(0)+4)+'" stroke="#14161a"/><text x="'+cx+'" y="'+(H-6)+'" font-size="11" fill="#4a5258" text-anchor="'+(i===0?'start':'middle')+'">'+esc(dShort(x.d))+'</text>'}});
  return'<svg class="chart" viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Intensité la plus forte notée chaque jour">'+g+'</svg>'}
 function qList(k){return(S.qs[k]||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,6)}
+/* plage des heures notées, par le plus grand trou du cadran : juste aussi de part et d'autre de minuit */
+function plage(l){const m=[...new Set(l)].sort(),v=s=>+s.slice(0,2)*60+ +s.slice(3);if(m.length<2)return'à '+m[0];
+ let g=-1,j=0;m.forEach((x,i)=>{const n=(v(m[(i+1)%m.length])-v(x)+1440)%1440;if(n>g){g=n;j=i}});return'entre '+m[(j+1)%m.length]+' et '+m[j]}
+const hsRel=R=>{if(!S.consent?.ctx)return'';const p=[['cou','coucher'],['lev','lever']].map(([f,q])=>{const l=R.days.map(x=>x.c?.[f]).filter(Boolean);return l.length?q+' '+plage(l)+' ('+l.length+' jour'+(l.length>1?'s':'')+')':''}).filter(Boolean);return p.length?'Horaires de sommeil notés : '+p.join(' ; ')+'.':''};
 function sheetHTML(k){
  const{W,end,lbl}=win(),R=compute(k,W,end),sym=nm(k);
  const figs=[[R.epD.length,'jours avec une note, sur '+W],[R.second[0],R.second[1]],[R.med==null?'–':fr(R.med),'intensité médiane notée, sur 5'],[S.consent?.ctx&&R.medK?R.medY:'–',S.consent?.ctx&&R.medK?'jours avec médicament noté, sur '+R.medK+' renseignés':'médicament non renseigné']];
@@ -1595,7 +1623,7 @@ function sheetHTML(k){
  const qs=qList(k);
  return'<article class="sheet" aria-label="Relevé imprimable">'+
  '<div class="head"><div><h1>Relevé : '+esc(sym.toLowerCase())+'</h1><div class="meta">Carnet de : '+(fullName()?'<b>'+esc(fullName())+'</b>':'<span style="display:inline-block;min-width:14em;border-bottom:1px solid #14161a">&nbsp;</span>')+'<br>Période : <b>'+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' j)</b>'+(String(rWin).startsWith('a')?' · '+esc(lbl):'')+' · Édité le '+dNum(new Date())+(rvRel()?'<br>Rendez-vous : <b>'+esc(rvRel())+'</b>':'')+'</div></div>'+(S.demo?'<span class="fict">Données fictives, exemple</span>':'')+'</div>'+
- '<section class="figs">'+figs.map(([v,l])=>'<div><b>'+esc(v)+'</b><small>'+esc(l)+'</small></div>').join('')+'</section>'+
+ '<section class="figs">'+figs.map(([v,l])=>'<div><b>'+esc(v)+'</b><small>'+esc(l)+'</small></div>').join('')+'</section>'+(hsRel(R)?'<p class="cap hsr">'+esc(hsRel(R))+'</p>':'')+
  '<section><h2>Jours avec une note et intensité la plus forte</h2>'+chartSVG(R,W)+'<p class="cap">Une barre par jour avec au moins une note ; sa hauteur donne l\u2019intensité la plus forte notée ce jour-là. '+R.ents.length+' note'+(R.ents.length>1?'s':'')+' au total, '+R.strong+' jour'+(R.strong>1?'s':'')+' à 4 ou 5.'+(W>31?' La zone teintée couvre les 30 derniers jours.':'')+'</p></section>'+
  '<section><h2>Coïncidences notées dans le carnet</h2><div class="co">'+co+'</div><p class="warn" style="margin-top:2mm">Simple décompte de coïncidences dans le temps, sans test statistique. Une coïncidence n\u2019établit aucun lien de cause.</p></section>'+
  '<div class="cols"><section><h2>À retenir</h2>'+(qs.length?'<ol>'+qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>':'<span class="blank"></span><span class="blank"></span><span class="blank"></span>')+'</section>'+
@@ -1675,6 +1703,7 @@ function relText(k){
  L.push('Relevé : '+nm(k),'Carnet de : '+(fullName()||'________________'),'Période : '+dNum(R.start)+' – '+dNum(R.end)+' ('+W+' jours)'+(S.demo?' · DONNÉES FICTIVES':''),...(rvRel()?['Rendez-vous : '+rvRel()]:[]),'');
  L.push('Jours avec une note : '+R.epD.length+' sur '+W+' ('+R.ents.length+' notes)',R.second[1].replace(/^./,c=>c.toUpperCase())+' : '+R.second[0],'Intensité médiane notée : '+(R.med==null?'–':fr(R.med))+' sur 5');
  if(R.medK)L.push('Jours avec médicament noté : '+R.medY+' sur '+R.medK+' renseignés');
+ if(hsRel(R))L.push(hsRel(R));
  L.push('','Jours avec une note (intensité la plus forte) :');
  R.epD.forEach(x=>L.push('  '+dNum(x.d)+' : '+x.max+'/5'+(x.n>1?' ('+x.n+' notes)':'')));
  if(R.rows.length){L.push('','Coïncidences notées (simple décompte, aucun lien de cause établi) :');R.rows.forEach(r=>L.push('  '+r.a+' jours sur '+r.n+' avec une note ont eu lieu '+r.f.ph+(r.a<10?' (effectif faible)':'')+' ; sur tous les jours renseignés : '+pct(r.b,r.m)+' %.'))}
@@ -1698,8 +1727,8 @@ $('rDl').addEventListener('click',()=>{
 
 function csv(){
  const q=v=>'"'+String(v).replace(/"/g,'""')+'"',D=S.consent?.ctx;
- const ctxCols=c=>c?[c.sl??'',c.rep==null?'':c.rep?'oui':'non',c.alc==null?'':c.alc?'oui':'non',c.med==null?'':c.med?'oui':'non']:['','','',''];
- return['date;heure;ressenti;intensite_1_5;remarque;hors_periode'+(D?';nuit_h;repas_saute;alcool_ce_jour;medicament':'')].concat(
+ const ctxCols=c=>c?[c.sl??'',c.rep==null?'':c.rep?'oui':'non',c.alc==null?'':c.alc?'oui':'non',c.med==null?'':c.med?'oui':'non',c.cou||'',c.lev||'']:['','','','','',''];
+ return['date;heure;ressenti;intensite_1_5;remarque;hors_periode'+(D?';nuit_h;repas_saute;alcool_ce_jour;medicament;coucher;lever':'')].concat(
   S.entries.filter(e=>!e.ex).sort((a,b)=>a.t-b.t).map(e=>{const d=new Date(e.t),k=ymd(d);return[k,hm(e.t),q(nm(e.s)),e.i,q(e.n||''),forced(e)?'oui':''].concat(D?ctxCols(S.days[k]):[]).join(';')})).join('\r\n')}
 function backup(){
  return JSON.stringify({format:'carnet-observations',version:1,exporte_le:new Date().toISOString(),periode:S.per,...(rvLine(S.rv)?{rendez_vous:S.rv}:{}),prenom:S.first,nom:S.last,symptomes_perso:S.custom,questions:S.qs,rendez_vous_passes:S.archives.filter(a=>!a.ex),
@@ -1714,7 +1743,7 @@ const isNb=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 function impDays(o){const r={};if(!isObj(o))return r;
  for(const[k,c]of Object.entries(o)){if(!isYmd(k)||!isObj(c))continue;const x={};
-  if(isNb(c.sl,4,9))x.sl=c.sl;for(const f of['rep','alc','med'])if(typeof c[f]==='boolean')x[f]=c[f];
+  if(isNb(c.sl,4,9))x.sl=c.sl;for(const f of['rep','alc','med'])if(typeof c[f]==='boolean')x[f]=c[f];for(const f of['cou','lev'])if(isH(c[f]))x[f]=c[f];
   if(Object.keys(x).length)r[k]=x}
  return r}
 const impQs=o=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([,v])=>typeof v==='string')):{};
@@ -1817,7 +1846,7 @@ function drawSets(){
 $('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);tombe([kArc(a)]);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);detombe([kArc(a)]);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));$('sMod').addEventListener('click',()=>openP(false));$('impGo').addEventListener('click',()=>$('imp').click());
 $('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
-$('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée de nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{for(const[d,c]of Object.entries(S.days))if(!c.ex)tombe(Object.entries(c).map(([f,v])=>kJour(d,f,v)));S.days={};persist();drawAll();toast('Contexte effacé.')}));
+$('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée et horaires de la nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{for(const[d,c]of Object.entries(S.days))if(!c.ex)tombe(Object.entries(c).map(([f,v])=>kJour(d,f,v)));S.days={};persist();drawAll();toast('Contexte effacé.')}));
 for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{if(rSym)putSheet()},300)}});
 $('sLock').addEventListener('click',()=>{$('code1').value=$('code2').value='';$('codeErr').hidden=true;$('dlgCode').showModal()});
 $('fCode').addEventListener('submit',async e=>{
@@ -1869,7 +1898,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.16.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.17.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
