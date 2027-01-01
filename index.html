@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JJdeHJWBze/NFR6u5YLZP+NXfY/gTRuWk86BUAKSoTk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KWd8L97x28nhjekWccqAGktpK7IywnazE6ijbmK0Z6Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:47810 http://127.0.0.1:47811 http://127.0.0.1:47812 http://127.0.0.1:47813 http://*:47810 http://*:47811 http://*:47812 http://*:47813; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#064a46">
 <meta name="description" content="Carnet personnel pour noter vos ressentis et leur intensité au fil des jours, puis les retrouver réunis en un relevé clair.">
@@ -630,6 +630,9 @@ label.chk input{width:26px;height:26px}
  #consent .g[data-g="3"]{justify-content:space-between}#consent .g[data-g="3"] .push{margin-top:0!important}
  #consent .g[data-g="1"] .pt{align-items:center;font-size:17px}
 }
+/* ---- réponses visibles et micro nommé (1.20.0) ---- */
+#exMsg{margin:10px 0 0;font-weight:700}#exMsg:empty{display:none}
+.mic{flex-direction:column;gap:1px;width:64px}.mic small{font-size:12px;line-height:1.1;color:inherit;font-weight:700}#moMic{align-self:flex-end;min-height:56px}
 /* ---- fond adouci, tuiles soutenues (1.19.0) ---- */
 .tile{background:light-dark(#0d6f67,#0f4f4a);border-color:light-dark(#0a5f58,#378880);color:light-dark(#ffffff,#fff8ea);box-shadow:0 4px 12px light-dark(#0a4b4633,#0003)}
 .tiles:not(.many) .tile svg{background:light-dark(#ffe9cf,#7a3625)}.tile svg{stroke:light-dark(#b5331d,#ffb59e)}
@@ -746,7 +749,7 @@ label.chk input{width:26px;height:26px}
     <div><label class="lab" for="cEnd">Fin de la période</label><input type="date" id="cEnd" required></div>
     <div><p class="lab">Noter pendant</p><div class="chips" id="cDays" role="group" aria-label="Durée du carnet"><button type="button" class="chip" data-d="15">15 j</button><button type="button" class="chip" data-d="30">30 j</button><button type="button" class="chip" data-d="60">60 j</button><button type="button" class="chip" data-d="90">90 j</button></div></div>
     <small>Pas de date en tête ? Gardez celle-ci, vous la changerez en touchant le bouton en haut de l'écran.</small>
-    <div class="push" style="display:grid;gap:4px"><button class="pri wide" id="cGo" disabled>Ouvrir mon carnet</button><button type="button" class="lk" id="cDemo" disabled>Voir d'abord un exemple</button></div>
+    <div class="push" style="display:grid;gap:4px"><button class="pri wide" id="cGo" disabled>Ouvrir mon carnet</button><button type="button" class="wide" id="cDemo" disabled>Voir d'abord un exemple</button></div>
    </div>
   </form>
  </div>
@@ -798,9 +801,9 @@ label.chk input{width:26px;height:26px}
      <div><label for="note" class="lab">Une remarque ? (facultatif)</label>
      <div class="noterow">
       <textarea id="note" placeholder="Ex. : au réveil, après le repas…"></textarea>
-      <button type="button" class="mic" id="mic" hidden aria-label="Dicter la remarque"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button type="button" class="mic" id="mic" aria-label="Dicter la remarque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>Dicter</small></button>
      </div>
-     <small id="micMsg" hidden></small></div>
+     <small id="micMsg" role="status" hidden></small></div>
      <div class="push lines"><button type="button" class="pri wide" id="done">Terminé</button><div class="acts even"><button type="button" id="toCar">Voir le carnet</button><button type="button" id="undo1">Annuler la note</button></div></div>
     </div>
     <div class="lines mob" id="nLines"><button type="button" class="line " id="toJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span><b>Ma journée</b><small id="jInfo"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " data-go="carnet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><b>Aujourd'hui</b><small id="tInfo"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -828,7 +831,7 @@ label.chk input{width:26px;height:26px}
    <div id="list"></div>
    <div class="cal" id="carCal" hidden></div>
    <div class="pager" id="pager"><button type="button" id="newer">‹ Récentes</button><span id="rng"></span><button type="button" id="more">Anciennes ›</button></div>
-   <div class="empty" id="carE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="122" rx="86" ry="12"/><path class="p" d="M100 28C84 16 58 14 28 18v92c30-4 56-2 72 10 16-12 42-14 72-10V18c-30-4-56-2-72 10z"/><path class="l" d="M100 28v92M42 40c14-1 28 0 42 5M42 58c14-1 28 0 42 5M42 76c10-1 20 0 30 3M116 63c14-5 28-6 42-5M116 81c10-3 20-4 30-4"/><path class="s" d="M134 15h18v34l-9-8-9 8z"/></svg><h2>Votre carnet est vide</h2><p class="mute">Chaque note que vous prenez se range ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button></div>
+   <div class="empty" id="carE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="122" rx="86" ry="12"/><path class="p" d="M100 28C84 16 58 14 28 18v92c30-4 56-2 72 10 16-12 42-14 72-10V18c-30-4-56-2-72 10z"/><path class="l" d="M100 28v92M42 40c14-1 28 0 42 5M42 58c14-1 28 0 42 5M42 76c10-1 20 0 30 3M116 63c14-5 28-6 42-5M116 81c10-3 20-4 30-4"/><path class="s" d="M134 15h18v34l-9-8-9 8z"/></svg><h2>Votre carnet est vide</h2><p class="mute">Chaque note que vous prenez se range ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="demoB">Voir un exemple</button></div>
   </div>
  </section>
 
@@ -866,7 +869,7 @@ label.chk input{width:26px;height:26px}
     </div>
     <div class="col" id="rPrev"><div class="sheetwrap" id="sheetWrap" role="button" tabindex="0" aria-label="Agrandir le relevé"></div><p class="mute" style="text-align:center">Touchez la page pour l'agrandir.</p></div>
    </div>
-   <div class="empty" id="relE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="128" rx="78" ry="9"/><rect class="p" x="74" y="8" width="82" height="112" rx="8" transform="rotate(6 115 64)"/><rect class="p" x="50" y="10" width="86" height="114" rx="8"/><path class="l" d="M62 28h38M62 38h26M62 84h62M62 96h62M62 108h40"/><path class="f" d="M64 60h9v12h-9zM78 52h9v20h-9zM92 64h9v8h-9zM106 56h9v16h-9z"/><path class="l" d="M62 72h62"/><path class="s" d="M112 10h14v28l-7-6-7 6z"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se compose ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="lk" id="relDemo">Voir un exemple</button></div>
+   <div class="empty" id="relE" hidden><svg class="ill" viewBox="0 0 200 140" aria-hidden="true"><ellipse class="f" cx="100" cy="128" rx="78" ry="9"/><rect class="p" x="74" y="8" width="82" height="112" rx="8" transform="rotate(6 115 64)"/><rect class="p" x="50" y="10" width="86" height="114" rx="8"/><path class="l" d="M62 28h38M62 38h26M62 84h62M62 96h62M62 108h40"/><path class="f" d="M64 60h9v12h-9zM78 52h9v20h-9zM92 64h9v8h-9zM106 56h9v16h-9z"/><path class="l" d="M62 72h62"/><path class="s" d="M112 10h14v28l-7-6-7 6z"/></svg><h2>Pas encore de relevé</h2><p class="mute">Dès votre première note, une page se compose ici, jour après jour.</p><button type="button" class="pri" data-go="noter">Noter un premier ressenti</button><button type="button" class="demoB">Voir un exemple</button></div>
   </div>
  </section>
 
@@ -895,6 +898,7 @@ label.chk input{width:26px;height:26px}
       <h3 class="big">Ma journée</h3>
       <label class="chk"><input type="checkbox" id="sCtx"><span>Noter la durée et les horaires de la nuit, un repas sauté, l'alcool et le médicament contre la douleur.</span></label>
       <p class="mute">Désactiver masque « Ma journée » ; ce qui est déjà noté reste dans le carnet jusqu'à ce que vous l'effaciez.</p>
+      <button type="button" class="pri wide" id="sCtxGo" hidden>Remplir ma journée</button>
       <button type="button" class="wide" id="sCtxWipe">Effacer le contexte déjà noté</button>
      </section>
      <section data-s="code" hidden>
@@ -905,11 +909,10 @@ label.chk input{width:26px;height:26px}
      </section>
      <section data-s="donnees" hidden>
       <h3 class="big">Mes données</h3>
-      <div class="card"><b>Garder une copie</b><p class="mute" style="margin:2px 0 8px">Vos notes vivent dans ce navigateur, sur cet appareil seulement. Il peut les effacer (nettoyage, navigation privée) : gardez une copie.<span id="exNote"></span></p><button type="button" class="pri wide" id="exJson">Sauvegarder mes notes</button></div>
+      <div class="card"><b>Garder une copie</b><p class="mute" style="margin:2px 0 8px">Vos notes vivent dans ce navigateur, sur cet appareil seulement. Il peut les effacer (nettoyage, navigation privée) : gardez une copie.<span id="exNote"></span></p><button type="button" class="pri wide" id="exJson">Sauvegarder mes notes</button><p id="exMsg" role="status"></p></div>
       <p class="err" id="storeMsg"></p>
       <div class="lines"><button type="button" class="line " id="impGo"><span><b>Restaurer une sauvegarde</b><small>Remplace le contenu actuel, après confirmation</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="abGo" hidden><span><b>Récupérer le carnet abîmé</b><small>Copie du contenu mis de côté</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="exCsv"><span><b>Exporter pour un tableur</b><small id="csvS"></small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="line " id="cpCsv"><span><b>Copier le tableau</b><small>CSV, dans le presse-papiers</small></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <input type="file" id="imp" accept=".json,application/json" class="vh" tabindex="-1" aria-label="Fichier de sauvegarde à restaurer">
-      <small id="exMsg" role="status"></small>
      </section>
      <section data-s="installer" hidden>
       <h3 class="big">Installer l'appli</h3>
@@ -963,7 +966,7 @@ label.chk input{width:26px;height:26px}
      <p>© 2026 Dominique Casoni. Notencas, ses textes, ses images et son logiciel sont protégés par le droit d'auteur. Tous droits réservés sur les éléments dont l'auteur est titulaire.</p>
      <p>Logiciel conçu et développé par son auteur. Distribution gratuite. La gratuité de l'utilisation n'emporte aucune cession des droits de propriété intellectuelle.</p>
      <p class="mob">Une gêne forte, inhabituelle ou inquiétante ? Appelez un médecin.</p>
-     <p class="mute">Version 1.19.0. <span id="swInfo"></span></p>
+     <p class="mute">Version 1.20.0. <span id="swInfo"></span></p>
     </div>
    </div>
    <div class="maj" id="maj"><svg id="majI" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="t" role="status"><b id="majT"></b><small id="majS"></small></div><button type="button" class="pri" id="majB"></button></div>
@@ -1066,7 +1069,8 @@ label.chk input{width:26px;height:26px}
   <div class="moi" id="moI" role="group" aria-label="Intensité"></div>
   <div class="two"><div><label for="moD">Jour</label><input type="date" id="moD" required></div><div><label for="moH">Heure</label><input type="time" id="moH" required></div></div>
   <label for="moN">Remarque</label>
-  <textarea id="moN" rows="3"></textarea>
+  <div class="noterow"><textarea id="moN" rows="3"></textarea><button type="button" class="mic" id="moMic" aria-label="Dicter la remarque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>Dicter</small></button></div>
+  <small id="moMicMsg" role="status" hidden></small>
   <p class="err" id="moE" role="alert" hidden></p>
   <div class="acts"><button class="pri" value="ok" id="moOk">Enregistrer</button><button value="cancel" formnovalidate>Annuler</button></div>
  </form>
@@ -1215,6 +1219,7 @@ $('fConsent').addEventListener('submit',e=>{e.preventDefault();if($('cGo').disab
 $('cDemo').addEventListener('click',()=>{if($('cDemo').disabled)return;giveConsent();S.consent.ctx=true;loadDemo();persist();go('noter',true);start()});
 
 /* ---- exemple fictif (graine fixe) ---- */
+const poseDemo=()=>document.querySelectorAll('.demoB').forEach(b=>b.hidden=!!(S.entries.length||Object.keys(S.days).length));
 function loadDemo(){
  S.keep={per:S.per,qs:S.qs,archives:S.archives,rv:S.rv};S.rv=impRv();
  let s=20261219;
@@ -1465,7 +1470,7 @@ $('scale').addEventListener('click',async e=>{
  S.entries.push(en);enCours=true;await persist();enCours=false;if(!S||!S.entries.includes(en))return;last=en;pick=null;
  $('svTitle').textContent=nm(en.s)+' · '+en.i+'/5';
  $('svMeta').textContent=svMeta();
- $('note').value='';drawWhen(0);
+ $('note').value='';micDit(DOU.mic,'');drawWhen(0);
  drawTiles();drawToday();go('noter/note',true);drawAvis()});
 const WHEN=[[0,'Maintenant'],[30,'Il y a 30 min'],[60,'Il y a 1 h'],[180,'Il y a 3 h']];
 function drawWhen(sel){$('when').innerHTML=WHEN.map(([m,l])=>'<button type="button" class="chip" data-m="'+m+'" aria-pressed="'+(m===sel)+'">'+l+'</button>').join('')}
@@ -1526,17 +1531,25 @@ $('ctx').addEventListener('click',e=>{
  persist();drawCtx();drawToday()});
 
 /* ---- dictée (capacité de la plateforme) ---- */
-let dic=null,listening=false,dBase='';
+let dic=null,listening=false,dBase='',dOu=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){dic=new SR();dic.lang='fr-FR';dic.interimResults=true;dic.continuous=false;$('mic').hidden=false;
- dic.onresult=ev=>{let fin='',part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else part+=t}
-  if(fin){dBase=(dBase+' '+fin).trim();$('note').value=dBase;if(last){last.n=dBase;persist();drawToday()}}else $('note').value=(dBase+' '+part).trim()};
- dic.onstart=()=>{listening=true;$('mic').classList.add('on');$('mic').setAttribute('aria-label','Arrêter la dictée')};
- dic.onend=()=>{listening=false;$('mic').classList.remove('on');$('mic').setAttribute('aria-label','Dicter la remarque')};
- dic.onerror=ev=>{$('micMsg').textContent=/not-allowed|service-not-allowed/.test(ev.error)?'Micro refusé : utilisez le micro du clavier ou tapez la remarque.':'Dictée indisponible : utilisez le micro du clavier.';$('micMsg').hidden=false}}
-$('mic').addEventListener('click',()=>{if(!dic)return;if(listening){stopMic();return}if(S.dicte){dicte();return}
- ask('Dicter votre remarque ?','Pour écrire ce que vous dites, le navigateur peut envoyer votre voix par Internet à son service vocal. Notencas ne garde pas le son, seulement le texte. Pour que rien ne sorte de cet appareil, tapez votre remarque.','Dicter',()=>{S.dicte=Date.now();persist();dicte()})});
-const dicte=()=>{if(!last||listening)return;dBase=$('note').value.trim();$('micMsg').hidden=true;try{dic.start()}catch(e){}};
+/* deux endroits où dicter : la note qu'on vient de prendre, et la correction d'une note */
+const DOU={mic:{b:'mic',z:'note',m:'micMsg',ok:()=>!!last,pose:t=>{if(last){last.n=t;persist();drawToday()}}},
+ moMic:{b:'moMic',z:'moN',m:'moMicMsg',ok:()=>$('dlgMod').open,pose:()=>{}}};
+const DERR={'not-allowed':'Micro refusé : autorisez-le pour ce site, ou tapez votre remarque.','service-not-allowed':'Micro refusé : autorisez-le pour ce site, ou tapez votre remarque.','audio-capture':'Aucun micro trouvé sur cet appareil : tapez votre remarque.','no-speech':'Aucune parole entendue : touchez le micro et parlez de nouveau.',network:'Dictée impossible sans connexion au service vocal : tapez votre remarque.'};
+const DNON='Pas de dictée dans ce navigateur : touchez le micro du clavier.';
+const micDit=(o,t)=>{$(o.m).textContent=t;$(o.m).hidden=!t};
+const micOn=(o,on)=>{listening=on;$(o.b).classList.toggle('on',on);$(o.b).setAttribute('aria-label',on?'Arrêter la dictée':'Dicter la remarque');$(o.b).querySelector('small').textContent=on?'Arrêter':'Dicter'};
+if(SR){dic=new SR();dic.lang='fr-FR';dic.interimResults=true;dic.continuous=false;
+ dic.onresult=ev=>{const o=dOu;if(!o||!o.ok())return;let fin='',part='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else part+=t}
+  if(fin){dBase=(dBase+' '+fin).trim();$(o.z).value=dBase;o.pose(dBase)}else $(o.z).value=(dBase+' '+part).trim()};
+ dic.onstart=()=>{micOn(dOu,true);micDit(dOu,'Parlez, le texte s\'écrit.')};
+ dic.onend=()=>{micOn(dOu,false);if($(dOu.m).textContent.startsWith('Parlez'))micDit(dOu,'')};
+ dic.onerror=ev=>{if(ev.error!=='aborted')micDit(dOu,DERR[ev.error]||'Dictée indisponible : tapez votre remarque.')}}
+for(const o of Object.values(DOU))$(o.b).addEventListener('click',()=>{if(!dic){micDit(o,DNON);return}if(listening){stopMic();return}if(S.dicte){dicte(o);return}
+ ask('Dicter votre remarque ?','Pour écrire ce que vous dites, le navigateur peut envoyer votre voix par Internet à son service vocal. Notencas ne garde pas le son, seulement le texte. Pour que rien ne sorte de cet appareil, tapez votre remarque.','Dicter',()=>{S.dicte=Date.now();persist();dicte(o)})});
+const dicte=o=>{if(listening||!o.ok())return;dOu=o;dBase=$(o.z).value.trim();micDit(o,'');try{dic.start()}catch(e){micDit(o,'Dictée indisponible : tapez votre remarque.')}};
+$('dlgMod').addEventListener('close',stopMic);
 function stopMic(){if(dic&&listening)try{dic.stop()}catch(e){}}
 
 /* ================= carnet ================= */
@@ -1579,7 +1592,7 @@ function drawList(){
  const g=new Map();es.forEach(e=>{const k=ymd(new Date(e.t));if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
  if(S.consent?.ctx&&!filt)for(const k of Object.keys(S.days))if(!g.has(k))g.set(k,[]);
  const rows=[...g.keys()].sort().reverse().flatMap(k=>g.get(k).length?g.get(k).map(e=>[k,e]):[[k,null]]),L=$('list');
- $('carE').hidden=!!rows.length;L.hidden=$('filters').hidden=!rows.length;$('pager').hidden=!rows.length;L.innerHTML='';poseCal(false);
+ $('carE').hidden=!!rows.length;poseDemo();L.hidden=$('filters').hidden=!rows.length;$('pager').hidden=!rows.length;L.innerHTML='';poseCal(false);
  if(!rows.length)return;
  while(starts.length>1&&starts[starts.length-1]>=rows.length)starts.pop();
  $('rng').textContent='00 sept. – 00 sept.';
@@ -1724,13 +1737,13 @@ function relPages(k,vw){return S.p2?sheetHTML(k).replace('<span>Page 1 / 1</span
 function drawPages(){$('rPages').innerHTML=[['0','Une page'],['1','Avec la page graphique']].map(([v,l])=>'<button type="button" class="chip" data-p="'+v+'" aria-pressed="'+(+!!S.p2===+v)+'">'+l+'</button>').join('')}
 $('sheetWrap').addEventListener('click',zoom);$('sheetWrap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}});
 $('rRules').addEventListener('click',()=>$('dlgRules').showModal());
-$('relDemo').addEventListener('click',()=>{if(S.entries.length||Object.keys(S.days).length)return;loadDemo();persist();drawAll();route()});
+document.querySelectorAll('.demoB').forEach(b=>b.addEventListener('click',()=>{if(S.entries.length||Object.keys(S.days).length)return;loadDemo();persist();drawAll();route()}));
 $('rPages').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.p2=b.dataset.p==='1';persist();drawRel()});
 function relSyms(){return[...new Set(S.entries.filter(e=>!forced(e)).map(e=>e.s))]}
 function drawRel(){
  const ks=relSyms();
- $('relE').hidden=!!ks.length;$('rBody').hidden=$('rSteps').hidden=!ks.length;
- $('relDemo').hidden=!!(S.entries.length||Object.keys(S.days).length);
+ $('relE').hidden=!!ks.length;poseDemo();$('rBody').hidden=$('rSteps').hidden=!ks.length;
+
  if(!ks.length){rSym=null;$('sheetWrap').innerHTML='';return}
  if(!ks.includes(rSym)){const cnt=k=>S.entries.filter(e=>e.s===k).length;rSym=ks.sort((a,b)=>cnt(b)-cnt(a))[0]}
  $('rSyms').innerHTML=picks(ks.map(k=>[k,nm(k)]),rSym);
@@ -1762,13 +1775,17 @@ function relText(k){
 $('rCopy').addEventListener('click',()=>{navigator.clipboard.writeText(relText(rSym)).then(()=>$('rMsg').textContent='Relevé copié en texte.',()=>$('rMsg').textContent='Copie refusée par le navigateur.')});
 
 /* ================= téléchargements ================= */
+/* la réponse se lit juste sous le bouton */
+const dit=(el,t)=>{el.textContent=t};
 async function save(name,data,msgEl){
  try{const type=/\.json$/.test(name)?'application/json':/\.csv$/.test(name)?'text/csv':'text/html';
   const blob=new Blob([data],{type:type+';charset=utf-8'});
   const file=typeof File==='function'?new File([blob],name,{type:blob.type}):null;
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){await navigator.share({files:[file],title:name});msgEl.textContent='Fichier prêt : choisissez où l\'enregistrer.';return}
-  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msgEl.textContent='Fichier enregistré.'}
- catch(err){msgEl.textContent=err?.name==='AbortError'?'Enregistrement annulé.':'Enregistrement impossible : utilisez la copie.'}}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/.test(navigator.userAgent)&&!(/Android/.test(navigator.userAgent)&&/\.json$/.test(name))){
+   try{await navigator.share({files:[file],title:name});dit(msgEl,'Fichier transmis : '+name);return}
+   catch(err){if(err?.name==='AbortError')throw err}} // partage refusé par l'appareil : téléchargement ordinaire
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);dit(msgEl,'Fichier envoyé dans vos téléchargements : '+name)}
+ catch(err){dit(msgEl,err?.name==='AbortError'?'Enregistrement annulé : aucun fichier n\'a été créé.':'Enregistrement impossible : aucun fichier n\'a été créé.')}}
 const stamp=()=>ymd(new Date());
 $('rDl').addEventListener('click',()=>{
  const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relevé '+esc(nm(rSym))+' '+stamp()+'</title><style>body{margin:0;background:#dfe6e6;padding:16px}@media print{body{padding:0;background:#fff}}'+$('sheetCss').textContent+'</style></head><body>'+relPages(rSym,688)+'</body></html>';
@@ -1784,8 +1801,8 @@ function backup(){
   contexte_jours:Object.fromEntries(Object.entries(S.days).filter(([,c])=>!c.ex)),
   entrees:S.entries.filter(e=>!e.ex).map(e=>({id:e.id,horodatage:new Date(e.t).toISOString(),ressenti_cle:e.s,ressenti:nm(e.s),intensite:e.i,remarque:e.n||'',hors_periode:!!forced(e),forcee:!!e.f}))},null,2)}
 const real=()=>S.entries.some(e=>!e.ex)||Object.values(S.days).some(c=>!c.ex);
-$('exCsv').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à exporter (l\'exemple n\'est pas exporté).';return}save('notencas-observations-'+stamp()+'.csv','\ufeff'+csv(),$('exMsg'))});
-$('exJson').addEventListener('click',()=>{if(!real()){$('exMsg').textContent='Rien à sauvegarder (l\'exemple n\'est pas exporté).';return}sauver($('exMsg'))});
+$('exCsv').addEventListener('click',()=>{if(!real()){dit($('exMsg'),S.demo?'Rien à exporter : l\'exemple est fictif.':'Rien à exporter pour l\'instant : votre carnet est vide.');return}save('notencas-observations-'+stamp()+'.csv','\ufeff'+csv(),$('exMsg'))});
+$('exJson').addEventListener('click',()=>{if(!real()){dit($('exMsg'),S.demo?'Rien à sauvegarder : l\'exemple est fictif.':'Rien à sauvegarder pour l\'instant : votre carnet est vide.');return}sauver($('exMsg'))});
 $('cpCsv').addEventListener('click',()=>{navigator.clipboard.writeText(csv()).then(()=>$('exMsg').textContent='CSV copié.',()=>$('exMsg').textContent='Copie refusée par le navigateur.')});
 const isYmd=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&ymd(pd(s))===s;
 const isNb=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
@@ -1805,8 +1822,8 @@ $('imp').addEventListener('change',async()=>{
   ask('Restaurer cette sauvegarde ?','Elle contient '+o.entrees.length+' notes. Elle remplace tout le contenu actuel du carnet.','Restaurer',()=>{
    S.entries=o.entrees.map(e=>{const x={id:String(e.id),s:String(e.ressenti_cle),i:Math.max(1,Math.min(5,+e.intensite|0)),t:Date.parse(e.horodatage),n:String(e.remarque||'')};if(e.forcee)x.f=1;return x}).filter(e=>!isNaN(e.t));
    S.days=impDays(o.contexte_jours);S.custom=Array.isArray(o.symptomes_perso)?o.symptomes_perso.map(String):[];S.qs=impQs(o.questions);if(isObj(o.periode)&&isYmd(o.periode.end)&&isNb(o.periode.days,1,9999))S.per={end:o.periode.end,days:o.periode.days};S.first=String(o.prenom||'');S.last=String(o.nom||'');S.archives=impArcs(o.rendez_vous_passes);S.rv=impRv(o.rendez_vous);S.demo=false;delete S.keep;
-   persist();drawAll();$('exMsg').textContent='Sauvegarde restaurée : '+S.entries.length+' notes.'+(ch&&!CK?' Ce carnet n\'a pas de code : elles y sont gardées sans chiffrement.':'')})}
- catch(e){$('exMsg').textContent=e==='version'?'Cette sauvegarde vient d\'une version plus récente : mettez Notencas à jour dans « À propos ».':'Ce fichier n\'est pas une sauvegarde de ce carnet.'}
+   persist();drawAll();dit($('exMsg'),'Sauvegarde restaurée. Notes retrouvées : '+S.entries.length+'.'+(ch&&!CK?' Ce carnet n\'a pas de code : elles y sont gardées sans chiffrement.':''))})}
+ catch(e){dit($('exMsg'),e==='version'?'Cette sauvegarde vient d\'une version plus récente : mettez Notencas à jour dans « À propos ».':'Ce fichier n\'est pas une sauvegarde de ce carnet.')}
  $('imp').value=''});
 
 /* ================= corrections (1.15.0) ================= */
@@ -1835,7 +1852,7 @@ function corrige(id){
  modId=id;modI=e.i;modNiv();
  const l=syms().slice(0,-1);if(!l.some(x=>x[0]===e.s))l.push([e.s,nm(e.s)]);
  $('moS').innerHTML=l.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===e.s?' selected':'')+'>'+esc(n)+'</option>').join('');
- $('moD').max=ymd(new Date());$('moD').value=ymd(new Date(e.t));$('moH').value=hIso(e.t);$('moN').value=e.n||'';$('moE').hidden=true;
+ $('moD').max=ymd(new Date());$('moD').value=ymd(new Date(e.t));$('moH').value=hIso(e.t);$('moN').value=e.n||'';$('moE').hidden=true;micDit(DOU.moMic,'');
  $('dlgMod').returnValue='';$('dlgMod').showModal()}
 $('moI').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;modI=+b.dataset.v;modNiv();$('moI').children[modI-1].focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b)corrige(b.dataset.mod)});
@@ -1880,7 +1897,7 @@ let alT=0;addEventListener('resize',()=>{clearTimeout(alT);alT=setTimeout(()=>{i
 function drawSets(){
  $('exNote').textContent=CK?' Elle sera chiffrée : votre code actuel sera demandé pour la restaurer.':'';$('csvS').textContent=CK?'Fichier CSV, lisible sans votre code':'Fichier CSV';
  drawAb();
- $('sCtx').checked=!!S.consent?.ctx;
+ $('sCtx').checked=!!S.consent?.ctx;$('sCtxGo').hidden=!S.consent?.ctx;
  for(const[id,f]of[['sFirst','first'],['sLast','last']])if(document.activeElement!==$(id))$(id).value=S[f]||'';
  $('consentInfo').textContent=S.consent?'Accord donné le '+dNum(new Date(S.consent.at))+' à '+hm(S.consent.at)+'.':'';
  $('lockInfo').textContent=!hasCrypto?'Le chiffrement n\'est pas disponible dans ce navigateur.':CK?'Le carnet est chiffré sur cet appareil. Le code est demandé à chaque ouverture.':'Le carnet n\'est pas chiffré. Un code le chiffre sur cet appareil et le demande à chaque ouverture.';
@@ -1894,7 +1911,8 @@ function drawSets(){
  $('arcList').innerHTML=S.archives.length?'<p class="mute">Périodes passées (relevé dans l\'onglet Relevé) :</p><ul class="ents">'+S.archives.map((a,i)=>'<li class="ent" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(dNum(pd(a.end)))+' · '+esc(a.days)+' jours'+(a.ex?' <span class="tag">exemple</span>':'')+'</span><button type="button" class="ghost" data-arc="'+i+'" aria-label="Retirer cette période de la liste">Retirer</button></li>').join('')+'</ul>':'';poseRdv()}
 $('arcList').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;const i=+b.dataset.arc,[a]=S.archives.splice(i,1);tombe([kArc(a)]);persist();drawSets();toast('Période retirée de la liste. Les notes restent.',()=>{S.archives.splice(i,0,a);detombe([kArc(a)]);persist();drawSets()})});
 $('sRdv').addEventListener('click',()=>openP(true));$('sMod').addEventListener('click',()=>openP(false));$('impGo').addEventListener('click',()=>$('imp').click());
-$('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll()});
+$('sCtx').addEventListener('change',()=>{S.consent.ctx=$('sCtx').checked;persist();drawAll();toast(S.consent.ctx?'« Ma journée » est activée, dans Noter.':'« Ma journée » est masquée. Ce qui est noté reste gardé.')});
+$('sCtxGo').addEventListener('click',()=>go(bigQ.matches?'noter':'noter/journee'));
 $('sCtxWipe').addEventListener('click',()=>ask('Effacer le contexte noté ?','Durée et horaires de la nuit, repas, alcool et médicament seront supprimés pour tous les jours. Les notes de ressenti restent.','Effacer',()=>{for(const[d,c]of Object.entries(S.days))if(!c.ex)tombe(Object.entries(c).map(([f,v])=>kJour(d,f,v)));S.days={};persist();drawAll();toast('Contexte effacé.')}));
 for(const[id,f]of[['sFirst','first'],['sLast','last'],['rFirst','first'],['rLast','last']])$(id).addEventListener('input',()=>{S[f]=$(id).value.trim();persist();if(id[0]==='r'){clearTimeout(qT);qT=setTimeout(()=>{if(rSym)putSheet()},300)}});
 $('sLock').addEventListener('click',()=>{$('code1').value=$('code2').value='';$('codeErr').hidden=true;$('dlgCode').showModal()});
@@ -1947,7 +1965,7 @@ $('dlgAsk').addEventListener('close',()=>{const f=askFn;askFn=null;if($('dlgAsk'
 
 function drawAll(){if(!S||!S.consent)return;drawTiles();drawCtx();drawToday();if(!$('v-carnet').hidden)drawList();if(!$('v-releve').hidden)drawRel();if(!$('v-reglages').hidden)drawSets()}
 /* ---- mise à jour, à la demande ---- */
-const VER='1.19.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
+const VER='1.20.0',MI={r:'<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',ok:'<path d="M5 12l5 5 9-10"/>',dn:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',no:'<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'};
 let majV='';
 function majShow(c,i,t,p,b,off){$('maj').className='maj '+c;$('majI').innerHTML=MI[i];$('majT').textContent=t;$('majS').textContent=p;$('majB').textContent=b;$('majB').disabled=!!off}
 const vNum=v=>v.split('.').reduce((n,x)=>n*1000+ +x,0);
